@@ -249,6 +249,26 @@ if [[ -n "$APPLY_MODE" ]]; then
 
     if ! $DRY_RUN && command -v qdbus6 >/dev/null 2>&1; then
         qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+        # Tuck System Tray duplicates into the ^ drawer on panels that already use GRID OS Quick Settings
+        qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
+var ps = panels();
+var toHide = ["org.kde.plasma.volume","org.kde.plasma.networkmanagement","org.kde.plasma.bluetooth","org.kde.plasma.brightness","org.kde.plasma.notifications","org.kde.plasma.clipboard","org.kde.plasma.mediacontroller"];
+for (var i = 0; i < ps.length; i++) {
+    var ws = ps[i].widgets(), hasQS = false;
+    for (var j = 0; j < ws.length; j++) if (ws[j].type === "org.gridos.quicksettings") hasQS = true;
+    if (!hasQS) continue;
+    for (var j = 0; j < ws.length; j++) {
+        if (ws[j].type === "org.kde.plasma.systemtray") {
+            ws[j].currentConfigGroup = ["General"];
+            var raw = String(ws[j].readConfig("hiddenItems", ""));
+            var cur = raw ? raw.split(",").filter(function(x){ return x.length > 0; }) : [];
+            for (var k = 0; k < toHide.length; k++) if (cur.indexOf(toHide[k]) === -1) cur.push(toHide[k]);
+            ws[j].writeConfig("hiddenItems", cur);
+            ws[j].reloadConfig();
+        }
+    }
+}
+' >/dev/null 2>&1 || true
     fi
 
     echo "-> Applied GRID OS Material (${APPLY_MODE^}) successfully!"

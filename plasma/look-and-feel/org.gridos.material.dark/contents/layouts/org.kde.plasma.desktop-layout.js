@@ -53,7 +53,9 @@ if (systray) {
         "org.kde.plasma.networkmanagement",
         "org.kde.plasma.bluetooth",
         "org.kde.plasma.brightness",
-        "org.kde.plasma.notifications"
+        "org.kde.plasma.notifications",
+        "org.kde.plasma.clipboard",
+        "org.kde.plasma.mediacontroller"
     ]);
 }
 
