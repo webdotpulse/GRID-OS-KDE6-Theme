@@ -11,6 +11,14 @@ KCM.SimpleKCM {
     property alias cfg_maxCaptures: maxCapSpin.value
     property alias cfg_maxDownloads: maxDlSpin.value
 
+    property var cfg_pinnedFiles
+    property var cfg_pinnedFilesDefault
+    property var cfg_showIndicatorDotDefault
+    property var cfg_screenshotsDirDefault
+    property var cfg_downloadsDirDefault
+    property var cfg_maxCapturesDefault
+    property var cfg_maxDownloadsDefault
+
     Kirigami.FormLayout {
         QQC2.CheckBox {
             id: dotCheck

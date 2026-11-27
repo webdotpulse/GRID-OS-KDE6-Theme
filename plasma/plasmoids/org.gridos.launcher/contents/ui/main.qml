@@ -309,10 +309,16 @@ PlasmoidItem {
     // =========================================================================
     fullRepresentation: Item {
         id: launcherPopup
-        Layout.preferredWidth: Math.max(520, Plasmoid.configuration.popupWidth || 660)
-        Layout.preferredHeight: Math.max(460, Plasmoid.configuration.popupHeight || 600)
-        Layout.minimumWidth: 500
-        Layout.minimumHeight: 440
+        readonly property int cfgW: Math.max(520, Plasmoid.configuration.popupWidth || 660)
+        readonly property int cfgH: Math.max(460, Plasmoid.configuration.popupHeight || 600)
+        implicitWidth: cfgW
+        implicitHeight: cfgH
+        Layout.minimumWidth: cfgW
+        Layout.preferredWidth: cfgW
+        Layout.maximumWidth: cfgW
+        Layout.minimumHeight: cfgH
+        Layout.preferredHeight: cfgH
+        Layout.maximumHeight: cfgH
 
         function focusSearch() {
             searchInput.text = "";

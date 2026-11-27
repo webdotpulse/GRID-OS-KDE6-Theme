@@ -11,6 +11,12 @@ KCM.SimpleKCM {
     property alias cfg_labelStyle: labelCombo.currentIndex
     property alias cfg_maxDesks: maxSpin.value
 
+    property var cfg_enabledDefault
+    property var cfg_autoHideSingleDeskDefault
+    property var cfg_showAddButtonDefault
+    property var cfg_labelStyleDefault
+    property var cfg_maxDesksDefault
+
     Kirigami.FormLayout {
         QQC2.CheckBox {
             id: enabledCheck

@@ -10,6 +10,12 @@ KCM.SimpleKCM {
     property alias cfg_showAccentPicker: showAccentCheck.checked
     property alias cfg_raiseMaxVolume: maxVolCheck.checked
 
+    property var cfg_use24HourDefault
+    property var cfg_showDateDefault
+    property var cfg_showStatusIconsDefault
+    property var cfg_showAccentPickerDefault
+    property var cfg_raiseMaxVolumeDefault
+
     Kirigami.FormLayout {
         QQC2.CheckBox {
             id: hour24Check

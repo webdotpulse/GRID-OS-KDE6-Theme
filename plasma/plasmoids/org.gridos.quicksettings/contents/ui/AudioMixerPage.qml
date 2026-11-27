@@ -87,7 +87,7 @@ ColumnLayout {
                                 source: (paObj && paObj.iconName) ? paObj.iconName : "audio-speakers-symbolic"
                                 Layout.preferredWidth: 18
                                 Layout.preferredHeight: 18
-                                isMask: true
+                                isMask: source.toString().indexOf("-symbolic") !== -1
                                 color: devRow.isDefault ? mixerRoot.accentColor : Kirigami.Theme.textColor
                             }
 

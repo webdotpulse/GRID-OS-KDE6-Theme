@@ -48,7 +48,7 @@ ColumnLayout {
                     source: (dev && dev.icon) ? dev.icon : "network-bluetooth-symbolic"
                     Layout.preferredWidth: 18
                     Layout.preferredHeight: 18
-                    isMask: true
+                    isMask: source.toString().indexOf("-symbolic") !== -1
                     color: btRow.isConn ? btPageRoot.accentColor : Kirigami.Theme.textColor
                 }
 

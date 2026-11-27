@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
+import QtQuick.Window
 
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
@@ -98,9 +99,10 @@ PlasmoidItem {
             var first = raw.split("\n")[0];
             if (first.indexOf(":") !== -1) {
                 var parts = first.split(":");
-                return parts[parts.length - 1].trim() || "Connected";
+                first = parts[parts.length - 1].trim();
             }
-            return first.trim() || "Connected";
+            first = first.replace(/^Connected to\s+/i, "").trim();
+            return first || "Connected";
         }
         if (wifiAvailable) return wifiEnabled ? "On · Disconnected" : "Off";
         return "Disconnected";
@@ -455,10 +457,17 @@ PlasmoidItem {
     // =========================================================================
     fullRepresentation: Item {
         id: qsPopup
-        Layout.preferredWidth: 382
-        Layout.preferredHeight: Math.max(390, rootCol.implicitHeight + 32)
-        Layout.minimumWidth: 356
-        Layout.minimumHeight: 380
+        readonly property int maxAvailHeight: Math.max(460, Math.min(740, (Screen.desktopAvailableHeight > 0 ? Screen.desktopAvailableHeight - 96 : 680)))
+        readonly property int targetHeight: Math.min(maxAvailHeight, Math.max(360, rootCol.implicitHeight + 28))
+
+        implicitWidth: 392
+        implicitHeight: targetHeight
+        Layout.minimumWidth: 382
+        Layout.preferredWidth: 392
+        Layout.maximumWidth: 420
+        Layout.minimumHeight: targetHeight
+        Layout.preferredHeight: targetHeight
+        Layout.maximumHeight: targetHeight
 
         // Reusable Material You Split Pill Tile (Left toggles, optional Right chevron drills in!)
         component QuickTile: Rectangle {
@@ -473,8 +482,8 @@ PlasmoidItem {
             signal rightClicked()
 
             Layout.fillWidth: true
-            Layout.preferredHeight: 56
-            radius: 28
+            Layout.preferredHeight: 52
+            radius: 26
             color: tile.active
                    ? root.accentColor
                    : (tileMa.pressed ? root.surfaceActive : (tileMa.containsMouse ? root.surfaceHover : root.surfaceTile))
@@ -601,13 +610,24 @@ PlasmoidItem {
             }
         }
 
-        ColumnLayout {
-            id: rootCol
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.top: parent.top
-            anchors.margins: 16
-            spacing: 12
+        Flickable {
+            id: qsFlick
+            anchors.fill: parent
+            anchors.margins: 14
+            contentWidth: width
+            contentHeight: rootCol.implicitHeight
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            interactive: contentHeight > height
+
+            QQC2.ScrollBar.vertical: QQC2.ScrollBar {
+                policy: qsFlick.contentHeight > qsFlick.height ? QQC2.ScrollBar.AsNeeded : QQC2.ScrollBar.AlwaysOff
+            }
+
+            ColumnLayout {
+                id: rootCol
+                width: qsFlick.width
+                spacing: 10
 
             // =================================================================
             // SUB-PAGE NAVIGATION BAR (visible when inside Audio/Network/BT/Cal)
@@ -732,7 +752,7 @@ PlasmoidItem {
             ColumnLayout {
                 visible: root.currentPage === "main"
                 Layout.fillWidth: true
-                spacing: 12
+                spacing: 10
 
                 // 1. TOP HEADER: Circular User Avatar + Clickable Date Pill (opens Calendar!) + Lock / Power / Settings
                 RowLayout {
@@ -809,7 +829,7 @@ PlasmoidItem {
                     }
 
                     CircleBtn {
-                        iconName: "preferences-desktop-color"
+                        iconName: "draw-brush-symbolic"
                         tip: "Wallpaper & Style Hub"
                         onClicked: {
                             root.expanded = false;
@@ -817,19 +837,19 @@ PlasmoidItem {
                         }
                     }
                     CircleBtn {
-                        iconName: "system-lock-screen"
+                        iconName: "system-lock-screen-symbolic"
                         tip: "Lock screen"
                         visible: session.canLock
                         onClicked: { root.expanded = false; session.lock(); }
                     }
                     CircleBtn {
-                        iconName: "system-shutdown"
+                        iconName: "system-shutdown-symbolic"
                         tip: "Power options"
                         toggled: root.powerMenuOpen
                         onClicked: root.powerMenuOpen = !root.powerMenuOpen
                     }
                     CircleBtn {
-                        iconName: "configure"
+                        iconName: "configure-symbolic"
                         tip: "System Settings"
                         onClicked: {
                             root.expanded = false;
@@ -920,8 +940,8 @@ PlasmoidItem {
                 Rectangle {
                     visible: root.notificationCount > 0
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 46
-                    radius: 23
+                    Layout.preferredHeight: 42
+                    radius: 21
                     color: notifBannerMa.pressed
                            ? Qt.rgba(root.accentColor.r, root.accentColor.g, root.accentColor.b, root.isDark ? 0.34 : 0.24)
                            : (notifBannerMa.containsMouse
@@ -1031,7 +1051,7 @@ PlasmoidItem {
                     }
 
                     QuickTile {
-                        iconName: "redshift-status-on"
+                        iconName: "redshift-status-on-symbolic"
                         title: "Night Light"
                         subtitle: root.nightLightSubtitle
                         active: root.nightLightActive
@@ -1043,7 +1063,7 @@ PlasmoidItem {
                     }
 
                     QuickTile {
-                        iconName: root.dndActive ? "notifications-disabled" : "notifications"
+                        iconName: root.dndActive ? "notifications-disabled" : "notifications-symbolic"
                         title: "Notifications"
                         subtitle: root.dndActive
                                   ? "Muted (DND) · View"
@@ -1056,7 +1076,7 @@ PlasmoidItem {
                     }
 
                     QuickTile {
-                        iconName: root.isDark ? "weather-clear-night" : "weather-clear"
+                        iconName: "contrast-symbolic"
                         title: "Dark Theme"
                         subtitle: root.isDark ? "On · Material Dark" : "Off · Material Light"
                         active: root.isDark
@@ -1064,9 +1084,9 @@ PlasmoidItem {
                     }
 
                     QuickTile {
-                        iconName: "edit-paste"
+                        iconName: "edit-paste-symbolic"
                         title: "Clipboard"
-                        subtitle: "History & snippets"
+                        subtitle: "History"
                         active: false
                         expandable: true
                         onClicked: root.currentPage = "clipboard"
@@ -1078,8 +1098,8 @@ PlasmoidItem {
                 // 2B. QUICK SCREEN CAPTURE STRIP (pairs directly with GRID OS Tote!)
                 Rectangle {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 40
-                    radius: 20
+                    Layout.preferredHeight: 38
+                    radius: 19
                     color: root.surfaceTile
                     border.width: 1
                     border.color: root.hairline
@@ -1091,7 +1111,7 @@ PlasmoidItem {
                         spacing: 6
 
                         Kirigami.Icon {
-                            source: "camera-photo"
+                            source: "camera-photo-symbolic"
                             Layout.preferredWidth: 16
                             Layout.preferredHeight: 16
                             isMask: true
@@ -1144,8 +1164,8 @@ PlasmoidItem {
                 Rectangle {
                     visible: root.hasMedia
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 68
-                    radius: 20
+                    Layout.preferredHeight: 62
+                    radius: 18
                     color: root.surfaceTile
                     border.width: 1
                     border.color: root.hairline
@@ -1278,13 +1298,13 @@ PlasmoidItem {
                 // 4. MATERIAL YOU THICK PILL SLIDERS (Volume 0–150% + Audio Mixer Chevron + Brightness)
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 10
+                    spacing: 8
 
                     Rectangle {
                         visible: root.audioAvailable
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 40
-                        radius: 20
+                        Layout.preferredHeight: 38
+                        radius: 19
                         color: root.surfaceTile
 
                         RowLayout {
@@ -1455,8 +1475,8 @@ PlasmoidItem {
                         id: brightnessCard
                         visible: sbControl.isBrightnessAvailable && root.mainDisplay !== null
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 40
-                        radius: 20
+                        Layout.preferredHeight: 38
+                        radius: 19
                         color: root.surfaceTile
 
                         readonly property int brightPct: (root.mainDisplay && root.mainDisplay.maxBrightness > 0)
@@ -1537,8 +1557,8 @@ PlasmoidItem {
                 Rectangle {
                     visible: Plasmoid.configuration.showAccentPicker
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 42
-                    radius: 21
+                    Layout.preferredHeight: 38
+                    radius: 19
                     color: root.surfaceTile
 
                     RowLayout {
@@ -1624,6 +1644,7 @@ PlasmoidItem {
                     }
                 }
             }
+        }
         }
     }
 }
