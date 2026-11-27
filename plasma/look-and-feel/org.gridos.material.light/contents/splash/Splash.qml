@@ -52,14 +52,6 @@ Rectangle {
                 color: "#1a73e8"
             }
         }
-            Text {
-                text: "OS"
-                font.family: "Roboto"
-                font.pixelSize: 38
-                font.weight: Font.Medium
-                color: "#202124"
-            }
-        }
 
         Item {
             width: 240
