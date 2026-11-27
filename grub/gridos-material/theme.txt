@@ -1,9 +1,14 @@
 # GRID OS Material You GRUB2 Theme
-# Designed for seamless handoff into Plymouth (gridos-material) & SDDM (GridOS-Material-SDDM)
+# Seamless #202124 handoff into Plymouth (gridos-material) & SDDM (GridOS-Material-SDDM)
 
 title-text: ""
 desktop-color: "#202124"
-terminal-font: "GridOS Regular 13"
+desktop-image: "background.png"
+desktop-image-scale-method: "padding"
+desktop-image-h-align: "center"
+desktop-image-v-align: "center"
+
+terminal-font: "GridOS Mono Regular 15"
 terminal-box: "terminal_*.png"
 terminal-left: "12%"
 terminal-top: "14%"
@@ -13,66 +18,98 @@ terminal-border: "8"
 
 # Centered GRID OS Emblem
 + image {
-    left = 50%-36
-    top = 13%
-    width = 72
-    height = 72
+    left = 50%-34
+    top = 15%
+    width = 68
+    height = 68
     file = "logo.png"
 }
 
-# GRID OS Brand Header
+# GRID OS Brand Title
 + label {
     left = 0
-    top = 13%+88
+    top = 15%+82
     width = 100%
+    height = 36
     align = "center"
     text = "GRID OS"
-    font = "GridOS Bold 18"
+    font = "GridOS Bold 28"
     color = "#e8eaed"
 }
 
-# Material 3 Rounded Boot Menu Card
-+ boot_menu {
-    left = 50%-280
-    top = 30%
-    width = 560
-    height = 42%
-    item_font = "GridOS Regular 16"
-    item_color = "#bdc1c6"
-    selected_item_font = "GridOS Bold 18"
-    selected_item_color = "#c2e7ff"
-    item_height = 44
-    item_padding = 12
-    item_spacing = 8
-    icon_width = 28
-    icon_height = 28
-    item_icon_space = 14
-    menu_pixmap_style = "menu_*.png"
-    selected_item_pixmap_style = "select_*.png"
-}
-
-# Material 3 Auto-Boot Countdown Pill
-+ progress_bar {
-    id = "__timeout__"
-    left = 50%-180
-    top = 77%
-    width = 360
-    height = 24
-    font = "GridOS Regular 13"
-    text_color = "#9aa0a6"
-    fg_color = "#8ab4f8"
-    bg_color = "#394457"
-    border_color = "#394457"
-    text = "@TIMEOUT_NOTIFICATION_SHORT@"
-}
-
-# Bottom Keyboard Navigation Hints
+# Subtle Material 3 Subtitle
 + label {
     left = 0
-    top = 86%
+    top = 15%+120
     width = 100%
+    height = 24
     align = "center"
-    text = "Up/Down Select   |   Enter Boot   |   E Edit   |   C Console"
-    font = "GridOS Regular 13"
+    text = "Select an operating system"
+    font = "GridOS Regular 15"
+    color = "#9aa0a6"
+}
+
+# Elevated Material 3 Boot Menu Card (compact, balanced proportions for 3–5+ entries)
++ boot_menu {
+    left = 50%-350
+    top = 31%
+    width = 700
+    height = 31%
+    item_font = "GridOS Regular 18"
+    item_color = "#c4c7c5"
+    selected_item_font = "GridOS SemiBold Regular 18"
+    selected_item_color = "#e2eeff"
+    item_height = 50
+    item_padding = 4
+    item_spacing = 6
+    icon_width = 0
+    icon_height = 0
+    item_icon_space = 0
+    menu_pixmap_style = "menu_*.png"
+    item_pixmap_style = "item_*.png"
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = true
+    scrollbar_width = 6
+    scrollbar_thumb = "scrollbar_thumb_*.png"
+}
+
+# Clean Auto-Boot Countdown Caption (auto-hides on keypress)
++ label {
+    id = "__timeout__"
+    left = 0
+    top = 66%
+    width = 100%
+    height = 24
+    align = "center"
+    text = "@TIMEOUT_NOTIFICATION_MIDDLE@"
+    font = "GridOS Regular 15"
+    color = "#9aa0a6"
+}
+
+# Sleek 6px Material 3 Countdown Pill Bar (no colliding text; auto-hides on keypress)
++ progress_bar {
+    id = "__timeout__"
+    left = 50%-140
+    top = 66%+30
+    width = 280
+    height = 6
+    text = ""
+    bar_style = "progress_bar_*.png"
+    highlight_style = "progress_highlight_*.png"
+    highlight_overlay = true
+    fg_color = "#8ab4f8"
+    bg_color = "#353a42"
+    border_color = "#353a42"
+}
+
+# Minimalist Footer Navigation Hints
++ label {
+    left = 0
+    top = 87%
+    width = 100%
+    height = 24
+    align = "center"
+    text = "Up/Down Select    ·    Enter Boot    ·    E Edit    ·    C Console"
+    font = "GridOS Regular 15"
     color = "#80868b"
 }
