@@ -558,6 +558,16 @@ if [[ -f "$LOCAL_CONFIG/qBittorrent/qBittorrent.conf" && -d "$LOCAL_CONFIG/qBitt
         "$LOCAL_CONFIG/qBittorrent/qBittorrent.conf" 2>/dev/null || true
 fi
 
+# Sync VS Code & Antigravity IDE theme automatically if currently using a GRID OS theme
+IDE_SFX=""
+[[ -n "$ACCENT_SUFFIX" ]] && IDE_SFX=" (${ACCENT_SUFFIX})"
+IDE_THEME="GRID OS Material ${NEW_MODE^}${IDE_SFX}"
+for ide_cfg in "$LOCAL_CONFIG/Code/User/settings.json" "$LOCAL_CONFIG/Antigravity IDE/User/settings.json"; do
+    if [[ -f "$ide_cfg" ]] && grep -q '"workbench.colorTheme": *"GRID OS Material ' "$ide_cfg" 2>/dev/null; then
+        sed -i -E "s|(\"workbench\.colorTheme\"[[:space:]]*:[[:space:]]*\")GRID OS Material [^\"]*(\")|\1${IDE_THEME}\2|" "$ide_cfg" || true
+    fi
+done
+
 if [[ -d "$LOCAL_CONFIG/Kvantum/$KVANTUM_THEME" ]]; then
     mkdir -p "$LOCAL_CONFIG/Kvantum"
     cat > "$LOCAL_CONFIG/Kvantum/kvantum.kvconfig" << EOF

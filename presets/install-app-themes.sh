@@ -28,8 +28,8 @@ if [[ -f "$STATE_FILE" ]]; then
 fi
 
 mkdir -p "$BACKUP_DIR" "$LOCAL_CONFIG/gridos" "$LOCAL_BIN"
-for cfg in "$HOME/.bashrc" "$HOME/.vimrc" "$HOME/.nanorc" "$LOCAL_CONFIG/katerc" "$LOCAL_CONFIG/okularpartrc" "$LOCAL_CONFIG/qBittorrent/qBittorrent.conf"; do
-    [[ -f "$cfg" ]] && cp -a "$cfg" "$BACKUP_DIR/"
+for cfg in "$HOME/.bashrc" "$HOME/.vimrc" "$HOME/.nanorc" "$LOCAL_CONFIG/katerc" "$LOCAL_CONFIG/okularpartrc" "$LOCAL_CONFIG/qBittorrent/qBittorrent.conf" "$LOCAL_CONFIG/Code/User/settings.json" "$LOCAL_CONFIG/Antigravity IDE/User/settings.json"; do
+    [[ -f "$cfg" ]] && cp -a "$cfg" "$BACKUP_DIR/$(basename "$(dirname "$cfg")")-$(basename "$cfg")"
 done
 
 echo "================================================================"
@@ -58,13 +58,38 @@ if [[ -d "$SCRIPT_DIR/extras/kate" ]]; then
     fi
 fi
 
-# 2. VS Code & Antigravity IDE (10 Material You themes)
+# 2. VS Code & Antigravity IDE (10 Material You themes + active colorTheme)
 if [[ -d "$SCRIPT_DIR/extras/vscode" ]]; then
+    case "$ACCENT" in
+        sage)     IDE_SFX=" (Sage)" ;;
+        lavender) IDE_SFX=" (Lavender)" ;;
+        coral)    IDE_SFX=" (Coral)" ;;
+        amber)    IDE_SFX=" (Amber)" ;;
+        *)        IDE_SFX="" ;;
+    esac
+    IDE_THEME="GRID OS Material ${MODE^}${IDE_SFX}"
     for ide_ext in "$HOME/.vscode/extensions" "$HOME/.antigravity-ide/extensions"; do
         if [[ -d "$(dirname "$ide_ext")" ]]; then
             echo "-> [2/8] Installing IDE theme extension into $ide_ext/gridos-material-theme..."
             mkdir -p "$ide_ext/gridos-material-theme"
             cp -a "$SCRIPT_DIR/extras/vscode/." "$ide_ext/gridos-material-theme/"
+        fi
+    done
+    for ide_cfg in "$LOCAL_CONFIG/Code/User/settings.json" "$LOCAL_CONFIG/Antigravity IDE/User/settings.json"; do
+        if [[ -f "$ide_cfg" ]]; then
+            python3 - "$ide_cfg" "$IDE_THEME" << 'PYEOF'
+import re, sys
+path, theme = sys.argv[1], sys.argv[2]
+txt = open(path, encoding="utf-8").read()
+pat = re.compile(r'("workbench\.colorTheme"\s*:\s*")[^"]*(")')
+if pat.search(txt):
+    new_txt = pat.sub(rf'\g<1>{theme}\g<2>', txt, count=1)
+else:
+    new_txt = re.sub(r'^\s*\{', '{\n    "workbench.colorTheme": "' + theme + '",', txt, count=1)
+with open(path, "w", encoding="utf-8") as f:
+    f.write(new_txt)
+PYEOF
+            echo "   Activated '$IDE_THEME' in $ide_cfg"
         fi
     done
 fi
@@ -195,6 +220,12 @@ ln -sfn "$LOCAL_CONFIG/nano/gridos-${MODE}.nanorc" "$LOCAL_CONFIG/nano/gridos-ac
 touch "$HOME/.nanorc"
 if ! grep -q "gridos-active.nanorc" "$HOME/.nanorc"; then
     printf '\n# GRID OS Material You Nano Theme\ninclude "%s/nano/gridos-active.nanorc"\n' "$LOCAL_CONFIG" >> "$HOME/.nanorc"
+fi
+
+if [[ -d "$SCRIPT_DIR/extras/fastfetch" ]]; then
+    mkdir -p "$LOCAL_CONFIG/fastfetch"
+    cp -f "$SCRIPT_DIR/extras/fastfetch/config.jsonc" "$LOCAL_CONFIG/fastfetch/"
+    cp -f "$SCRIPT_DIR/extras/fastfetch/gridos-logo.txt" "$LOCAL_CONFIG/fastfetch/"
 fi
 
 echo "================================================================"
