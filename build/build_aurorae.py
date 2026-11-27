@@ -29,6 +29,7 @@ TITLE_TOP = 6
 TITLE_BOT = 6
 BORDER_TOP = TITLE_H + TITLE_TOP + TITLE_BOT  # 40px
 CORNER_R = 12
+BOT_FILL = 12  # Solid interior backing behind bottom rim (prevents transparent gap at any KWin BorderSize)
 
 THEMES = {
     "GridOS-Material-Light": {
@@ -36,6 +37,7 @@ THEMES = {
         "desc": "Modern GRID OS Material You light window decoration for KWin 6",
         "title_active": "#edf2fa",
         "title_inactive": "#f1f3f4",
+        "window_bg": "#f1f3f4",
         "border_active": "#7baaf7",
         "border_inactive": "#dadce0",
         "inner_highlight": "#ffffff",
@@ -64,6 +66,7 @@ THEMES = {
         "desc": "Modern GRID OS Material You dark window decoration for KWin 6",
         "title_active": "#282a2e",
         "title_inactive": "#202124",
+        "window_bg": "#202124",
         "border_active": "#6b93d6",
         "border_inactive": "#35373b",
         "inner_highlight": "#8ab4f8",
@@ -94,7 +97,7 @@ def make_decoration_svg(t: dict) -> str:
     wl = PAD_L + CORNER_R   # 30
     wr = PAD_R + CORNER_R   # 30
     ht = PAD_T + BORDER_TOP # 54
-    hb = PAD_B + BORDER_B   # 23
+    hb = PAD_B + BOT_FILL   # 34
     cw = 100
     ch = 60
 
@@ -130,14 +133,16 @@ def make_decoration_svg(t: dict) -> str:
     </linearGradient>
     <radialGradient id="gtl_{uid}" cx="1" cy="1" r="1">
       <stop offset="0%" stop-color="{c}" stop-opacity="{a0}"/>
-      <stop offset="45%" stop-color="{c}" stop-opacity="{a1}"/>
-      <stop offset="78%" stop-color="{c}" stop-opacity="{a2}"/>
+      <stop offset="43%" stop-color="{c}" stop-opacity="{a0}"/>
+      <stop offset="69%" stop-color="{c}" stop-opacity="{a1}"/>
+      <stop offset="87%" stop-color="{c}" stop-opacity="{a2}"/>
       <stop offset="100%" stop-color="{c}" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="gtr_{uid}" cx="0" cy="1" r="1">
       <stop offset="0%" stop-color="{c}" stop-opacity="{a0}"/>
-      <stop offset="45%" stop-color="{c}" stop-opacity="{a1}"/>
-      <stop offset="78%" stop-color="{c}" stop-opacity="{a2}"/>
+      <stop offset="43%" stop-color="{c}" stop-opacity="{a0}"/>
+      <stop offset="69%" stop-color="{c}" stop-opacity="{a1}"/>
+      <stop offset="87%" stop-color="{c}" stop-opacity="{a2}"/>
       <stop offset="100%" stop-color="{c}" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="gbl_{uid}" cx="1" cy="0" r="1">
@@ -154,7 +159,7 @@ def make_decoration_svg(t: dict) -> str:
     </radialGradient>
 '''
 
-    def floating_frame(prefix: str, x0: int, y0: int, bg: str, bd: str, uid: str) -> str:
+    def floating_frame(prefix: str, x0: int, y0: int, bg: str, win_bg: str, bd: str, uid: str) -> str:
         x1 = x0 + wl
         x2 = x1 + cw
         y1 = y0 + ht
@@ -165,7 +170,7 @@ def make_decoration_svg(t: dict) -> str:
         wx_l = x0 + PAD_L
         wy_t = y0 + PAD_T
         wx_r = x2 + CORNER_R
-        wy_b = y2 + BORDER_B
+        wy_b = y2 + BOT_FILL
 
         # Pure fill-only rounded titlebar corners + 1px filled rim (ZERO strokes!)
         tl_fill = f"M {wx_l+r},{wy_t} L {x1},{wy_t} L {x1},{y1} L {wx_l},{y1} L {wx_l},{wy_t+r} C {wx_l},{wy_t+r-k} {wx_l+r-k},{wy_t} {wx_l+r},{wy_t} Z"
@@ -199,30 +204,39 @@ def make_decoration_svg(t: dict) -> str:
   <g id="{prefix}-left">
     <rect x="{x0}" y="{y1}" width="{wl}" height="{ch}" fill="#000000" fill-opacity="0.001"/>
     <rect x="{x0}" y="{y1}" width="{PAD_L}" height="{ch}" fill="url(#gl_{uid})"/>
-    <rect x="{wx_l}" y="{y1}" width="{BORDER_L}" height="{ch}" fill="{bd}"/>
+    <rect x="{wx_l}" y="{y1}" width="{CORNER_R}" height="{ch}" fill="{win_bg}"/>
+    <rect x="{wx_l}" y="{y1}" width="1" height="{ch}" fill="{bd}"/>
   </g>
-  <rect id="{prefix}-center" x="{x1}" y="{y1}" width="{cw}" height="{ch}" fill="{bg}"/>
+  <rect id="{prefix}-center" x="{x1}" y="{y1}" width="{cw}" height="{ch}" fill="{win_bg}"/>
   <g id="{prefix}-right">
     <rect x="{x2}" y="{y1}" width="{wr}" height="{ch}" fill="#000000" fill-opacity="0.001"/>
     <rect x="{wx_r}" y="{y1}" width="{PAD_R}" height="{ch}" fill="url(#gr_{uid})"/>
-    <rect x="{wx_r-BORDER_R}" y="{y1}" width="{BORDER_R}" height="{ch}" fill="{bd}"/>
+    <rect x="{x2}" y="{y1}" width="{CORNER_R}" height="{ch}" fill="{win_bg}"/>
+    <rect x="{wx_r-1}" y="{y1}" width="1" height="{ch}" fill="{bd}"/>
   </g>
   <g id="{prefix}-bottomleft">
     <rect x="{x0}" y="{y2}" width="{wl}" height="{hb}" fill="#000000" fill-opacity="0.001"/>
-    <rect x="{x0}" y="{y2}" width="{PAD_L}" height="{PAD_B+BORDER_B}" fill="url(#gbl_{uid})"/>
-    <rect x="{wx_l}" y="{wy_b}" width="{r}" height="{PAD_B}" fill="url(#gb_{uid})"/>
-    <rect x="{wx_l}" y="{y2}" width="{r}" height="{BORDER_B}" fill="{bd}"/>
+    <rect x="{x0}" y="{y2}" width="{PAD_L}" height="{BOT_FILL}" fill="url(#gl_{uid})"/>
+    <rect x="{x0}" y="{wy_b}" width="{PAD_L}" height="{PAD_B}" fill="url(#gbl_{uid})"/>
+    <rect x="{wx_l}" y="{wy_b}" width="{CORNER_R}" height="{PAD_B}" fill="url(#gb_{uid})"/>
+    <rect x="{wx_l}" y="{y2}" width="{CORNER_R}" height="{BOT_FILL}" fill="{win_bg}"/>
+    <rect x="{wx_l}" y="{y2}" width="1" height="{BOT_FILL}" fill="{bd}"/>
+    <rect x="{wx_l}" y="{wy_b-1}" width="{CORNER_R}" height="1" fill="{bd}"/>
   </g>
   <g id="{prefix}-bottom">
     <rect x="{x1}" y="{y2}" width="{cw}" height="{hb}" fill="#000000" fill-opacity="0.001"/>
     <rect x="{x1}" y="{wy_b}" width="{cw}" height="{PAD_B}" fill="url(#gb_{uid})"/>
-    <rect x="{x1}" y="{y2}" width="{cw}" height="{BORDER_B}" fill="{bd}"/>
+    <rect x="{x1}" y="{y2}" width="{cw}" height="{BOT_FILL}" fill="{win_bg}"/>
+    <rect x="{x1}" y="{wy_b-1}" width="{cw}" height="1" fill="{bd}"/>
   </g>
   <g id="{prefix}-bottomright">
     <rect x="{x2}" y="{y2}" width="{wr}" height="{hb}" fill="#000000" fill-opacity="0.001"/>
-    <rect x="{wx_r}" y="{y2}" width="{PAD_R}" height="{PAD_B+BORDER_B}" fill="url(#gbr_{uid})"/>
-    <rect x="{x2}" y="{wy_b}" width="{r}" height="{PAD_B}" fill="url(#gb_{uid})"/>
-    <rect x="{x2}" y="{y2}" width="{r}" height="{BORDER_B}" fill="{bd}"/>
+    <rect x="{wx_r}" y="{y2}" width="{PAD_R}" height="{BOT_FILL}" fill="url(#gr_{uid})"/>
+    <rect x="{wx_r}" y="{wy_b}" width="{PAD_R}" height="{PAD_B}" fill="url(#gbr_{uid})"/>
+    <rect x="{x2}" y="{wy_b}" width="{CORNER_R}" height="{PAD_B}" fill="url(#gb_{uid})"/>
+    <rect x="{x2}" y="{y2}" width="{CORNER_R}" height="{BOT_FILL}" fill="{win_bg}"/>
+    <rect x="{wx_r-1}" y="{y2}" width="1" height="{BOT_FILL}" fill="{bd}"/>
+    <rect x="{x2}" y="{wy_b-1}" width="{CORNER_R}" height="1" fill="{bd}"/>
   </g>'''
 
     def maximized_frame(prefix: str, x0: int, y0: int, bg: str) -> str:
@@ -273,23 +287,23 @@ def make_decoration_svg(t: dict) -> str:
   </g>
   <g id="mask-bottomleft">
     <rect x="{x0}" y="{y2}" width="{wl}" height="{hb}" fill="#000000" fill-opacity="0.001"/>
-    <rect x="{wx_l}" y="{y2}" width="{CORNER_R}" height="{BORDER_B}" fill="#000000"/>
+    <rect x="{wx_l}" y="{y2}" width="{CORNER_R}" height="{BOT_FILL}" fill="#000000"/>
   </g>
   <g id="mask-bottom">
     <rect x="{x1}" y="{y2}" width="{cw}" height="{hb}" fill="#000000" fill-opacity="0.001"/>
-    <rect x="{x1}" y="{y2}" width="{cw}" height="{BORDER_B}" fill="#000000"/>
+    <rect x="{x1}" y="{y2}" width="{cw}" height="{BOT_FILL}" fill="#000000"/>
   </g>
   <g id="mask-bottomright">
     <rect x="{x2}" y="{y2}" width="{wr}" height="{hb}" fill="#000000" fill-opacity="0.001"/>
-    <rect x="{x2}" y="{y2}" width="{CORNER_R}" height="{BORDER_B}" fill="#000000"/>
+    <rect x="{x2}" y="{y2}" width="{CORNER_R}" height="{BOT_FILL}" fill="#000000"/>
   </g>'''
 
     defs = shadow_defs("act", t["shadow_active"]) + shadow_defs("inact", t["shadow_inactive"])
     body = "\n".join([
         '  <!-- Stretch borders smoothly as a single quad — prevents vertical tile seams on wide titlebars! -->',
         '  <rect id="hint-stretch-borders" x="0" y="0" width="2" height="2" fill="#00ff00" fill-opacity="0.001"/>',
-        floating_frame("decoration", 10, 10, t["title_active"], t["border_active"], "act"),
-        floating_frame("decoration-inactive", 200, 10, t["title_inactive"], t["border_inactive"], "inact"),
+        floating_frame("decoration", 10, 10, t["title_active"], t["window_bg"], t["border_active"], "act"),
+        floating_frame("decoration-inactive", 200, 10, t["title_inactive"], t["window_bg"], t["border_inactive"], "inact"),
         mask_frame(390, 10),
         maximized_frame("decoration-maximized", 10, 175, t["title_active"]),
         maximized_frame("decoration-maximized-inactive", 130, 175, t["title_inactive"]),

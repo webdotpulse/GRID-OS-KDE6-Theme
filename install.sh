@@ -217,6 +217,8 @@ if [[ -n "$APPLY_MODE" ]]; then
         run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "$DECO_NAME"
         run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft ""
         run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX"
+        run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize "Tiny"
+        run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto "false"
         run_cmd kwriteconfig6 --file kwinrc --group TabBox --key LayoutName "gridos_material"
         run_cmd kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled true
     fi

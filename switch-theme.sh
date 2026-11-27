@@ -503,6 +503,8 @@ if command -v kwriteconfig6 >/dev/null 2>&1; then
     kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "$AURORAE_THEME"
     kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft ""
     kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX"
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize "Tiny"
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto "false"
     kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage "$LNF_ID"
     kwriteconfig6 --file kdeglobals --group Icons --key Theme "$ICON_THEME"
     kwriteconfig6 --file ksplashrc --group KSplash --key Engine "KSplashQML"
