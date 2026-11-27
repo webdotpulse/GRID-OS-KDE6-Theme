@@ -1316,14 +1316,18 @@
   </g>
   <g id="checkbox-normal" transform="translate(10,670)"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="none" stroke="#5f6368" stroke-width="1.8"/></g>
   <g id="checkbox-focused" transform="translate(40,670)"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="none" stroke="#1a73e8" stroke-width="1.8"/></g>
+  <g id="checkbox-disabled" transform="translate(330,670)" opacity="0.45"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="none" stroke="#5f6368" stroke-width="1.8"/></g>
   <g id="checkbox-checked-normal" transform="translate(70,670)"><rect x="1" y="1" width="16" height="16" rx="4.5" fill="#1a73e8"/><path d="M4.8 9.2 L7.8 12.2 L13.5 6.2" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g id="checkbox-checked-focused" transform="translate(100,670)"><rect x="1" y="1" width="16" height="16" rx="4.5" fill="#1765cc"/><path d="M4.8 9.2 L7.8 12.2 L13.5 6.2" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="checkbox-checked-disabled" transform="translate(360,670)" opacity="0.45"><rect x="1" y="1" width="16" height="16" rx="4.5" fill="#5f6368"/><path d="M4.8 9.2 L7.8 12.2 L13.5 6.2" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g id="checkbox-tristate-normal" transform="translate(130,670)"><rect x="1" y="1" width="16" height="16" rx="4.5" fill="#1a73e8"/><line x1="5" y1="9" x2="13" y2="9" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></g>
   <g id="checkbox-tristate-focused" transform="translate(160,670)"><rect x="1" y="1" width="16" height="16" rx="4.5" fill="#1765cc"/><line x1="5" y1="9" x2="13" y2="9" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></g>
   <g id="radio-normal" transform="translate(200,670)"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#5f6368" stroke-width="1.8"/></g>
   <g id="radio-focused" transform="translate(230,670)"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#1a73e8" stroke-width="1.8"/></g>
+  <g id="radio-disabled" transform="translate(390,670)" opacity="0.45"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#5f6368" stroke-width="1.8"/></g>
   <g id="radio-checked-normal" transform="translate(260,670)"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#1a73e8" stroke-width="1.8"/><circle cx="9" cy="9" r="4" fill="#1a73e8"/></g>
   <g id="radio-checked-focused" transform="translate(290,670)"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#1765cc" stroke-width="1.8"/><circle cx="9" cy="9" r="4.2" fill="#1765cc"/></g>
+  <g id="radio-checked-disabled" transform="translate(420,670)" opacity="0.45"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#5f6368" stroke-width="1.8"/><circle cx="9" cy="9" r="4" fill="#5f6368"/></g>
   <g id="arrow-up-normal" transform="translate(10,720)"><path d="M2,7 L5,3.5 L8,7" fill="none" stroke="#202124" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g id="arrow-up-focused" transform="translate(30,720)"><path d="M2,7 L5,3.5 L8,7" fill="none" stroke="#1a73e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g id="arrow-up-disabled" transform="translate(50,720)"><path d="M2,7 L5,3.5 L8,7" fill="none" stroke="#5f6368" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>

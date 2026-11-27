@@ -8,8 +8,8 @@ ConfigModel {
         source: "ConfigGeneral.qml"
     }
     ConfigCategory {
-        name: "Behavior & Button"
-        icon: "configure"
+        name: "Behavior & Search"
+        icon: "system-search"
         source: "ConfigBehavior.qml"
     }
 }

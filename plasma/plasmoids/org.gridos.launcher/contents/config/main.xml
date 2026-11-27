@@ -12,10 +12,10 @@
             <default>false</default>
         </entry>
         <entry name="popupWidth" type="Int">
-            <default>660</default>
+            <default>680</default>
         </entry>
         <entry name="popupHeight" type="Int">
-            <default>600</default>
+            <default>620</default>
         </entry>
         <entry name="gridColumns" type="Int">
             <default>5</default>
@@ -26,11 +26,23 @@
         <entry name="adaptiveCircles" type="Bool">
             <default>true</default>
         </entry>
+        <entry name="iconBadgeStyle" type="Int">
+            <default>0</default>
+        </entry>
+        <entry name="viewMode" type="Int">
+            <default>0</default>
+        </entry>
         <entry name="labelLines" type="Int">
             <default>1</default>
         </entry>
         <entry name="showRecentApps" type="Bool">
             <default>true</default>
+        </entry>
+        <entry name="showRecentFiles" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="recentOrdering" type="Int">
+            <default>0</default>
         </entry>
         <entry name="maxRecentApps" type="Int">
             <default>6</default>
@@ -38,7 +50,19 @@
         <entry name="showCategories" type="Bool">
             <default>true</default>
         </entry>
+        <entry name="showQuickPin" type="Bool">
+            <default>true</default>
+        </entry>
         <entry name="showFooter" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="showUserProfile" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="showQuickPlaces" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="showPowerActions" type="Bool">
             <default>true</default>
         </entry>
         <entry name="defaultTab" type="Int">
@@ -53,8 +77,14 @@
         <entry name="enableKRunner" type="Bool">
             <default>true</default>
         </entry>
+        <entry name="enableWebSearch" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="webSearchEngine" type="Int">
+            <default>0</default>
+        </entry>
         <entry name="searchPlaceholder" type="String">
-            <default>Search your apps, files, and more...</default>
+            <default>Search apps, files, math, or the web...</default>
         </entry>
         <entry name="buttonStyle" type="Int">
             <default>0</default>

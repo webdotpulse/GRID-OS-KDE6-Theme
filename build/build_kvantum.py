@@ -282,14 +282,18 @@ def build_svg(p: dict) -> str:
         # --- Row 10 (y=670): Material 3 Checkboxes & Radio Buttons (18x18 — exact Kvantum IDs!) ---
         f'  <g id="checkbox-normal" transform="translate(10,670)"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="none" stroke="{p["text_muted"]}" stroke-width="1.8"/></g>',
         f'  <g id="checkbox-focused" transform="translate(40,670)"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="none" stroke="{p["accent"]}" stroke-width="1.8"/></g>',
+        f'  <g id="checkbox-disabled" transform="translate(330,670)" opacity="0.45"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="none" stroke="{p["text_muted"]}" stroke-width="1.8"/></g>',
         f'  <g id="checkbox-checked-normal" transform="translate(70,670)"><rect x="1" y="1" width="16" height="16" rx="4.5" fill="{p["accent"]}"/><path d="M4.8 9.2 L7.8 12.2 L13.5 6.2" fill="none" stroke="{p["accent_text"]}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>',
         f'  <g id="checkbox-checked-focused" transform="translate(100,670)"><rect x="1" y="1" width="16" height="16" rx="4.5" fill="{p["accent_hover"]}"/><path d="M4.8 9.2 L7.8 12.2 L13.5 6.2" fill="none" stroke="{p["accent_text"]}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>',
+        f'  <g id="checkbox-checked-disabled" transform="translate(360,670)" opacity="0.45"><rect x="1" y="1" width="16" height="16" rx="4.5" fill="{p["text_muted"]}"/><path d="M4.8 9.2 L7.8 12.2 L13.5 6.2" fill="none" stroke="{p["accent_text"]}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>',
         f'  <g id="checkbox-tristate-normal" transform="translate(130,670)"><rect x="1" y="1" width="16" height="16" rx="4.5" fill="{p["accent"]}"/><line x1="5" y1="9" x2="13" y2="9" stroke="{p["accent_text"]}" stroke-width="2.2" stroke-linecap="round"/></g>',
         f'  <g id="checkbox-tristate-focused" transform="translate(160,670)"><rect x="1" y="1" width="16" height="16" rx="4.5" fill="{p["accent_hover"]}"/><line x1="5" y1="9" x2="13" y2="9" stroke="{p["accent_text"]}" stroke-width="2.2" stroke-linecap="round"/></g>',
         f'  <g id="radio-normal" transform="translate(200,670)"><circle cx="9" cy="9" r="7.2" fill="none" stroke="{p["text_muted"]}" stroke-width="1.8"/></g>',
         f'  <g id="radio-focused" transform="translate(230,670)"><circle cx="9" cy="9" r="7.2" fill="none" stroke="{p["accent"]}" stroke-width="1.8"/></g>',
+        f'  <g id="radio-disabled" transform="translate(390,670)" opacity="0.45"><circle cx="9" cy="9" r="7.2" fill="none" stroke="{p["text_muted"]}" stroke-width="1.8"/></g>',
         f'  <g id="radio-checked-normal" transform="translate(260,670)"><circle cx="9" cy="9" r="7.2" fill="none" stroke="{p["accent"]}" stroke-width="1.8"/><circle cx="9" cy="9" r="4" fill="{p["accent"]}"/></g>',
         f'  <g id="radio-checked-focused" transform="translate(290,670)"><circle cx="9" cy="9" r="7.2" fill="none" stroke="{p["accent_hover"]}" stroke-width="1.8"/><circle cx="9" cy="9" r="4.2" fill="{p["accent_hover"]}"/></g>',
+        f'  <g id="radio-checked-disabled" transform="translate(420,670)" opacity="0.45"><circle cx="9" cy="9" r="7.2" fill="none" stroke="{p["text_muted"]}" stroke-width="1.8"/><circle cx="9" cy="9" r="4" fill="{p["text_muted"]}"/></g>',
 
         # --- Row 11 (y=720): Crisp Material Arrows, Spinners & Tree Expanders ---
         f'  <g id="arrow-up-normal" transform="translate(10,720)"><path d="M2,7 L5,3.5 L8,7" fill="none" stroke="{p["text"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>',
@@ -540,8 +544,16 @@ text.margin.bottom=2
 
 [IndicatorSpinBox]
 inherits=LineEdit
+frame=true
+frame.element=lineedit
+interior=true
+interior.element=lineedit
 indicator.element=spin
-indicator.size=10
+indicator.size=8
+text.margin.left=8
+text.margin.right=8
+text.margin.top=4
+text.margin.bottom=4
 
 [DropDownButton]
 inherits=PanelButtonTool
@@ -781,18 +793,20 @@ interior=false
 [CheckBox]
 inherits=PanelButtonCommand
 frame=false
-interior=false
-indicator.element=checkbox
+interior=true
+interior.element=checkbox
 indicator.size=18
 text.normal.color={p['text']}
+text.focus.color={p['text']}
 
 [RadioButton]
 inherits=PanelButtonCommand
 frame=false
-interior=false
-indicator.element=radio
+interior=true
+interior.element=radio
 indicator.size=18
 text.normal.color={p['text']}
+text.focus.color={p['text']}
 
 [Dock]
 inherits=PanelButtonCommand

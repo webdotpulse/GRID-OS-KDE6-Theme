@@ -185,8 +185,16 @@ text.margin.bottom=2
 
 [IndicatorSpinBox]
 inherits=LineEdit
+frame=true
+frame.element=lineedit
+interior=true
+interior.element=lineedit
 indicator.element=spin
-indicator.size=10
+indicator.size=8
+text.margin.left=8
+text.margin.right=8
+text.margin.top=4
+text.margin.bottom=4
 
 [DropDownButton]
 inherits=PanelButtonTool
@@ -426,18 +434,20 @@ interior=false
 [CheckBox]
 inherits=PanelButtonCommand
 frame=false
-interior=false
-indicator.element=checkbox
+interior=true
+interior.element=checkbox
 indicator.size=18
 text.normal.color=#202124
+text.focus.color=#202124
 
 [RadioButton]
 inherits=PanelButtonCommand
 frame=false
-interior=false
-indicator.element=radio
+interior=true
+interior.element=radio
 indicator.size=18
 text.normal.color=#202124
+text.focus.color=#202124
 
 [Dock]
 inherits=PanelButtonCommand
