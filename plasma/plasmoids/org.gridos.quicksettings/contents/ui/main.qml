@@ -183,14 +183,19 @@ PlasmoidItem {
     // Do Not Disturb + Live Notification Center Model
     NotificationManager.Settings { id: notifSettings }
     NotificationManager.Notifications {
-        id: notificationsModel
+        id: notifHistoryModel
         showExpired: true
         showDismissed: false
         showNotifications: true
         showJobs: false
+        urgencies: NotificationManager.Notifications.LowUrgency
+                   | NotificationManager.Notifications.NormalUrgency
+                   | NotificationManager.Notifications.CriticalUrgency
+        sortMode: NotificationManager.Notifications.SortByDate
+        sortOrder: Qt.DescendingOrder
         groupMode: NotificationManager.Notifications.GroupDisabled
     }
-    readonly property int notificationCount: notificationsModel.count || 0
+    readonly property int notificationCount: notifHistoryModel.count || 0
     readonly property bool dndActive: {
         if (!NotificationManager.Server.valid) return false;
         var until = notifSettings.notificationsInhibitedUntil;
@@ -702,7 +707,7 @@ PlasmoidItem {
                 surfaceTile: root.surfaceTile
                 surfaceHover: root.surfaceHover
                 hairline: root.hairline
-                notificationsModel: notificationsModel
+                notifModel: notifHistoryModel
                 dndActive: root.dndActive
                 onToggleDnd: root.toggleDnd()
                 onOpenNotificationSettings: {

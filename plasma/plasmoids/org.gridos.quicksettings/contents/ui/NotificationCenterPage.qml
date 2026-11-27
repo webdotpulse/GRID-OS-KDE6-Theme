@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.notificationmanager as NotificationManager
 
-// GRID OS Material You Notification Center Sub-Page (DND Switch + Live Notification Cards + Clear All)
+// GRID OS Material You Notification Center Sub-Page (DND Switch + Live Notification Cards + Actions + Clear All)
 ColumnLayout {
     id: notifPageRoot
     property bool isDark: true
@@ -11,12 +11,26 @@ ColumnLayout {
     property color surfaceTile: Qt.rgba(1, 1, 1, 0.08)
     property color surfaceHover: Qt.rgba(1, 1, 1, 0.14)
     property color hairline: Qt.rgba(1, 1, 1, 0.12)
-    property var notificationsModel
+    property var notifModel: null
     property bool dndActive: false
     signal toggleDnd()
     signal openNotificationSettings()
 
     readonly property color accentTextColor: accentColor.hslLightness > 0.58 ? "#202124" : "#ffffff"
+
+    function plainText(raw) {
+        if (!raw) return "";
+        return String(raw)
+            .replace(/<br\s*\/?>/gi, " ")
+            .replace(/<[^>]+>/g, "")
+            .replace(/&amp;/g, "&")
+            .replace(/&lt;/g, "<")
+            .replace(/&gt;/g, ">")
+            .replace(/&quot;/g, "\"")
+            .replace(/&#39;/g, "'")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
 
     spacing: 10
 
@@ -92,11 +106,12 @@ ColumnLayout {
     }
 
     ListView {
+        id: notifListView
         Layout.fillWidth: true
         Layout.preferredHeight: 280
         clip: true
         spacing: 8
-        model: notifPageRoot.notificationsModel
+        model: notifPageRoot.notifModel
 
         delegate: Rectangle {
             id: nCard
@@ -108,6 +123,10 @@ ColumnLayout {
             border.width: 1
             border.color: notifPageRoot.hairline
             Behavior on color { ColorAnimation { duration: 110 } }
+
+            readonly property int rowIdx: index
+            readonly property var actNames: model.actionNames || []
+            readonly property var actLabels: model.actionLabels || []
 
             ColumnLayout {
                 id: nCol
@@ -122,7 +141,7 @@ ColumnLayout {
                     spacing: 8
 
                     Kirigami.Icon {
-                        source: model.applicationIconName || model.iconName || "notifications"
+                        source: model.applicationIconName || model.iconName || model.decoration || "notifications"
                         Layout.preferredWidth: 16
                         Layout.preferredHeight: 16
                     }
@@ -130,6 +149,7 @@ ColumnLayout {
                     Text {
                         Layout.fillWidth: true
                         text: model.applicationName || "Notification"
+                        textFormat: Text.PlainText
                         elide: Text.ElideRight
                         font.pixelSize: 11
                         font.weight: Font.DemiBold
@@ -165,8 +185,8 @@ ColumnLayout {
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                if (notifPageRoot.notificationsModel) {
-                                    notifPageRoot.notificationsModel.close(notifPageRoot.notificationsModel.index(index, 0));
+                                if (notifPageRoot.notifModel) {
+                                    notifPageRoot.notifModel.close(notifPageRoot.notifModel.index(nCard.rowIdx, 0));
                                 }
                             }
                         }
@@ -176,7 +196,8 @@ ColumnLayout {
                 Text {
                     Layout.fillWidth: true
                     visible: text.length > 0
-                    text: model.summary || ""
+                    text: notifPageRoot.plainText(model.summary || model.display)
+                    textFormat: Text.PlainText
                     wrapMode: Text.Wrap
                     maximumLineCount: 2
                     elide: Text.ElideRight
@@ -188,12 +209,55 @@ ColumnLayout {
                 Text {
                     Layout.fillWidth: true
                     visible: text.length > 0
-                    text: model.body || ""
+                    text: notifPageRoot.plainText(model.body)
+                    textFormat: Text.PlainText
                     wrapMode: Text.Wrap
                     maximumLineCount: 4
                     elide: Text.ElideRight
                     font.pixelSize: 11
                     color: Kirigami.Theme.disabledTextColor
+                }
+
+                // Optional Notification Action Pills (e.g. Open, View, Reply)
+                Flow {
+                    Layout.fillWidth: true
+                    Layout.topMargin: 4
+                    spacing: 6
+                    visible: nCard.actNames.length > 0
+
+                    Repeater {
+                        model: nCard.actNames.length
+                        delegate: Rectangle {
+                            height: 24
+                            width: actTxt.implicitWidth + 16
+                            radius: 12
+                            z: 2
+                            color: actMa.containsMouse
+                                   ? Qt.rgba(notifPageRoot.accentColor.r, notifPageRoot.accentColor.g, notifPageRoot.accentColor.b, notifPageRoot.isDark ? 0.30 : 0.22)
+                                   : Qt.rgba(notifPageRoot.accentColor.r, notifPageRoot.accentColor.g, notifPageRoot.accentColor.b, notifPageRoot.isDark ? 0.18 : 0.12)
+                            Text {
+                                id: actTxt
+                                anchors.centerIn: parent
+                                text: (nCard.actLabels && nCard.actLabels[index]) ? nCard.actLabels[index] : nCard.actNames[index]
+                                textFormat: Text.PlainText
+                                font.pixelSize: 10
+                                font.weight: Font.DemiBold
+                                color: notifPageRoot.accentColor
+                            }
+                            MouseArea {
+                                id: actMa
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    if (notifPageRoot.notifModel) {
+                                        var idx = notifPageRoot.notifModel.index(nCard.rowIdx, 0);
+                                        notifPageRoot.notifModel.invokeAction(idx, nCard.actNames[index], NotificationManager.Notifications.Close);
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
@@ -203,8 +267,11 @@ ColumnLayout {
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
-                    if (notifPageRoot.notificationsModel) {
-                        notifPageRoot.notificationsModel.invokeDefaultAction(notifPageRoot.notificationsModel.index(index, 0));
+                    if (notifPageRoot.notifModel) {
+                        var idx = notifPageRoot.notifModel.index(nCard.rowIdx, 0);
+                        if (model.hasDefaultAction) {
+                            notifPageRoot.notifModel.invokeDefaultAction(idx, NotificationManager.Notifications.Close);
+                        }
                     }
                 }
             }
@@ -212,7 +279,7 @@ ColumnLayout {
 
         ColumnLayout {
             anchors.centerIn: parent
-            visible: parent.count === 0
+            visible: notifListView.count === 0
             spacing: 8
             Kirigami.Icon {
                 Layout.alignment: Qt.AlignHCenter
@@ -241,7 +308,7 @@ ColumnLayout {
             Layout.preferredHeight: 34
             radius: 17
             color: clearMa.containsMouse ? notifPageRoot.surfaceHover : notifPageRoot.surfaceTile
-            opacity: (notifPageRoot.notificationsModel && notifPageRoot.notificationsModel.count > 0) ? 1.0 : 0.45
+            opacity: notifListView.count > 0 ? 1.0 : 0.45
             Text {
                 anchors.centerIn: parent
                 text: "Clear all"
@@ -255,10 +322,14 @@ ColumnLayout {
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
-                    if (!notifPageRoot.notificationsModel) return;
-                    notifPageRoot.notificationsModel.clear(NotificationManager.Notifications.ClearExpired);
-                    while (notifPageRoot.notificationsModel.count > 0) {
-                        notifPageRoot.notificationsModel.close(notifPageRoot.notificationsModel.index(0, 0));
+                    if (!notifPageRoot.notifModel) return;
+                    notifPageRoot.notifModel.clear(NotificationManager.Notifications.ClearExpired);
+                    var guard = 0;
+                    while (notifPageRoot.notifModel.count > 0 && guard < 100) {
+                        var before = notifPageRoot.notifModel.count;
+                        notifPageRoot.notifModel.close(notifPageRoot.notifModel.index(0, 0));
+                        if (notifPageRoot.notifModel.count >= before) break;
+                        guard++;
                     }
                 }
             }
