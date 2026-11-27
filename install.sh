@@ -15,6 +15,7 @@ APPLY_LAYOUT=true
 INSTALL_SDDM=false
 APPLY_GTK=false
 APPLY_UX=false
+APPLY_APPS=false
 LIVE_ACCENT=false
 DRY_RUN=false
 
@@ -30,6 +31,8 @@ Options:
   --apply-dark      Install all components AND apply GRID OS Material Dark now
   --no-layout       When applying, keep your existing Plasma panels/widgets intact
   --gtk             Enable accent-synced GTK 3/4 + Libadwaita CSS (+ Flatpak bridge if installed)
+  --apps            Also install matching GRID OS app themes (Kate, VS Code/IDE, Thunderbird,
+                    qBittorrent, LibreOffice, Okular, Telegram, Bash, Vim, Nano)
   --live-accent     Enable systemd user path watcher for live wallpaper-to-accent Material You sync
   --ux              Apply GRID OS shortcuts (Meta launcher, Alt+[/], Meta+Tab), KWin TabBox,
                     smooth animations, 3-column ultrawide tiling, and Roboto/Noto fonts
@@ -45,6 +48,7 @@ while [[ $# -gt 0 ]]; do
         --apply-dark)  APPLY_MODE="dark"; shift ;;
         --no-layout)   APPLY_LAYOUT=false; shift ;;
         --gtk)         APPLY_GTK=true; shift ;;
+        --apps)        APPLY_APPS=true; shift ;;
         --live-accent) LIVE_ACCENT=true; shift ;;
         --ux)          APPLY_UX=true; shift ;;
         --sddm)        INSTALL_SDDM=true; shift ;;
@@ -263,6 +267,12 @@ fi
 if $APPLY_UX; then
     echo "-> Applying GRID OS UX Preset..."
     run_cmd bash "$SCRIPT_DIR/presets/apply-gridos-ux.sh"
+fi
+
+# Optional: Install GRID OS App Themes (Kate, VS Code/IDE, Thunderbird, qBittorrent, LibreOffice, Okular, Shell/Vim/Nano)
+if $APPLY_APPS; then
+    echo "-> Installing GRID OS App Themes..."
+    run_cmd bash "$SCRIPT_DIR/presets/install-app-themes.sh"
 fi
 
 if [[ -z "$APPLY_MODE" ]]; then

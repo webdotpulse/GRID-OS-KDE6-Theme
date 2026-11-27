@@ -27,7 +27,7 @@ A complete, native **KDE Plasma 6** desktop experience built on **Material You (
 | **Icons & Multi-DPI Cursors** | `GridOS-Material`, `GridOS-Material-Dark`, `GridOS-Cursors` | 690+ flat Material SVGs + 2,300+ symlinks with dynamic `ColorScheme-Text` symbolics, plus **24px / 32px / 48px** Xcursor binaries with 12-frame animated Grid Blue spinners. |
 | **Curated 4K Wallpaper Pack** | `wallpapers/GridOS-*` (8 bundles) | 8 bespoke 4K (`3840×2160`) Material You wallpapers spanning all 5 accent families plus Light and Ultrawide compositions. |
 | **GRUB2, Plymouth & SDDM Boot Chain** | `grub/gridos-material`, `plymouth/gridos-material`, `sddm/GridOS-Material-SDDM` | Seamless `#202124` handoff from **GRUB2** bootloader → **Plymouth** splash (with LUKS prompt) → **SDDM** Qt6 login screen (with embedded on-demand Virtual Keyboard) → **KSplash** → **Plasma 6**. |
-| **GTK 3/4, Flatpak, Konsole & Extras** | `gtk/`, `konsole/`, `sounds/`, `browser/`, `extras/` | Accent-synced GTK 3/4 + Libadwaita CSS with **Flatpak theme bridge**, Material acoustic chimes, Konsole profiles, browser themes, plus **Firefox `userChrome.css`**, **Fastfetch preset**, and **VS Code Dark & Light themes**. |
+| **GTK 3/4, Flatpak, Konsole & App Themes** | `gtk/`, `konsole/`, `sounds/`, `browser/`, `extras/` | Accent-synced GTK 3/4 + Libadwaita CSS with **Flatpak bridge**, Material chimes, Konsole profiles, **10 Browser Manifest V3 themes**, plus **Kate/KWrite (10)**, **VS Code & Antigravity IDE (10)**, **Telegram Desktop (10)**, **Thunderbird**, **qBittorrent v5+**, **LibreOffice**, **Okular**, **Firefox**, **Fastfetch**, **Bash `PS1` + `LS_COLORS`**, **Vim**, and **Nano**. |
 
 ## 4K Material You Wallpaper Pack
 
@@ -56,11 +56,14 @@ cd GRID-OS-KDE6-Theme
 # Install all user-level components (no root required)
 ./install.sh
 
-# Full GRID OS Material Dark setup (theme + Shelf + accent GTK/Flatpak + UX preset + KWin TabBox)
-./install.sh --apply-dark --gtk --ux
+# Full GRID OS Material Dark setup (theme + Shelf + accent GTK/Flatpak + UX preset + KWin TabBox + App Themes)
+./install.sh --apply-dark --gtk --ux --apps
 
 # Or Light Mode (add --live-accent to auto-sync colors whenever your wallpaper changes):
-./install.sh --apply-light --gtk --ux --live-accent
+./install.sh --apply-light --gtk --ux --apps --live-accent
+
+# Or install the optional App Theme Suite standalone anytime:
+./presets/install-app-themes.sh
 
 # Optional: Apply minimal GRID OS Files layout to Dolphin
 ./presets/apply-dolphin-gridos.sh
@@ -109,12 +112,20 @@ gridos-shelf-toggle tote-dot off       # on | off | toggle
 gridos-sync-sddm
 ```
 
-## Optional App Extras
+## Optional App Themes (`extras/` & `browser/`)
 
-Matching Material You extras live under [`extras/`](extras/):
+Run `./presets/install-app-themes.sh` (or `./install.sh --apps`) to install matching Material You themes across your installed apps — with automatic Light/Dark/Accent sync via `gridos-theme-switch` for Kate, LibreOffice, Okular, qBittorrent, Vim, and Nano:
+- **Kate & KWrite (`extras/kate/`):** All 10 Light/Dark × 5-accent `KSyntaxHighlighting` themes.
+- **VS Code / Antigravity IDE / VSCodium (`extras/vscode/`):** All 10 Material You Light/Dark × 5-accent color themes.
+- **Chromium-Based Browsers (`browser/`):** 10 frame-matched Manifest V3 themes across Light/Dark × all 5 accents.
+- **Telegram Desktop (`extras/telegram/`):** 10 drag-and-drop `.tdesktop-theme` bundles (Light/Dark × all 5 accents).
+- **Thunderbird (`extras/thunderbird/`):** Auto Light/Dark `userChrome.css` & `userContent.css`.
+- **qBittorrent v5+ (`extras/qbittorrent/`):** Light & Dark folder themes (`config.json` + `stylesheet.qss`) with semantic transfer colors.
+- **LibreOffice (`extras/libreoffice/`):** Dark & Light Application Color Schemes + matching icon style.
+- **Okular (`extras/okular/`):** `#202124` / `#e8eaed` Dark Reading Mode synced with Light/Dark toggles.
 - **Firefox (`extras/firefox/`):** Auto Light/Dark Material 3 pill tabs, rounded URL bar, and menus (`userChrome.css`).
 - **Fastfetch (`extras/fastfetch/`):** Geometric 2×2 **GRID OS** emblem and minimal system summary.
-- **VS Code / VSCodium / Antigravity (`extras/vscode/`):** Installable **GRID OS Material Dark** & **GRID OS Material Light** color theme extension.
+- **Terminal & CLI (`extras/shell/`, `extras/vim/`, `extras/nano/`):** Zero-dependency Material You Bash `PS1` + `LS_COLORS`, Vim Dark/Light colorschemes, and GNU Nano palettes.
 
 ## Rebuilding Assets from Source
 
@@ -130,6 +141,7 @@ python3 build/build_kvantum.py
 python3 build/build_sounds.py
 python3 build/build_plymouth.py
 python3 build/build_grub.py
+python3 build/build_app_themes.py
 python3 build/build_previews.py
 ```
 

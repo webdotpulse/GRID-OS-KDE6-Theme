@@ -1,0 +1,22 @@
+/* GRID OS Material You for Thunderbird Content Views (Settings, Account Central, Add-ons) */
+
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: #f1f3f4 !important;
+    --in-content-box-background: #ffffff !important;
+    --in-content-page-color: #202124 !important;
+    --in-content-primary-button-background: #1a73e8 !important;
+    --in-content-accent-color: #1a73e8 !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --in-content-page-background: #202124 !important;
+      --in-content-box-background: #292a2d !important;
+      --in-content-page-color: #e8eaed !important;
+      --in-content-primary-button-background: #8ab4f8 !important;
+      --in-content-primary-button-text-color: #202124 !important;
+      --in-content-accent-color: #8ab4f8 !important;
+    }
+  }
+}

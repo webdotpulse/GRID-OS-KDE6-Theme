@@ -1,0 +1,94 @@
+{
+  "manifest_version": 3,
+  "version": "1.1.0",
+  "name": "GRID OS Material Light (Lavender) (KDE Frame Match)",
+  "description": "Pixel-matched Material You Light (Lavender) browser theme matching GRID OS KDE 6.",
+  "theme": {
+    "colors": {
+      "frame": [
+        243,
+        238,
+        252
+      ],
+      "frame_inactive": [
+        241,
+        243,
+        244
+      ],
+      "frame_incognito": [
+        40,
+        42,
+        46
+      ],
+      "frame_incognito_inactive": [
+        32,
+        33,
+        36
+      ],
+      "toolbar": [
+        255,
+        255,
+        255
+      ],
+      "tab_text": [
+        32,
+        33,
+        36
+      ],
+      "tab_background_text": [
+        95,
+        99,
+        104
+      ],
+      "tab_background_text_inactive": [
+        128,
+        134,
+        139
+      ],
+      "bookmark_text": [
+        60,
+        64,
+        67
+      ],
+      "ntp_background": [
+        248,
+        249,
+        250
+      ],
+      "ntp_text": [
+        32,
+        33,
+        36
+      ],
+      "ntp_link": [
+        123,
+        76,
+        226
+      ],
+      "omnibox_background": [
+        241,
+        243,
+        244
+      ],
+      "omnibox_text": [
+        32,
+        33,
+        36
+      ],
+      "button_background": [
+        241,
+        243,
+        244
+      ],
+      "toolbar_button_icon": [
+        60,
+        64,
+        67
+      ]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}

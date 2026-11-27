@@ -1,0 +1,110 @@
+/* GRID OS Material You for Mozilla Thunderbird (Auto Light & Dark)
+ * Matches GRID OS KDE 6 surfaces, pill tabs, folder pane, toolbar & quick-filter bar.
+ * Enable in Settings -> Config Editor: toolkit.legacyUserProfileCustomizations.stylesheets = true
+ */
+
+:root {
+  --gridos-bg: #f1f3f4;
+  --gridos-surface: #ffffff;
+  --gridos-header: #edf2fa;
+  --gridos-sidebar: #f8f9fa;
+  --gridos-fg: #202124;
+  --gridos-muted: #5f6368;
+  --gridos-accent: #1a73e8;
+  --gridos-container: #d3e3fd;
+  --gridos-on-container: #041e49;
+  --gridos-border: rgba(60, 64, 67, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gridos-bg: #202124;
+    --gridos-surface: #292a2d;
+    --gridos-header: #282a2e;
+    --gridos-sidebar: #1b1c1f;
+    --gridos-fg: #e8eaed;
+    --gridos-muted: #9aa0a6;
+    --gridos-accent: #8ab4f8;
+    --gridos-container: #004a77;
+    --gridos-on-container: #c2e7ff;
+    --gridos-border: rgba(232, 234, 237, 0.12);
+  }
+}
+
+/* Unified Toolbar, Spaces Bar & Tab Strip */
+#navigation-toolbox,
+#tabs-toolbar,
+unified-toolbar {
+  background-color: var(--gridos-header) !important;
+  color: var(--gridos-fg) !important;
+  border-bottom: 1px solid var(--gridos-border) !important;
+}
+
+#spacesToolbar {
+  background-color: var(--gridos-sidebar) !important;
+  border-right: 1px solid var(--gridos-border) !important;
+}
+
+/* Material 3 Pill Tabs */
+.tabmail-tab .tab-background {
+  border-radius: 16px !important;
+  margin-block: 4px !important;
+  transition: background-color 140ms ease !important;
+}
+
+.tabmail-tab[selected="true"] .tab-background {
+  background-color: var(--gridos-surface) !important;
+  border: 1px solid var(--gridos-border) !important;
+}
+
+/* Folder Pane & Thread / Message List */
+#folderPane,
+#folderTree {
+  background-color: var(--gridos-sidebar) !important;
+  color: var(--gridos-fg) !important;
+}
+
+#threadPane,
+#threadTree,
+#messagePane {
+  background-color: var(--gridos-bg) !important;
+  color: var(--gridos-fg) !important;
+}
+
+#folderTree li.selected > .container,
+#threadTree tr.selected {
+  background-color: var(--gridos-container) !important;
+  color: var(--gridos-on-container) !important;
+  border-radius: 10px !important;
+}
+
+/* Pill Search & Quick-Filter Inputs */
+search-bar,
+#qfb-qs-textbox,
+input[type="search"],
+input[type="text"] {
+  border-radius: 999px !important;
+  background-color: var(--gridos-surface) !important;
+  color: var(--gridos-fg) !important;
+  border: 1px solid var(--gridos-border) !important;
+}
+
+search-bar:focus-within,
+#qfb-qs-textbox:focus {
+  border-color: var(--gridos-accent) !important;
+}
+
+/* Primary Buttons & Rounded Menus */
+button.primary,
+#folderPaneWriteMessage {
+  background-color: var(--gridos-accent) !important;
+  border-radius: 999px !important;
+  border: none !important;
+}
+
+menupopup {
+  --panel-border-radius: 16px !important;
+  --panel-background: var(--gridos-surface) !important;
+  --panel-color: var(--gridos-fg) !important;
+  --panel-border-color: var(--gridos-border) !important;
+}

@@ -1,0 +1,101 @@
+/* GRID OS Material You Light Stylesheet for qBittorrent v5+ */
+
+QMainWindow, QDialog, QWidget {
+    background-color: #f1f3f4;
+    color: #202124;
+}
+
+QToolBar {
+    background-color: #edf2fa;
+    border-bottom: 1px solid #dadce0;
+    spacing: 4px;
+    padding: 4px 8px;
+}
+
+QToolButton {
+    border-radius: 12px;
+    padding: 5px 8px;
+    background: transparent;
+}
+
+QToolButton:hover {
+    background-color: rgba(32, 33, 36, 0.08);
+}
+
+QToolButton:checked, QToolButton:pressed {
+    background-color: #d3e3fd;
+    color: #041e49;
+}
+
+QTreeView, QTableView, QListView {
+    background-color: #ffffff;
+    alternate-background-color: #f8f9fa;
+    border: 1px solid #dadce0;
+    border-radius: 12px;
+    selection-background-color: #d3e3fd;
+    selection-color: #041e49;
+}
+
+QHeaderView::section {
+    background-color: #edf2fa;
+    color: #5f6368;
+    border: none;
+    border-bottom: 1px solid #dadce0;
+    padding: 6px 10px;
+    font-weight: 600;
+}
+
+QTabBar::tab {
+    background: transparent;
+    color: #5f6368;
+    border-radius: 12px;
+    padding: 6px 14px;
+    margin: 2px 3px;
+}
+
+QTabBar::tab:selected {
+    background-color: #d3e3fd;
+    color: #041e49;
+    font-weight: 600;
+}
+
+QProgressBar {
+    background-color: #e8eaed;
+    border: none;
+    border-radius: 7px;
+    text-align: center;
+    color: #202124;
+    min-height: 14px;
+}
+
+QProgressBar::chunk {
+    background-color: #1a73e8;
+    border-radius: 7px;
+}
+
+QLineEdit, QComboBox, QSpinBox {
+    background-color: #ffffff;
+    border: 1px solid #dadce0;
+    border-radius: 12px;
+    padding: 4px 10px;
+    color: #202124;
+}
+
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus {
+    border-color: #1a73e8;
+}
+
+QPushButton {
+    background-color: #ffffff;
+    border: 1px solid #dadce0;
+    border-radius: 14px;
+    padding: 5px 14px;
+    color: #202124;
+}
+
+QPushButton:default {
+    background-color: #1a73e8;
+    border-color: #1a73e8;
+    color: #ffffff;
+    font-weight: 600;
+}

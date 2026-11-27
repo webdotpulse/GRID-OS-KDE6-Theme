@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "colors.dark": {
+    "Log.Normal": "#e8eaed",
+    "Log.Info": "#8ab4f8",
+    "Log.Warning": "#fdd663",
+    "Log.Critical": "#f28b82",
+    "Log.TimeStamp": "#80868b",
+    "TransferList.Downloading": "#8ab4f8",
+    "TransferList.ForcedDownloading": "#aecbfa",
+    "TransferList.DownloadingMetadata": "#c58af9",
+    "TransferList.Allocating": "#9aa0a6",
+    "TransferList.StalledDownloading": "#fdd663",
+    "TransferList.StalledUploading": "#81c995",
+    "TransferList.Uploading": "#81c995",
+    "TransferList.ForcedUploading": "#a8dab5",
+    "TransferList.PausedDownloading": "#80868b",
+    "TransferList.PausedUploading": "#5bb974",
+    "TransferList.CheckingDownloading": "#c58af9",
+    "TransferList.CheckingUploading": "#c58af9",
+    "TransferList.CheckingResumeData": "#c58af9",
+    "TransferList.Moving": "#78d9ec",
+    "TransferList.QueuedDownloading": "#9aa0a6",
+    "TransferList.QueuedUploading": "#9aa0a6",
+    "TransferList.Error": "#f28b82",
+    "TransferList.MissingFiles": "#f28b82",
+    "TransferList.Unknown": "#80868b"
+  }
+}

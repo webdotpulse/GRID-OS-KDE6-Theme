@@ -1,0 +1,94 @@
+{
+  "manifest_version": 3,
+  "version": "1.1.0",
+  "name": "GRID OS Material Dark (Amber) (KDE Frame Match)",
+  "description": "Pixel-matched Material You Dark (Amber) browser theme matching GRID OS KDE 6.",
+  "theme": {
+    "colors": {
+      "frame": [
+        45,
+        42,
+        36
+      ],
+      "frame_inactive": [
+        32,
+        33,
+        36
+      ],
+      "frame_incognito": [
+        26,
+        28,
+        30
+      ],
+      "frame_incognito_inactive": [
+        24,
+        25,
+        28
+      ],
+      "toolbar": [
+        32,
+        33,
+        36
+      ],
+      "tab_text": [
+        232,
+        234,
+        237
+      ],
+      "tab_background_text": [
+        189,
+        193,
+        198
+      ],
+      "tab_background_text_inactive": [
+        154,
+        160,
+        166
+      ],
+      "bookmark_text": [
+        232,
+        234,
+        237
+      ],
+      "ntp_background": [
+        32,
+        33,
+        36
+      ],
+      "ntp_text": [
+        232,
+        234,
+        237
+      ],
+      "ntp_link": [
+        253,
+        214,
+        99
+      ],
+      "omnibox_background": [
+        41,
+        42,
+        45
+      ],
+      "omnibox_text": [
+        232,
+        234,
+        237
+      ],
+      "button_background": [
+        45,
+        48,
+        54
+      ],
+      "toolbar_button_icon": [
+        232,
+        234,
+        237
+      ]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}

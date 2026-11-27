@@ -1,0 +1,15 @@
+# GRID OS Material You Dark for GNU Nano
+set linenumbers
+set mouse
+set softwrap
+set titlecolor bold,#e8eaed,#282a2e
+set promptcolor #c2e7ff,#004a77
+set statuscolor bold,#202124,#8ab4f8
+set errorcolor bold,#202124,#f28b82
+set spotlightcolor #202124,#fdd663
+set selectedcolor #c2e7ff,#004a77
+set stripecolor ,#292a2d
+set scrollercolor #8ab4f8,#292a2d
+set numbercolor #80868b,#1b1c1f
+set keycolor bold,#8ab4f8,#202124
+set functioncolor #9aa0a6,#202124

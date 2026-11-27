@@ -524,6 +524,40 @@ if [[ -f "$LOCAL_SHARE/konsole/GridOS-Terminal.profile" ]]; then
     sed -i "s/^ColorScheme=.*/ColorScheme=$KONSOLE_SCHEME/" "$LOCAL_SHARE/konsole/GridOS-Terminal.profile" || true
 fi
 
+# Sync optional app themes (Kate/KWrite, LibreOffice, Okular, qBittorrent, Vim, Nano) when installed
+if [[ -d "$LOCAL_SHARE/org.kde.syntax-highlighting/themes" ]] && command -v kwriteconfig6 >/dev/null 2>&1; then
+    KATE_SFX=""
+    [[ -n "$ACCENT_SUFFIX" ]] && KATE_SFX=" (${ACCENT_SUFFIX})"
+    KATE_NAME="GRID OS Material ${NEW_MODE^}${KATE_SFX}"
+    if [[ -f "$LOCAL_SHARE/org.kde.syntax-highlighting/themes/gridos-material-${NEW_MODE}$([[ "$NEW_ACCENT" != "blue" ]] && echo "-${NEW_ACCENT}").theme" ]]; then
+        kwriteconfig6 --file katerc --group "KTextEditor Renderer" --key "Auto Color Theme Selection" false
+        kwriteconfig6 --file katerc --group "KTextEditor Renderer" --key "Color Theme" "$KATE_NAME"
+        kwriteconfig6 --file kwriterc --group "KTextEditor Renderer" --key "Auto Color Theme Selection" false
+        kwriteconfig6 --file kwriterc --group "KTextEditor Renderer" --key "Color Theme" "$KATE_NAME"
+    fi
+fi
+
+if [[ -x "$HOME/.local/bin/gridos-libreoffice-sync" ]]; then
+    python3 "$HOME/.local/bin/gridos-libreoffice-sync" "--$NEW_MODE" >/dev/null 2>&1 || true
+fi
+
+if [[ -f "$LOCAL_CONFIG/gridos/okular-sync-enabled" && -x "$HOME/.local/bin/gridos-okular-sync" ]]; then
+    bash "$HOME/.local/bin/gridos-okular-sync" "--$NEW_MODE" >/dev/null 2>&1 || true
+fi
+
+if [[ -f "$LOCAL_CONFIG/gridos/vim-mode.vim" ]]; then
+    printf '" Managed by gridos-theme-switch\nset termguicolors\ncolorscheme gridos-%s\n' "$NEW_MODE" > "$LOCAL_CONFIG/gridos/vim-mode.vim"
+fi
+
+if [[ -f "$LOCAL_CONFIG/nano/gridos-${NEW_MODE}.nanorc" ]]; then
+    ln -sfn "$LOCAL_CONFIG/nano/gridos-${NEW_MODE}.nanorc" "$LOCAL_CONFIG/nano/gridos-active.nanorc"
+fi
+
+if [[ -f "$LOCAL_CONFIG/qBittorrent/qBittorrent.conf" && -d "$LOCAL_CONFIG/qBittorrent/themes/gridos-material-${NEW_MODE}" ]]; then
+    sed -i "s|General\\\\CustomUIThemePath=.*gridos-material-.*|General\\\\CustomUIThemePath=$LOCAL_CONFIG/qBittorrent/themes/gridos-material-${NEW_MODE}|" \
+        "$LOCAL_CONFIG/qBittorrent/qBittorrent.conf" 2>/dev/null || true
+fi
+
 if [[ -d "$LOCAL_CONFIG/Kvantum/$KVANTUM_THEME" ]]; then
     mkdir -p "$LOCAL_CONFIG/Kvantum"
     cat > "$LOCAL_CONFIG/Kvantum/kvantum.kvconfig" << EOF

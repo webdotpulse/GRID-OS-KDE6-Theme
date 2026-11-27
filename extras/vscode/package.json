@@ -1,8 +1,8 @@
 {
   "name": "gridos-material-theme",
   "displayName": "GRID OS Material You Theme",
-  "description": "Official Material 3 Light & Dark color themes matching GRID OS KDE 6 Theme",
-  "version": "1.0.0",
+  "description": "Material 3 Light & Dark color themes across all 5 GRID OS accents for VS Code, Antigravity IDE & VSCodium",
+  "version": "1.1.0",
   "publisher": "gridos-theme",
   "license": "GPL-3.0-or-later",
   "engines": {
@@ -19,9 +19,49 @@
         "path": "./gridos-material-dark.json"
       },
       {
+        "label": "GRID OS Material Dark (Sage)",
+        "uiTheme": "vs-dark",
+        "path": "./gridos-material-dark-sage.json"
+      },
+      {
+        "label": "GRID OS Material Dark (Lavender)",
+        "uiTheme": "vs-dark",
+        "path": "./gridos-material-dark-lavender.json"
+      },
+      {
+        "label": "GRID OS Material Dark (Coral)",
+        "uiTheme": "vs-dark",
+        "path": "./gridos-material-dark-coral.json"
+      },
+      {
+        "label": "GRID OS Material Dark (Amber)",
+        "uiTheme": "vs-dark",
+        "path": "./gridos-material-dark-amber.json"
+      },
+      {
         "label": "GRID OS Material Light",
         "uiTheme": "vs",
         "path": "./gridos-material-light.json"
+      },
+      {
+        "label": "GRID OS Material Light (Sage)",
+        "uiTheme": "vs",
+        "path": "./gridos-material-light-sage.json"
+      },
+      {
+        "label": "GRID OS Material Light (Lavender)",
+        "uiTheme": "vs",
+        "path": "./gridos-material-light-lavender.json"
+      },
+      {
+        "label": "GRID OS Material Light (Coral)",
+        "uiTheme": "vs",
+        "path": "./gridos-material-light-coral.json"
+      },
+      {
+        "label": "GRID OS Material Light (Amber)",
+        "uiTheme": "vs",
+        "path": "./gridos-material-light-amber.json"
       }
     ]
   }

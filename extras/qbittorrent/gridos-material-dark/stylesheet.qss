@@ -1,0 +1,116 @@
+/* GRID OS Material You Dark Stylesheet for qBittorrent v5+ */
+
+QMainWindow, QDialog, QWidget {
+    background-color: #202124;
+    color: #e8eaed;
+}
+
+QToolBar {
+    background-color: #282a2e;
+    border-bottom: 1px solid #303134;
+    spacing: 4px;
+    padding: 4px 8px;
+}
+
+QToolButton {
+    border-radius: 12px;
+    padding: 5px 8px;
+    background: transparent;
+}
+
+QToolButton:hover {
+    background-color: rgba(232, 234, 237, 0.10);
+}
+
+QToolButton:checked, QToolButton:pressed {
+    background-color: #004a77;
+    color: #c2e7ff;
+}
+
+QTreeView, QTableView, QListView {
+    background-color: #202124;
+    alternate-background-color: #242629;
+    border: 1px solid #303134;
+    border-radius: 12px;
+    selection-background-color: #004a77;
+    selection-color: #c2e7ff;
+}
+
+QHeaderView::section {
+    background-color: #282a2e;
+    color: #9aa0a6;
+    border: none;
+    border-bottom: 1px solid #303134;
+    padding: 6px 10px;
+    font-weight: 600;
+}
+
+QTabBar::tab {
+    background: transparent;
+    color: #9aa0a6;
+    border-radius: 12px;
+    padding: 6px 14px;
+    margin: 2px 3px;
+}
+
+QTabBar::tab:selected {
+    background-color: #004a77;
+    color: #c2e7ff;
+    font-weight: 600;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: rgba(232, 234, 237, 0.08);
+    color: #e8eaed;
+}
+
+QProgressBar {
+    background-color: #35363a;
+    border: none;
+    border-radius: 7px;
+    text-align: center;
+    color: #e8eaed;
+    min-height: 14px;
+}
+
+QProgressBar::chunk {
+    background-color: #8ab4f8;
+    border-radius: 7px;
+}
+
+QLineEdit, QComboBox, QSpinBox {
+    background-color: #1b1c1f;
+    border: 1px solid #3c4043;
+    border-radius: 12px;
+    padding: 4px 10px;
+    color: #e8eaed;
+}
+
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus {
+    border-color: #8ab4f8;
+}
+
+QPushButton {
+    background-color: #292a2d;
+    border: 1px solid #3c4043;
+    border-radius: 14px;
+    padding: 5px 14px;
+    color: #e8eaed;
+}
+
+QPushButton:hover {
+    background-color: #35363a;
+}
+
+QPushButton:default {
+    background-color: #8ab4f8;
+    border-color: #8ab4f8;
+    color: #202124;
+    font-weight: 600;
+}
+
+QStatusBar {
+    background-color: #1b1c1f;
+    border-top: 1px solid #303134;
+    color: #9aa0a6;
+}
