@@ -123,6 +123,10 @@ interior.element=tbutton
 
 [ToolbarButton]
 inherits=PanelButtonTool
+indicator.element=tarrow
+indicator.size=0
+text.margin.left=6
+text.margin.right=6
 
 [GenericFrame]
 inherits=PanelButtonCommand
@@ -186,8 +190,8 @@ indicator.size=10
 
 [DropDownButton]
 inherits=PanelButtonTool
-indicator.element=arrow-down
-indicator.size=9
+indicator.element=tarrow-down
+indicator.size=0
 
 [IndicatorArrow]
 indicator.element=arrow

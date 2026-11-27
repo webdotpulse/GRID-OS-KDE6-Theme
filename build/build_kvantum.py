@@ -304,6 +304,16 @@ def build_svg(p: dict) -> str:
         f'  <g id="arrow-right-normal" transform="translate(220,720)"><path d="M3.5,2 L7,5 L3.5,8" fill="none" stroke="{p["text"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>',
         f'  <g id="arrow-right-focused" transform="translate(240,720)"><path d="M3.5,2 L7,5 L3.5,8" fill="none" stroke="{p["accent"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>',
         f'  <g id="arrow-right-disabled" transform="translate(260,720)"><path d="M3.5,2 L7,5 L3.5,8" fill="none" stroke="{p["text_muted"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>',
+        # Transparent toolbar popup-arrow stubs (keeps Dolphin/KDE toolbars minimal without Default.svg fallback)
+        '  <rect id="tarrow-down-normal"   x="280" y="720" width="1" height="1" fill="#000000" fill-opacity="0"/>',
+        '  <rect id="tarrow-down-focused"  x="282" y="720" width="1" height="1" fill="#000000" fill-opacity="0"/>',
+        '  <rect id="tarrow-down-pressed"  x="284" y="720" width="1" height="1" fill="#000000" fill-opacity="0"/>',
+        '  <rect id="tarrow-down-toggled"  x="286" y="720" width="1" height="1" fill="#000000" fill-opacity="0"/>',
+        '  <rect id="tarrow-down-disabled" x="288" y="720" width="1" height="1" fill="#000000" fill-opacity="0"/>',
+        '  <rect id="tarrow-normal"        x="290" y="720" width="1" height="1" fill="#000000" fill-opacity="0"/>',
+        '  <rect id="tarrow-focused"       x="292" y="720" width="1" height="1" fill="#000000" fill-opacity="0"/>',
+        '  <rect id="tarrow-pressed"       x="294" y="720" width="1" height="1" fill="#000000" fill-opacity="0"/>',
+        '  <rect id="tarrow-disabled"      x="296" y="720" width="1" height="1" fill="#000000" fill-opacity="0"/>',
 
         # SpinBox +/- indicators
         f'  <g id="spin-plus-normal" transform="translate(300,720)"><path d="M5,2 L5,8 M2,5 L8,5" stroke="{p["text"]}" stroke-width="1.6" stroke-linecap="round"/></g>',
@@ -468,6 +478,10 @@ interior.element=tbutton
 
 [ToolbarButton]
 inherits=PanelButtonTool
+indicator.element=tarrow
+indicator.size=0
+text.margin.left=6
+text.margin.right=6
 
 [GenericFrame]
 inherits=PanelButtonCommand
@@ -531,8 +545,8 @@ indicator.size=10
 
 [DropDownButton]
 inherits=PanelButtonTool
-indicator.element=arrow-down
-indicator.size=9
+indicator.element=tarrow-down
+indicator.size=0
 
 [IndicatorArrow]
 indicator.element=arrow
