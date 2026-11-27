@@ -13,6 +13,7 @@ import org.kde.plasma.private.brightnesscontrolplugin as BrightnessPlugin
 import org.kde.plasma.private.sessions as Sessions
 import org.kde.plasma.workspace.dbus as DBus
 import org.kde.notificationmanager as NotificationManager
+import org.kde.plasma.private.clipboard as Clipboard
 import org.kde.bluezqt as BluezQt
 import org.kde.coreaddons as KCoreAddons
 import org.kde.kitemmodels as KItemModels
@@ -198,6 +199,11 @@ PlasmoidItem {
         groupMode: NotificationManager.Notifications.GroupDisabled
     }
     readonly property int notificationCount: notifHistoryModel.count || 0
+
+    // Native Plasma 6 Clipboard History Model (instant, live, zero subprocesses)
+    Clipboard.HistoryModel {
+        id: clipHistoryModel
+    }
     readonly property bool dndActive: {
         if (!NotificationManager.Server.valid) return false;
         var until = notifSettings.notificationsInhibitedUntil;
@@ -651,7 +657,7 @@ PlasmoidItem {
                         if (root.currentPage === "bluetooth") return "Bluetooth Devices";
                         if (root.currentPage === "calendar") return "Calendar";
                         if (root.currentPage === "notifications") return "Notifications (" + root.notificationCount + ")";
-                        if (root.currentPage === "clipboard") return "Clipboard History";
+                        if (root.currentPage === "clipboard") return "Clipboard (" + clipHistoryModel.count + ")";
                         return "";
                     }
                     font.pixelSize: 15
@@ -744,6 +750,7 @@ PlasmoidItem {
                 surfaceTile: root.surfaceTile
                 surfaceHover: root.surfaceHover
                 hairline: root.hairline
+                clipModel: clipHistoryModel
             }
 
             // =================================================================
@@ -1086,7 +1093,9 @@ PlasmoidItem {
                     QuickTile {
                         iconName: "edit-paste-symbolic"
                         title: "Clipboard"
-                        subtitle: "History"
+                        subtitle: clipHistoryModel.count > 0
+                                  ? (clipHistoryModel.count === 1 ? "1 item" : (clipHistoryModel.count + " items"))
+                                  : "Empty"
                         active: false
                         expandable: true
                         onClicked: root.currentPage = "clipboard"
