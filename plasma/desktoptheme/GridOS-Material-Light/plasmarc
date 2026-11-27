@@ -1,0 +1,17 @@
+[Settings]
+FallbackTheme=default
+
+[Wallpaper]
+defaultWallpaperTheme=GridOS-Material-Day
+defaultFileSuffix=.png
+defaultWidth=3840
+defaultHeight=2160
+
+[AdaptiveTransparency]
+enabled=true
+
+[ContrastEffect]
+enabled=true
+contrast=0.18
+intensity=0.95
+saturation=1.45

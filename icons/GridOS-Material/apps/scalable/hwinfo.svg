@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- Soft GRID OS elevation shadow -->
+  <circle cx="24" cy="25.2" r="21" fill="#000000" fill-opacity="0.14"/>
+  <!-- Adaptive circular badge (pure Material You surface) -->
+  <circle cx="24" cy="24" r="21" fill="#455a64"/>
+  <!-- Subtle tactile lower-half tonal depth -->
+  <path d="M 3,24 A 21,21 0 0,0 45,24 Z" fill="#263238" fill-opacity="0.28"/>
+  <!-- Crisp optical rim -->
+  <circle cx="24" cy="24" r="20.5" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
+  <rect x="17" y="17" width="14" height="14" rx="2.5" fill="#ffffff"/>
+  <rect x="20.5" y="20.5" width="7" height="7" rx="1" fill="#4285f4"/>
+  <path d="M 20,13 L 20,16 M 24,13 L 24,16 M 28,13 L 28,16 M 20,32 L 20,35 M 24,32 L 24,35 M 28,32 L 28,35 M 13,20 L 16,20 M 13,24 L 16,24 M 13,28 L 16,28 M 32,20 L 35,20 M 32,24 L 35,24 M 32,28 L 35,28" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+</svg>

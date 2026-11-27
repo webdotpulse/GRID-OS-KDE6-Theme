@@ -1,0 +1,149 @@
+# GRID OS Material Dark — Plymouth Boot Splash Script
+# Background: #202124 (32/255, 33/255, 36/255)
+Window.SetBackgroundTopColor(0.1255, 0.1294, 0.1412);
+Window.SetBackgroundBottomColor(0.1255, 0.1294, 0.1412);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+cx = Math.Int(screen_w / 2);
+cy = Math.Int(screen_h / 2);
+
+# GRID OS Emblem + "GRID OS" Roboto wordmark
+logo_img = Image("logo.png");
+logo_sprite = Sprite(logo_img);
+logo_x = cx - Math.Int(logo_img.GetWidth() / 2);
+logo_y = cy - Math.Int(logo_img.GetHeight() / 2) - 34;
+logo_sprite.SetPosition(logo_x, logo_y, 10);
+
+# Subtitle ("Powered by KDE Plasma 6")
+subtitle_img = Image("subtitle.png");
+subtitle_sprite = Sprite(subtitle_img);
+sub_x = cx - Math.Int(subtitle_img.GetWidth() / 2);
+sub_y = logo_y + logo_img.GetHeight() + 44;
+subtitle_sprite.SetPosition(sub_x, sub_y, 10);
+
+# Indeterminate Grid Blue Material pill progress bar
+track_img = Image("bar_track.png");
+fill_img = Image("bar_fill.png");
+mask_img = Image("bar_mask.png");
+
+track_w = track_img.GetWidth();
+track_h = track_img.GetHeight();
+fill_w = fill_img.GetWidth();
+
+track_x = cx - Math.Int(track_w / 2);
+track_y = logo_y + logo_img.GetHeight() + 20;
+
+track_sprite = Sprite(track_img);
+track_sprite.SetPosition(track_x, track_y, 10);
+
+fill_sprite = Sprite(fill_img);
+fill_sprite.SetPosition(track_x - fill_w, track_y, 11);
+
+# Solid #202124 masks flanking the track so the sliding bar clips cleanly at track edges
+left_mask = Sprite(mask_img);
+left_mask.SetPosition(track_x - mask_img.GetWidth(), track_y - 2, 12);
+
+right_mask = Sprite(mask_img);
+right_mask.SetPosition(track_x + track_w, track_y - 2, 12);
+
+# Smooth cubic ease-in-out sliding loop at 50 Hz
+anim_tick = 0;
+anim_period = 60;
+
+fun refresh_callback() {
+    anim_tick = (anim_tick + 1) % anim_period;
+    t = anim_tick / anim_period;
+    if (t < 0.5) {
+        eased = 4 * t * t * t;
+    } else {
+        u = -2 * t + 2;
+        eased = 1 - (u * u * u) / 2;
+    }
+    fx = track_x - fill_w + Math.Int(eased * (track_w + fill_w));
+    fill_sprite.SetX(fx);
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# Optional system message below subtitle
+msg_sprite = Sprite();
+msg_sprite.SetPosition(cx, sub_y + 34, 20);
+
+fun message_callback(text) {
+    if (!text || text == "") {
+        msg_sprite.SetOpacity(0);
+        return;
+    }
+    img = Image.Text(text, 0.60, 0.63, 0.65);
+    msg_sprite.SetImage(img);
+    msg_sprite.SetPosition(cx - Math.Int(img.GetWidth() / 2), sub_y + 34, 20);
+    msg_sprite.SetOpacity(1);
+}
+Plymouth.SetMessageFunction(message_callback);
+
+# LUKS / disk passphrase prompt support
+pwd_field_img = Image("password_field.png");
+pwd_dot_img = Image("password_dot.png");
+pwd_field_sprite = Sprite(pwd_field_img);
+pwd_field_sprite.SetOpacity(0);
+pwd_prompt_sprite = Sprite();
+pwd_prompt_sprite.SetOpacity(0);
+pwd_bullets = [];
+
+fun hide_password_ui() {
+    pwd_field_sprite.SetOpacity(0);
+    pwd_prompt_sprite.SetOpacity(0);
+    for (i = 0; pwd_bullets[i]; i++) {
+        pwd_bullets[i].SetOpacity(0);
+    }
+}
+
+fun display_normal_callback() {
+    hide_password_ui();
+}
+
+fun display_password_callback(prompt, bullets) {
+    prompt_img = Image.Text(prompt, 0.91, 0.92, 0.93);
+    px = cx - Math.Int(prompt_img.GetWidth() / 2);
+    py = sub_y + 36;
+    pwd_prompt_sprite.SetImage(prompt_img);
+    pwd_prompt_sprite.SetPosition(px, py, 30);
+    pwd_prompt_sprite.SetOpacity(1);
+
+    fx = cx - Math.Int(pwd_field_img.GetWidth() / 2);
+    fy = py + prompt_img.GetHeight() + 12;
+    pwd_field_sprite.SetPosition(fx, fy, 30);
+    pwd_field_sprite.SetOpacity(1);
+
+    max_bullets = 24;
+    if (bullets > max_bullets) bullets = max_bullets;
+    dot_step = 11;
+    start_x = fx + 18;
+    dot_y = fy + Math.Int((pwd_field_img.GetHeight() - pwd_dot_img.GetHeight()) / 2);
+
+    for (i = 0; i < max_bullets; i++) {
+        if (!pwd_bullets[i]) {
+            pwd_bullets[i] = Sprite(pwd_dot_img);
+            pwd_bullets[i].SetPosition(start_x + i * dot_step, dot_y, 31);
+        }
+        if (i < bullets) {
+            pwd_bullets[i].SetOpacity(1);
+        } else {
+            pwd_bullets[i].SetOpacity(0);
+        }
+    }
+}
+
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+fun quit_callback() {
+    logo_sprite.SetOpacity(0);
+    subtitle_sprite.SetOpacity(0);
+    track_sprite.SetOpacity(0);
+    fill_sprite.SetOpacity(0);
+    left_mask.SetOpacity(0);
+    right_mask.SetOpacity(0);
+    hide_password_ui();
+}
+Plymouth.SetQuitFunction(quit_callback);

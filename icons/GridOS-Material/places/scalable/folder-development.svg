@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- Subtle shadow -->
+  <rect x="4" y="16.2" width="40" height="24.8" rx="4.5" fill="#000000" fill-opacity="0.14"/>
+  <!-- Back tab -->
+  <path d="M 4,12.5 C 4,10.3 5.8,8.5 8,8.5 L 18.5,8.5 C 19.6,8.5 20.6,9 21.3,9.8 L 24,13 L 40,13 C 42.2,13 44,14.8 44,17 L 44,35.5 C 44,37.7 42.2,39.5 40,39.5 L 8,39.5 C 5.8,39.5 4,37.7 4,35.5 Z" fill="#1967d2"/>
+  <!-- Crisp paper sheet accent -->
+  <rect x="7" y="13.8" width="34" height="5" rx="2" fill="#e8f0fe"/>
+  <!-- Front folder flap (pure GRID OS Material Blue) -->
+  <rect x="4" y="15.8" width="40" height="24" rx="4.2" fill="#4285f4"/>
+  <!-- Subtle lower tonal band -->
+  <path d="M 4,33 L 44,33 L 44,35.6 C 44,37.9 42.1,39.8 39.8,39.8 L 8.2,39.8 C 5.9,39.8 4,37.9 4,35.6 Z" fill="#1a73e8" fill-opacity="0.42"/>
+  <!-- Top inner rim highlight -->
+  <line x1="8.2" y1="16.6" x2="39.8" y2="16.6" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" stroke-linecap="round"/>
+  <g fill="#ffffff" stroke="#ffffff">
+    <path d="M 21,24 L 17.5,27.5 L 21,31 M 27,24 L 30.5,27.5 L 27,31" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

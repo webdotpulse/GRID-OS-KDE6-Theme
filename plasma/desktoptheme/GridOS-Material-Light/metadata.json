@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "GRID OS KDE 6 Theme",
+                "Email": "theme@gridos-kde6.local"
+            }
+        ],
+        "Description": "Modern GRID OS Material You frosted light desktop theme for KDE Plasma 6",
+        "EnabledByDefault": true,
+        "Id": "GridOS-Material-Light",
+        "License": "GPL-3.0-or-later",
+        "Name": "GRID OS Material Light",
+        "Version": "1.1.0",
+        "Website": "https://kde.org"
+    },
+    "X-Plasma-API": "5.0",
+    "X-Plasma-FallbackTheme": "default"
+}

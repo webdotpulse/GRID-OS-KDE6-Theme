@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+  <defs>
+    <style id="current-color-scheme" type="text/css">
+      .ColorScheme-Text { color:#e8eaed; }
+    </style>
+  </defs>
+  <g class="ColorScheme-Text" style="color:#e8eaed;">
+<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="11" cy="11" rx="3.2" ry="7" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="4" y1="11" x2="18" y2="11" stroke="currentColor" stroke-width="1.4"/>
+  </g>
+</svg>

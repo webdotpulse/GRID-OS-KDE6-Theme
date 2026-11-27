@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "gridos-theme@local",
+                "Name": "GRID OS KDE 6 Theme"
+            }
+        ],
+        "Category": "Windows and Tasks",
+        "Description": "GRID OS Desks virtual desktop pill switcher with 1-click Desk creation, wheel switching, and Overview trigger",
+        "EnabledByDefault": true,
+        "Icon": "preferences-desktop-virtual",
+        "Id": "org.gridos.desks",
+        "License": "GPL-3.0-or-later",
+        "Name": "GRID OS Desks Switcher",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

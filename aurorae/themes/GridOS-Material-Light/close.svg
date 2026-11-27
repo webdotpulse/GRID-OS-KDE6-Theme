@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="28" viewBox="0 0 160 28">
+  <g id="active-center">
+    <rect x="0" y="0" width="28" height="28" fill="#000000" fill-opacity="0.001"/>
+    <path d="M 9.8,9.8 L 18.2,18.2 M 18.2,9.8 L 9.8,18.2" fill="none" stroke="#3c4043" stroke-width="1.65" stroke-linecap="round"/>
+  </g>
+  <g id="hover-center">
+    <rect x="32" y="0" width="28" height="28" fill="#000000" fill-opacity="0.001"/>
+    <circle cx="46" cy="14" r="12" fill="#d93025" fill-opacity="0.14"/>
+    <path d="M 41.8,9.8 L 50.2,18.2 M 50.2,9.8 L 41.8,18.2" fill="none" stroke="#c5221f" stroke-width="1.65" stroke-linecap="round"/>
+  </g>
+  <g id="pressed-center">
+    <rect x="64" y="0" width="28" height="28" fill="#000000" fill-opacity="0.001"/>
+    <circle cx="78" cy="14" r="12" fill="#d93025" fill-opacity="0.92"/>
+    <path d="M 73.8,9.8 L 82.2,18.2 M 82.2,9.8 L 73.8,18.2" fill="none" stroke="#ffffff" stroke-width="1.65" stroke-linecap="round"/>
+  </g>
+  <g id="inactive-center">
+    <rect x="96" y="0" width="28" height="28" fill="#000000" fill-opacity="0.001"/>
+    <path d="M 105.8,9.8 L 114.2,18.2 M 114.2,9.8 L 105.8,18.2" fill="none" stroke="#80868b" stroke-width="1.65" stroke-linecap="round"/>
+  </g>
+  <g id="deactivated-center">
+    <rect x="128" y="0" width="28" height="28" fill="#000000" fill-opacity="0.001"/>
+    <path d="M 137.8,9.8 L 146.2,18.2 M 146.2,9.8 L 137.8,18.2" fill="none" stroke="#bdc1c6" stroke-width="1.65" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+[Sound Theme]
+Name=GRID OS Material
+Comment=Soft, crisp GRID OS Material You acoustic UI sound theme for KDE Plasma 6
+Inherits=ocean,freedesktop
+Directories=stereo
+Example=theme-demo
+
+[stereo]
+OutputProfile=stereo

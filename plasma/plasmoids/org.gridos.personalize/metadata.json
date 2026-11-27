@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "gridos-theme@local",
+                "Name": "GRID OS KDE 6 Theme"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "GRID OS Wallpaper & Style Personalization Hub for Light/Dark Mode, Material You Accents, 4K Wallpapers, Day/Night Schedule, Kvantum Style, and Sound Theme",
+        "EnabledByDefault": true,
+        "Icon": "preferences-desktop-theme-global",
+        "Id": "org.gridos.personalize",
+        "License": "GPL-3.0-or-later",
+        "Name": "Wallpaper & Style",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

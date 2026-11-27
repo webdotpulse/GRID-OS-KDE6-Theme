@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=GRID OS Material Dark
+Description=Authentic GRID OS Material You boot splash screen
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/gridos-material
+ScriptFile=/usr/share/plymouth/themes/gridos-material/gridos-material.script

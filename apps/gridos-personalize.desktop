@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Wallpaper & Style
+GenericName=GRID OS Personalization Hub
+Comment=Customize GRID OS Material You Light/Dark mode, dynamic accents, 4K wallpapers, Day/Night schedule, Kvantum widgets, and sound theme
+Exec=plasmawindowed org.gridos.personalize
+Icon=preferences-desktop-theme-global
+Categories=Settings;DesktopSettings;Qt;KDE;
+Keywords=gridos;theme;wallpaper;style;accent;material;dark;light;kvantum;sound;
+StartupNotify=true

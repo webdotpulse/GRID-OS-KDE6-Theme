@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- Soft shadow -->
+  <path d="M 10,8 C 10,6.3 11.3,5 13,5 L 29,5 L 38,14 L 38,41 C 38,42.7 36.7,44 35,44 L 13,44 C 11.3,44 10,42.7 10,41 Z" fill="#000000" fill-opacity="0.12" transform="translate(0,1.2)"/>
+  <!-- Paper card -->
+  <path d="M 10,8 C 10,6.3 11.3,5 13,5 L 29,5 L 38,14 L 38,41 C 38,42.7 36.7,44 35,44 L 13,44 C 11.3,44 10,42.7 10,41 Z" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
+  <!-- Folded corner -->
+  <path d="M 29,5 L 29,12 C 29,13.1 29.9,14 31,14 L 38,14 Z" fill="#d3e3fd"/>
+  <!-- Accent strip -->
+  <rect x="10" y="5" width="3.5" height="39" rx="1.7" fill="#1a73e8"/>
+  <path d="M 20,18 L 16.5,22.5 L 20,27 M 28,18 L 31.5,22.5 L 28,27 M 25.2,17 L 22.8,28" fill="none" stroke="#1a73e8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="11.5" y="30.5" width="25" height="8" rx="2" fill="#1a73e8"/>
+  <text x="24" y="36.6" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="700" font-size="6.4" fill="#ffffff">PY</text>
+</svg>

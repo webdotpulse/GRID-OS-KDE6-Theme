@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "gridos-theme@local",
+                "Name": "GRID OS KDE 6 Theme"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "GRID OS Tote (Holding Space) Shelf pill for quick access & drag-and-drop of recent Screenshots and Downloads",
+        "EnabledByDefault": true,
+        "Icon": "folder-download",
+        "Id": "org.gridos.tote",
+        "License": "GPL-3.0-or-later",
+        "Name": "GRID OS Tote (Holding Space)",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

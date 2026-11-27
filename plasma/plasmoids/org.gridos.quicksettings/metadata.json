@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "gridos-theme@local",
+                "Name": "GRID OS KDE 6 Theme"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Unified GRID OS Material You Quick Settings pill (Date, Time, Wi-Fi, Bluetooth, Volume, Brightness, Night Light, DND, Dark/Light & Accent switcher)",
+        "EnabledByDefault": true,
+        "Icon": "preferences-system-network",
+        "Id": "org.gridos.quicksettings",
+        "License": "GPL-3.0-or-later",
+        "Name": "GRID OS Quick Settings",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

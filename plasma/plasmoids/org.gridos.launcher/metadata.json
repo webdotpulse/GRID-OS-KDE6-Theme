@@ -1,0 +1,24 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "theme@gridos-kde6.local",
+                "Name": "GRID OS KDE 6 Theme"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "GRID OS Launcher with Everything Button, pill search bar, category pills, circular app grid, and quick power actions",
+        "EnabledByDefault": true,
+        "Icon": "start-here-gridos",
+        "Id": "org.gridos.launcher",
+        "License": "GPL-3.0-or-later",
+        "Name": "GRID OS Launcher",
+        "Version": "1.0.0",
+        "Website": "https://kde.org"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.launchermenu"
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "KWin/Aurorae",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "GRID OS KDE 6 Theme",
+                "Email": "theme@gridos-kde6.local"
+            }
+        ],
+        "Category": "Plasma 6 Window Decorations",
+        "Description": "Modern GRID OS Material You dark window decoration for KWin 6",
+        "EnabledByDefault": true,
+        "Id": "GridOS-Material-Dark",
+        "License": "GPL-3.0-or-later",
+        "Name": "GRID OS Material Dark",
+        "ServiceTypes": [
+            "KWin/Aurorae"
+        ],
+        "Version": "1.1.0",
+        "X-KDE-PluginInfo-blur": false
+    }
+}

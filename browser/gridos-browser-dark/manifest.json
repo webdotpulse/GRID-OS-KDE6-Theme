@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "version": "1.0.0",
+  "name": "GRID OS Material Dark (KDE Frame Match)",
+  "description": "Pixel-matched Browser Material You Dark theme seamlessly blending into the GridOS-Material-Dark KDE Aurorae window frame (#282A2E / #202124 / #8AB4F8).",
+  "theme": {
+    "colors": {
+      "frame": [40, 42, 46],
+      "frame_inactive": [32, 33, 36],
+      "frame_incognito": [26, 28, 30],
+      "frame_incognito_inactive": [24, 25, 28],
+      "toolbar": [32, 33, 36],
+      "tab_text": [232, 234, 237],
+      "tab_background_text": [189, 193, 198],
+      "tab_background_text_inactive": [154, 160, 166],
+      "bookmark_text": [232, 234, 237],
+      "ntp_background": [32, 33, 36],
+      "ntp_text": [232, 234, 237],
+      "ntp_link": [138, 180, 248],
+      "omnibox_background": [41, 42, 45],
+      "omnibox_text": [232, 234, 237],
+      "button_background": [45, 48, 54],
+      "toolbar_button_icon": [232, 234, 237]
+    },
+    "tints": {
+      "buttons": [0.6, 0.2, 0.92],
+      "frame": [0.6, 0.08, 0.17],
+      "background_tab": [0.6, 0.06, 0.22]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}

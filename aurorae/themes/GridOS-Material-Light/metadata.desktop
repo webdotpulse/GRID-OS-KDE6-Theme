@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=GRID OS Material Light
+Comment=Modern GRID OS Material You light window decoration for KWin 6
+
+X-KDE-PluginInfo-Author=GRID OS KDE 6 Theme
+X-KDE-PluginInfo-Email=theme@gridos-kde6.local
+X-KDE-PluginInfo-Name=GridOS-Material-Light
+X-KDE-PluginInfo-Version=1.1.0
+X-KDE-PluginInfo-License=GPL-3.0-or-later
+X-KDE-PluginInfo-EnabledByDefault=true

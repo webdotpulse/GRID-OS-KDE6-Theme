@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- Top-left: luminous primary Grid Blue tile -->
+  <rect x="18" y="18" width="56" height="56" rx="16" fill="#8ab4f8"/>
+  <path d="M 18,46 L 74,46 L 74,58 A 16,16 0 0,1 58,74 L 34,74 A 16,16 0 0,1 18,58 Z" fill="#4285f4" fill-opacity="0.35"/>
+  <!-- Top-right: elevated dark slate Grid tile with inner accent squircle -->
+  <rect x="86" y="18" width="56" height="56" rx="16" fill="#35383f" stroke="#8ab4f8" stroke-opacity="0.48" stroke-width="2"/>
+  <rect x="102" y="34" width="24" height="24" rx="7" fill="#8ab4f8" fill-opacity="0.38"/>
+  <!-- Bottom-left: elevated dark slate Grid tile with inner accent node -->
+  <rect x="18" y="86" width="56" height="56" rx="16" fill="#35383f" stroke="#8ab4f8" stroke-opacity="0.38" stroke-width="2"/>
+  <circle cx="46" cy="114" r="9" fill="#8ab4f8" fill-opacity="0.62"/>
+  <!-- Bottom-right: deep Grid Blue core with crisp white focal node -->
+  <rect x="86" y="86" width="56" height="56" rx="16" fill="#1a73e8"/>
+  <circle cx="114" cy="114" r="11" fill="#e8eaed"/>
+</svg>

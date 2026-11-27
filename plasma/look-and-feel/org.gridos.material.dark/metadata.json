@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "theme@gridos-kde6.local",
+                "Name": "GRID OS KDE 6 Theme"
+            }
+        ],
+        "Category": "",
+        "Description": "Complete GRID OS Material You Dark experience for KDE Plasma 6 with GRID OS Shelf, Everything Button Launcher, adaptive circular icons, cursors, window decorations, and dark wallpaper.",
+        "Id": "org.gridos.material.dark",
+        "License": "GPL-3.0-or-later",
+        "Name": "GRID OS Material Dark",
+        "Version": "1.0.0",
+        "Website": "https://kde.org"
+    },
+    "X-Plasma-APIVersion": "2"
+}

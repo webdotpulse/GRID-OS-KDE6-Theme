@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="260" viewBox="0 0 580 260">
+  <defs>
+    <linearGradient id="gt_act" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#000000" stop-opacity="0.202"/>
+      <stop offset="78%" stop-color="#000000" stop-opacity="0.064"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gb_act" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.552"/>
+      <stop offset="40%" stop-color="#000000" stop-opacity="0.202"/>
+      <stop offset="75%" stop-color="#000000" stop-opacity="0.064"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gl_act" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.46"/>
+      <stop offset="42%" stop-color="#000000" stop-opacity="0.202"/>
+      <stop offset="76%" stop-color="#000000" stop-opacity="0.064"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gr_act" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.46"/>
+      <stop offset="42%" stop-color="#000000" stop-opacity="0.202"/>
+      <stop offset="76%" stop-color="#000000" stop-opacity="0.064"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gtl_act" cx="1" cy="1" r="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#000000" stop-opacity="0.202"/>
+      <stop offset="78%" stop-color="#000000" stop-opacity="0.064"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gtr_act" cx="0" cy="1" r="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#000000" stop-opacity="0.202"/>
+      <stop offset="78%" stop-color="#000000" stop-opacity="0.064"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gbl_act" cx="1" cy="0" r="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.552"/>
+      <stop offset="42%" stop-color="#000000" stop-opacity="0.202"/>
+      <stop offset="75%" stop-color="#000000" stop-opacity="0.064"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gbr_act" cx="0" cy="0" r="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.552"/>
+      <stop offset="42%" stop-color="#000000" stop-opacity="0.202"/>
+      <stop offset="75%" stop-color="#000000" stop-opacity="0.064"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gt_inact" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.25"/>
+      <stop offset="45%" stop-color="#000000" stop-opacity="0.11"/>
+      <stop offset="78%" stop-color="#000000" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gb_inact" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.3"/>
+      <stop offset="40%" stop-color="#000000" stop-opacity="0.11"/>
+      <stop offset="75%" stop-color="#000000" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gl_inact" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.25"/>
+      <stop offset="42%" stop-color="#000000" stop-opacity="0.11"/>
+      <stop offset="76%" stop-color="#000000" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gr_inact" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.25"/>
+      <stop offset="42%" stop-color="#000000" stop-opacity="0.11"/>
+      <stop offset="76%" stop-color="#000000" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gtl_inact" cx="1" cy="1" r="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.25"/>
+      <stop offset="45%" stop-color="#000000" stop-opacity="0.11"/>
+      <stop offset="78%" stop-color="#000000" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gtr_inact" cx="0" cy="1" r="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.25"/>
+      <stop offset="45%" stop-color="#000000" stop-opacity="0.11"/>
+      <stop offset="78%" stop-color="#000000" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gbl_inact" cx="1" cy="0" r="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.3"/>
+      <stop offset="42%" stop-color="#000000" stop-opacity="0.11"/>
+      <stop offset="75%" stop-color="#000000" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gbr_inact" cx="0" cy="0" r="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.3"/>
+      <stop offset="42%" stop-color="#000000" stop-opacity="0.11"/>
+      <stop offset="75%" stop-color="#000000" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Stretch borders smoothly as a single quad — prevents vertical tile seams on wide titlebars! -->
+  <rect id="hint-stretch-borders" x="0" y="0" width="2" height="2" fill="#00ff00" fill-opacity="0.001"/>
+  <!-- decoration -->
+  <g id="decoration-topleft">
+    <rect x="10" y="10" width="30" height="54" fill="#000000" fill-opacity="0.001"/>
+    <rect x="10" y="10" width="30" height="26" fill="url(#gtl_act)"/>
+    <rect x="10" y="36" width="18" height="28" fill="url(#gl_act)"/>
+    <path d="M 40,24 L 40,24 L 40,64 L 28,64 L 28,36 C 28,29.3726 33.3726,24 40,24 Z" fill="#282a2e"/>
+    <path d="M 40,24 C 33.3726,24 28,29.3726 28,36 L 28,64 L 29,64 L 29,36 C 29,29.9249 33.9249,25 40,25 Z" fill="#6b93d6"/>
+  </g>
+  <g id="decoration-top">
+    <rect x="40" y="10" width="100" height="54" fill="#000000" fill-opacity="0.001"/>
+    <rect x="40" y="10" width="100" height="14" fill="url(#gt_act)"/>
+    <rect x="40" y="24" width="100" height="40" fill="#282a2e"/>
+    <rect x="40" y="24" width="100" height="1" fill="#6b93d6"/>
+    <rect x="40" y="25" width="100" height="1" fill="#8ab4f8" fill-opacity="0.18"/>
+  </g>
+  <g id="decoration-topright">
+    <rect x="140" y="10" width="30" height="54" fill="#000000" fill-opacity="0.001"/>
+    <rect x="140" y="10" width="30" height="26" fill="url(#gtr_act)"/>
+    <rect x="152" y="36" width="18" height="28" fill="url(#gr_act)"/>
+    <path d="M 140,24 C 146.6274,24 152,29.3726 152,36 L 152,64 L 140,64 Z" fill="#282a2e"/>
+    <path d="M 140,24 C 146.6274,24 152,29.3726 152,36 L 152,64 L 151,64 L 151,36 C 151,29.9249 146.0751,25 140,25 Z" fill="#6b93d6"/>
+  </g>
+  <g id="decoration-left">
+    <rect x="10" y="64" width="30" height="60" fill="#000000" fill-opacity="0.001"/>
+    <rect x="10" y="64" width="18" height="60" fill="url(#gl_act)"/>
+    <rect x="28" y="64" width="1" height="60" fill="#6b93d6"/>
+  </g>
+  <rect id="decoration-center" x="40" y="64" width="100" height="60" fill="#282a2e"/>
+  <g id="decoration-right">
+    <rect x="140" y="64" width="30" height="60" fill="#000000" fill-opacity="0.001"/>
+    <rect x="152" y="64" width="18" height="60" fill="url(#gr_act)"/>
+    <rect x="151" y="64" width="1" height="60" fill="#6b93d6"/>
+  </g>
+  <g id="decoration-bottomleft">
+    <rect x="10" y="124" width="30" height="23" fill="#000000" fill-opacity="0.001"/>
+    <rect x="10" y="124" width="18" height="23" fill="url(#gbl_act)"/>
+    <rect x="28" y="125" width="12" height="22" fill="url(#gb_act)"/>
+    <rect x="28" y="124" width="12" height="1" fill="#6b93d6"/>
+  </g>
+  <g id="decoration-bottom">
+    <rect x="40" y="124" width="100" height="23" fill="#000000" fill-opacity="0.001"/>
+    <rect x="40" y="125" width="100" height="22" fill="url(#gb_act)"/>
+    <rect x="40" y="124" width="100" height="1" fill="#6b93d6"/>
+  </g>
+  <g id="decoration-bottomright">
+    <rect x="140" y="124" width="30" height="23" fill="#000000" fill-opacity="0.001"/>
+    <rect x="152" y="124" width="18" height="23" fill="url(#gbr_act)"/>
+    <rect x="140" y="125" width="12" height="22" fill="url(#gb_act)"/>
+    <rect x="140" y="124" width="12" height="1" fill="#6b93d6"/>
+  </g>
+  <!-- decoration-inactive -->
+  <g id="decoration-inactive-topleft">
+    <rect x="200" y="10" width="30" height="54" fill="#000000" fill-opacity="0.001"/>
+    <rect x="200" y="10" width="30" height="26" fill="url(#gtl_inact)"/>
+    <rect x="200" y="36" width="18" height="28" fill="url(#gl_inact)"/>
+    <path d="M 230,24 L 230,24 L 230,64 L 218,64 L 218,36 C 218,29.3726 223.3726,24 230,24 Z" fill="#202124"/>
+    <path d="M 230,24 C 223.3726,24 218,29.3726 218,36 L 218,64 L 219,64 L 219,36 C 219,29.9249 223.9249,25 230,25 Z" fill="#35373b"/>
+  </g>
+  <g id="decoration-inactive-top">
+    <rect x="230" y="10" width="100" height="54" fill="#000000" fill-opacity="0.001"/>
+    <rect x="230" y="10" width="100" height="14" fill="url(#gt_inact)"/>
+    <rect x="230" y="24" width="100" height="40" fill="#202124"/>
+    <rect x="230" y="24" width="100" height="1" fill="#35373b"/>
+    <rect x="230" y="25" width="100" height="1" fill="#8ab4f8" fill-opacity="0.18"/>
+  </g>
+  <g id="decoration-inactive-topright">
+    <rect x="330" y="10" width="30" height="54" fill="#000000" fill-opacity="0.001"/>
+    <rect x="330" y="10" width="30" height="26" fill="url(#gtr_inact)"/>
+    <rect x="342" y="36" width="18" height="28" fill="url(#gr_inact)"/>
+    <path d="M 330,24 C 336.6274,24 342,29.3726 342,36 L 342,64 L 330,64 Z" fill="#202124"/>
+    <path d="M 330,24 C 336.6274,24 342,29.3726 342,36 L 342,64 L 341,64 L 341,36 C 341,29.9249 336.0751,25 330,25 Z" fill="#35373b"/>
+  </g>
+  <g id="decoration-inactive-left">
+    <rect x="200" y="64" width="30" height="60" fill="#000000" fill-opacity="0.001"/>
+    <rect x="200" y="64" width="18" height="60" fill="url(#gl_inact)"/>
+    <rect x="218" y="64" width="1" height="60" fill="#35373b"/>
+  </g>
+  <rect id="decoration-inactive-center" x="230" y="64" width="100" height="60" fill="#202124"/>
+  <g id="decoration-inactive-right">
+    <rect x="330" y="64" width="30" height="60" fill="#000000" fill-opacity="0.001"/>
+    <rect x="342" y="64" width="18" height="60" fill="url(#gr_inact)"/>
+    <rect x="341" y="64" width="1" height="60" fill="#35373b"/>
+  </g>
+  <g id="decoration-inactive-bottomleft">
+    <rect x="200" y="124" width="30" height="23" fill="#000000" fill-opacity="0.001"/>
+    <rect x="200" y="124" width="18" height="23" fill="url(#gbl_inact)"/>
+    <rect x="218" y="125" width="12" height="22" fill="url(#gb_inact)"/>
+    <rect x="218" y="124" width="12" height="1" fill="#35373b"/>
+  </g>
+  <g id="decoration-inactive-bottom">
+    <rect x="230" y="124" width="100" height="23" fill="#000000" fill-opacity="0.001"/>
+    <rect x="230" y="125" width="100" height="22" fill="url(#gb_inact)"/>
+    <rect x="230" y="124" width="100" height="1" fill="#35373b"/>
+  </g>
+  <g id="decoration-inactive-bottomright">
+    <rect x="330" y="124" width="30" height="23" fill="#000000" fill-opacity="0.001"/>
+    <rect x="342" y="124" width="18" height="23" fill="url(#gbr_inact)"/>
+    <rect x="330" y="125" width="12" height="22" fill="url(#gb_inact)"/>
+    <rect x="330" y="124" width="12" height="1" fill="#35373b"/>
+  </g>
+  <!-- mask -->
+  <g id="mask-topleft">
+    <rect x="390" y="10" width="30" height="54" fill="#000000" fill-opacity="0.001"/>
+    <path d="M 420,24 L 420,24 L 420,64 L 408,64 L 408,36 C 408,29.3726 413.3726,24 420,24 Z" fill="#000000"/>
+  </g>
+  <g id="mask-top">
+    <rect x="420" y="10" width="100" height="54" fill="#000000" fill-opacity="0.001"/>
+    <rect x="420" y="24" width="100" height="40" fill="#000000"/>
+  </g>
+  <g id="mask-topright">
+    <rect x="520" y="10" width="30" height="54" fill="#000000" fill-opacity="0.001"/>
+    <path d="M 520,24 C 526.6274,24 532,29.3726 532,36 L 532,64 L 520,64 Z" fill="#000000"/>
+  </g>
+  <g id="mask-left">
+    <rect x="390" y="64" width="30" height="60" fill="#000000" fill-opacity="0.001"/>
+    <rect x="408" y="64" width="12" height="60" fill="#000000"/>
+  </g>
+  <rect id="mask-center" x="420" y="64" width="100" height="60" fill="#000000"/>
+  <g id="mask-right">
+    <rect x="520" y="64" width="30" height="60" fill="#000000" fill-opacity="0.001"/>
+    <rect x="520" y="64" width="12" height="60" fill="#000000"/>
+  </g>
+  <g id="mask-bottomleft">
+    <rect x="390" y="124" width="30" height="23" fill="#000000" fill-opacity="0.001"/>
+    <rect x="408" y="124" width="12" height="1" fill="#000000"/>
+  </g>
+  <g id="mask-bottom">
+    <rect x="420" y="124" width="100" height="23" fill="#000000" fill-opacity="0.001"/>
+    <rect x="420" y="124" width="100" height="1" fill="#000000"/>
+  </g>
+  <g id="mask-bottomright">
+    <rect x="520" y="124" width="30" height="23" fill="#000000" fill-opacity="0.001"/>
+    <rect x="520" y="124" width="12" height="1" fill="#000000"/>
+  </g>
+  <!-- decoration-maximized -->
+  <rect id="decoration-maximized-topleft" x="10" y="175" width="8" height="40" fill="#282a2e"/>
+  <rect id="decoration-maximized-top" x="18" y="175" width="80" height="40" fill="#282a2e"/>
+  <rect id="decoration-maximized-topright" x="98" y="175" width="8" height="40" fill="#282a2e"/>
+  <rect id="decoration-maximized-left" x="10" y="215" width="8" height="20" fill="#282a2e"/>
+  <rect id="decoration-maximized-center" x="18" y="215" width="80" height="20" fill="#282a2e"/>
+  <rect id="decoration-maximized-right" x="98" y="215" width="8" height="20" fill="#282a2e"/>
+  <rect id="decoration-maximized-bottomleft" x="10" y="235" width="8" height="2" fill="#282a2e"/>
+  <rect id="decoration-maximized-bottom" x="18" y="235" width="80" height="2" fill="#282a2e"/>
+  <rect id="decoration-maximized-bottomright" x="98" y="235" width="8" height="2" fill="#282a2e"/>
+  <!-- decoration-maximized-inactive -->
+  <rect id="decoration-maximized-inactive-topleft" x="130" y="175" width="8" height="40" fill="#202124"/>
+  <rect id="decoration-maximized-inactive-top" x="138" y="175" width="80" height="40" fill="#202124"/>
+  <rect id="decoration-maximized-inactive-topright" x="218" y="175" width="8" height="40" fill="#202124"/>
+  <rect id="decoration-maximized-inactive-left" x="130" y="215" width="8" height="20" fill="#202124"/>
+  <rect id="decoration-maximized-inactive-center" x="138" y="215" width="80" height="20" fill="#202124"/>
+  <rect id="decoration-maximized-inactive-right" x="218" y="215" width="8" height="20" fill="#202124"/>
+  <rect id="decoration-maximized-inactive-bottomleft" x="130" y="235" width="8" height="2" fill="#202124"/>
+  <rect id="decoration-maximized-inactive-bottom" x="138" y="235" width="80" height="2" fill="#202124"/>
+  <rect id="decoration-maximized-inactive-bottomright" x="218" y="235" width="8" height="2" fill="#202124"/>
+</svg>

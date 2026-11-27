@@ -1,0 +1,71 @@
+/* GRID OS Material You Light - GTK 3/4 Polish Layer (complements KDE Breeze GTK) */
+
+window, dialog, .background {
+    background-color: #f1f3f4;
+    color: #202124;
+}
+
+headerbar, .titlebar {
+    background: #edf2fa;
+    border-bottom: 1px solid #dadce0;
+    box-shadow: none;
+    min-height: 40px;
+}
+
+headerbar:backdrop, .titlebar:backdrop {
+    background: #f1f3f4;
+}
+
+button {
+    border-radius: 18px;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+button.suggested-action {
+    background-color: #1a73e8;
+    color: #ffffff;
+    border-color: #1a73e8;
+}
+
+button.suggested-action:hover {
+    background-color: #1765cc;
+}
+
+entry, spinbutton, searchbar entry {
+    border-radius: 20px;
+    background-color: #ffffff;
+    border: 1px solid #dadce0;
+    padding: 4px 12px;
+}
+
+entry:focus, spinbutton:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.22);
+}
+
+popover, popover.background, menu, .context-menu {
+    border-radius: 16px;
+    background-color: #ffffff;
+    border: 1px solid #dadce0;
+    box-shadow: 0 8px 24px rgba(32, 33, 36, 0.16);
+}
+
+switch {
+    border-radius: 999px;
+    min-width: 44px;
+    min-height: 24px;
+}
+
+switch:checked {
+    background-color: #1a73e8;
+}
+
+switch slider {
+    border-radius: 999px;
+}
+
+scrollbar slider {
+    border-radius: 999px;
+    min-width: 6px;
+    min-height: 6px;
+}

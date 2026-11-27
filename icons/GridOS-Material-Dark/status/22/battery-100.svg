@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+  <defs>
+    <style id="current-color-scheme" type="text/css">
+      .ColorScheme-Text { color:#e8eaed; }
+    </style>
+  </defs>
+  <g class="ColorScheme-Text" style="color:#e8eaed;">
+    <rect x="6" y="4.5" width="10" height="14.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <rect x="9" y="2.5" width="4" height="2" rx="0.8" fill="currentColor"/>
+    <rect x="8" y="6.8" width="6" height="10.0" rx="0.7" fill="currentColor"/>
+  </g>
+</svg>

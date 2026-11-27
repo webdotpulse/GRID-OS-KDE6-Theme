@@ -1,0 +1,16 @@
+[SddmGreeterTheme]
+Name=GRID OS Material
+Description=Modern GRID OS Material You Sign-In Screen for SDDM (Qt6 / Plasma 6)
+Author=GRID OS KDE 6 Theme
+Copyright=(c) 2026 GRID OS KDE 6 Theme
+License=GPL-3.0-or-later
+Type=sddm-theme
+Version=1.0.0
+Website=https://kde.org
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=GridOS-Material-SDDM
+Theme-API=2.0
+QtVersion=6
