@@ -626,6 +626,7 @@ PlasmoidItem {
                         if (root.currentPage === "bluetooth") return "Bluetooth Devices";
                         if (root.currentPage === "calendar") return "Calendar";
                         if (root.currentPage === "notifications") return "Notifications (" + root.notificationCount + ")";
+                        if (root.currentPage === "clipboard") return "Clipboard History";
                         return "";
                     }
                     font.pixelSize: 15
@@ -708,6 +709,16 @@ PlasmoidItem {
                     root.expanded = false;
                     executable.exec("kcmshell6 kcm_notifications");
                 }
+            }
+
+            ClipboardPage {
+                visible: root.currentPage === "clipboard"
+                Layout.fillWidth: true
+                isDark: root.isDark
+                accentColor: root.accentColor
+                surfaceTile: root.surfaceTile
+                surfaceHover: root.surfaceHover
+                hairline: root.hairline
             }
 
             // =================================================================
@@ -1048,13 +1059,78 @@ PlasmoidItem {
                     }
 
                     QuickTile {
-                        iconName: "camera-photo"
-                        title: "Screen Capture"
-                        subtitle: "Region & window"
+                        iconName: "edit-paste"
+                        title: "Clipboard"
+                        subtitle: "History & snippets"
                         active: false
-                        onClicked: {
-                            root.expanded = false;
-                            executable.exec("spectacle -r");
+                        expandable: true
+                        onClicked: root.currentPage = "clipboard"
+                        onDrillDown: root.currentPage = "clipboard"
+                        onRightClicked: root.currentPage = "clipboard"
+                    }
+                }
+
+                // 2B. QUICK SCREEN CAPTURE STRIP (pairs directly with GRID OS Tote!)
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 40
+                    radius: 20
+                    color: root.surfaceTile
+                    border.width: 1
+                    border.color: root.hairline
+
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: 12
+                        anchors.rightMargin: 6
+                        spacing: 6
+
+                        Kirigami.Icon {
+                            source: "camera-photo"
+                            Layout.preferredWidth: 16
+                            Layout.preferredHeight: 16
+                            isMask: true
+                            color: root.accentColor
+                        }
+                        Text {
+                            text: "Capture"
+                            font.pixelSize: 12
+                            font.weight: Font.DemiBold
+                            color: Kirigami.Theme.textColor
+                            Layout.fillWidth: true
+                        }
+
+                        Repeater {
+                            model: [
+                                { label: "Region", cmd: "spectacle -r" },
+                                { label: "Window", cmd: "spectacle -a" },
+                                { label: "Screen", cmd: "spectacle -f -b -n" }
+                            ]
+                            delegate: Rectangle {
+                                Layout.preferredWidth: capTxt.implicitWidth + 18
+                                Layout.preferredHeight: 28
+                                radius: 14
+                                color: capMa.pressed ? root.surfaceActive : (capMa.containsMouse ? root.surfaceHover : Qt.rgba(root.accentColor.r, root.accentColor.g, root.accentColor.b, root.isDark ? 0.16 : 0.11))
+                                Behavior on color { ColorAnimation { duration: 110 } }
+                                Text {
+                                    id: capTxt
+                                    anchors.centerIn: parent
+                                    text: modelData.label
+                                    font.pixelSize: 11
+                                    font.weight: Font.DemiBold
+                                    color: root.accentColor
+                                }
+                                MouseArea {
+                                    id: capMa
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: {
+                                        root.expanded = false;
+                                        executable.exec(modelData.cmd);
+                                    }
+                                }
+                            }
                         }
                     }
                 }

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "theme@gridos-kde6.local",
+                "Name": "GRID OS KDE 6 Theme"
+            }
+        ],
+        "Id": "GridOS-Arctic-Grid",
+        "License": "CC-BY-SA-4.0",
+        "Name": "GRID OS Arctic Grid (4K Light)"
+    }
+}

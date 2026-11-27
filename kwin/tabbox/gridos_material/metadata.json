@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "theme@gridos-kde6.local",
+                "Name": "GRID OS KDE 6 Theme"
+            }
+        ],
+        "Description": "Material You rounded frosted window cards with tonal focus rings and smooth hover actions",
+        "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+        "Id": "gridos_material",
+        "License": "GPL-3.0-or-later",
+        "Name": "GRID OS Material Cards"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

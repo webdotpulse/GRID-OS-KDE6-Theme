@@ -109,13 +109,14 @@ with open(path, "w", encoding="utf-8") as f:
     f.writelines(out)
 PYEOF
 
-# 3. Smooth GRID OS KWin Animations & Frosted Blur
-echo "-> Enabling smooth GRID OS KWin animations & frosted blur..."
+# 3. Smooth GRID OS KWin Animations, Frosted Blur & Material Cards Alt+Tab Switcher
+echo "-> Enabling smooth GRID OS KWin animations, frosted blur & Alt+Tab cards..."
 kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key scaleEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key slideEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key slidingpopupsEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_fadingpopupsEnabled true
+kwriteconfig6 --file kwinrc --group TabBox --key LayoutName "gridos_material"
 kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 1
 
 # 4. Ultrawide 3-Column Tiling Preset (25% | 50% | 25% with crisp 8px GRID OS gap)

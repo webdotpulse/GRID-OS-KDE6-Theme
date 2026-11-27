@@ -16,6 +16,36 @@ KCM.SimpleKCM {
     property alias cfg_showCategories: categoriesCheck.checked
     property alias cfg_showFooter: footerCheck.checked
 
+    // Suppress Plasma 6 KCM warnings for shared main.xml keys & *Default properties
+    property var cfg_favoriteApps
+    property var cfg_favoriteAppsDefault
+    property var cfg_favoritesPortedToKAstats
+    property var cfg_favoritesPortedToKAstatsDefault
+    property var cfg_popupWidthDefault
+    property var cfg_popupHeightDefault
+    property var cfg_gridColumnsDefault
+    property var cfg_iconSizeDefault
+    property var cfg_adaptiveCirclesDefault
+    property var cfg_labelLinesDefault
+    property var cfg_showRecentAppsDefault
+    property var cfg_maxRecentAppsDefault
+    property var cfg_showCategoriesDefault
+    property var cfg_showFooterDefault
+    property var cfg_defaultTab
+    property var cfg_defaultTabDefault
+    property var cfg_sortAlphabetical
+    property var cfg_sortAlphabeticalDefault
+    property var cfg_closeOnLaunch
+    property var cfg_closeOnLaunchDefault
+    property var cfg_enableKRunner
+    property var cfg_enableKRunnerDefault
+    property var cfg_searchPlaceholder
+    property var cfg_searchPlaceholderDefault
+    property var cfg_buttonStyle
+    property var cfg_buttonStyleDefault
+    property var cfg_customIconName
+    property var cfg_customIconNameDefault
+
     Kirigami.FormLayout {
         Kirigami.Separator {
             Kirigami.FormData.isSection: true

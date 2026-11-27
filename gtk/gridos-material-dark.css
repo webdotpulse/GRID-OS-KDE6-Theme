@@ -1,4 +1,23 @@
-/* GRID OS Material You Dark - GTK 3/4 Polish Layer (complements KDE Breeze GTK) */
+/* GRID OS Material You Dark - GTK 3/4 & Libadwaita Polish Layer */
+@define-color accent_bg_color #8ab4f8;
+@define-color accent_fg_color #202124;
+@define-color accent_color #8ab4f8;
+@define-color window_bg_color #202124;
+@define-color window_fg_color #e8eaed;
+@define-color view_bg_color #292a2d;
+@define-color view_fg_color #e8eaed;
+@define-color card_bg_color #282a2e;
+@define-color card_fg_color #e8eaed;
+@define-color dialog_bg_color #292a2d;
+@define-color dialog_fg_color #e8eaed;
+@define-color popover_bg_color #292a2d;
+@define-color popover_fg_color #e8eaed;
+@define-color headerbar_bg_color #282a2e;
+@define-color headerbar_fg_color #e8eaed;
+@define-color headerbar_backdrop_color #202124;
+@define-color sidebar_bg_color #1d1e21;
+@define-color sidebar_fg_color #e8eaed;
+@define-color shade_color rgba(0, 0, 0, 0.36);
 
 window, dialog, .background {
     background-color: #202124;
@@ -17,7 +36,7 @@ headerbar:backdrop, .titlebar:backdrop {
 }
 
 button {
-    border-radius: 18px;
+    border-radius: 999px;
     transition: background-color 140ms ease, border-color 140ms ease;
 }
 
@@ -32,22 +51,39 @@ button.suggested-action:hover {
 }
 
 entry, spinbutton, searchbar entry {
-    border-radius: 20px;
+    border-radius: 16px;
     background-color: #1a1c1e;
     border: 1px solid #3c4043;
     padding: 4px 12px;
 }
 
-entry:focus, spinbutton:focus {
+entry:focus, entry:focus-within, spinbutton:focus-within {
     border-color: #8ab4f8;
     box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.25);
 }
 
-popover, popover.background, menu, .context-menu {
+popover, popover.background, popover > contents, menu, .context-menu {
     border-radius: 16px;
     background-color: #292a2d;
     border: 1px solid #3c4043;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+row:selected, modelbutton:hover, menuitem:hover, treeview.view:selected {
+    background-color: #004a77;
+    color: #c2e7ff;
+    border-radius: 10px;
+}
+
+checkbutton check:checked, radiobutton radio:checked {
+    background-color: #8ab4f8;
+    border-color: #8ab4f8;
+    color: #202124;
+}
+
+scale highlight, progressbar progress {
+    background-color: #8ab4f8;
+    border-radius: 999px;
 }
 
 switch {

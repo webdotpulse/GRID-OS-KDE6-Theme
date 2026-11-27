@@ -1,0 +1,28 @@
+{
+  "name": "gridos-material-theme",
+  "displayName": "GRID OS Material You Theme",
+  "description": "Official Material 3 Light & Dark color themes matching GRID OS KDE 6 Theme",
+  "version": "1.0.0",
+  "publisher": "gridos-theme",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "GRID OS Material Dark",
+        "uiTheme": "vs-dark",
+        "path": "./gridos-material-dark.json"
+      },
+      {
+        "label": "GRID OS Material Light",
+        "uiTheme": "vs",
+        "path": "./gridos-material-light.json"
+      }
+    ]
+  }
+}

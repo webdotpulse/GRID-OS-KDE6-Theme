@@ -1,6 +1,10 @@
 # GRID OS KDE 6 Theme
 
-A complete, native **KDE Plasma 6** desktop experience built on **Material You (Material 3)** design principles — featuring **Light** and **Dark** modes, **5 dynamic accent palettes** (`Grid Blue`, `Sage`, `Lavender`, `Coral`, `Amber`) with automatic wallpaper color matching, 5 bespoke Plasma 6 plasmoids, expressive 9-slice Kvantum themes, icons, multi-DPI cursors, SDDM login screen, Plymouth boot splash, and sound theme.
+[![GRID OS Theme CI](https://github.com/webdotpulse/GRID-OS-KDE6-Theme/actions/workflows/ci.yml/badge.svg)](https://github.com/webdotpulse/GRID-OS-KDE6-Theme/actions/workflows/ci.yml)
+![KDE Plasma 6](https://img.shields.io/badge/KDE_Plasma-6.x-1a73e8?style=flat-square&logo=kde&logoColor=white)
+![License](https://img.shields.io/badge/License-GPL--3.0--or--later-81c995?style=flat-square)
+
+A complete, native **KDE Plasma 6** desktop experience built on **Material You (Material 3)** design principles — spanning the entire boot-to-desktop stack (**GRUB2 → Plymouth → SDDM → KSplash → Plasma 6 → KWin → Qt/Kvantum → GTK 3/4 & Flatpak → Apps**).
 
 <p align="center">
   <img src="previews/gridos_dark_preview.png" alt="GRID OS KDE 6 Theme — Dark Mode" width="49%" />
@@ -11,20 +15,32 @@ A complete, native **KDE Plasma 6** desktop experience built on **Material You (
 
 | Component | Package IDs / Paths | Highlights |
 | :--- | :--- | :--- |
-| **Global Themes (Look-and-Feel)** | `org.gridos.material.dark`, `org.gridos.material.light` | Ties every component together with a centered, floating **48px GRID OS Shelf**, custom geometric **GRID OS Splash Screen**, frosted **Logout overlay**, **Lock Screen**, and **Material You pill OSD**. |
-| **GRID OS Launcher** | `org.gridos.launcher` | Configurable Shelf button (concentric ring, 9-dot grid, search, or custom icon) bound to `Meta` tap, live KRunner search, **"Continue" recent apps strip**, **Adaptive Circular Icon Framing**, arrow-key + Enter navigation, right-click Shelf pinning & drag-and-drop, and two full configuration pages. |
-| **GRID OS Quick Settings** | `org.gridos.quicksettings` | Unified bottom-right Shelf capsule (`Date · Time \| Unread Badge \| Wi-Fi \| Vol`, scroll up to **150%**, middle-click mute). Click the unread badge or banner to open the **Notification Center** (with Do Not Disturb switch, dismiss & clear all), plus **Audio Mixer, Wi-Fi, Bluetooth & Month Calendar** sub-pages, inline **"Now Playing"** media card, 150% volume boost + brightness sliders, and 5 dynamic accent dots + `Auto` wallpaper match. |
+| **Global Themes (Look-and-Feel)** | `org.gridos.material.dark`, `org.gridos.material.light` | Centered floating **48px GRID OS Shelf**, custom geometric **GRID OS Splash Screen**, frosted **Logout overlay**, **Lock Screen**, and **Material You pill OSD**. |
+| **GRID OS Launcher** | `org.gridos.launcher` | Configurable Shelf button (concentric ring, 9-dot grid, search, or custom icon) bound to `Meta` tap, live KRunner search, **"Continue" recent apps strip**, **Adaptive Circular Icon Framing**, keyboard navigation, Shelf pinning, and two full configuration pages. |
+| **GRID OS Quick Settings** | `org.gridos.quicksettings` | Unified bottom-right Shelf capsule (`Date · Time \| Unread Badge \| Wi-Fi \| Vol`, scroll up to **150%**, middle-click mute). Includes **Notification Center** (with DND switch & Clear All), **Clipboard History** (Klipper search & restore), **3-mode Screen Capture strip** (`Region` / `Window` / `Screen`), **Audio Mixer, Wi-Fi, Bluetooth & Calendar** sub-pages, inline **Now Playing** media card, brightness slider, and 5 dynamic accents + `Auto`. |
 | **GRID OS Tote (Holding Space)** | `org.gridos.tote` | Clean Shelf pill for **Pinned files**, recent **Screenshots** (2-column gallery with hover Copy & Pin), and **Downloads** with drag-and-drop and configurable badge/folders. |
 | **GRID OS Desks Switcher** | `org.gridos.desks` | Virtual Desktop pill (`Desk 1`, `+`, hover `×` to close extra Desks) with scroll switching, Overview trigger, auto-hide single Desk option, and 1-click enable/disable. |
-| **Wallpaper & Style Hub** | `org.gridos.personalize` (`apps/gridos-personalize.desktop`) | Native Qt6/Kirigami personalization app for Light/Dark switching, 5 dynamic accents + `Auto`, 4K wallpapers, Day/Night schedule, Kvantum vs Breeze, Sound Theme, and live Shelf widget toggles. |
-| **Kvantum Material 3 Widget Themes** | `kvantum/GridOS-Material-{Light,Dark}[Accent]` (10 themes) | True 9-slice cubic-Bezier Kvantum SVG themes across Light & Dark × all 5 accents with flat rounded menus (`menu-normal` + `menuitem-*`), smooth tonal hover pills, transient overlay scrollbars, and Material 3 checkboxes/radios/sliders. |
-| **Plasma 6 Desktop Themes** | `GridOS-Material-Dark`, `GridOS-Material-Light` | Custom `KSvg` / `FrameSvg` `.svgz` frosted-glass Shelf, 20px rounded popups with KWin blur masks & concentric shadows, pill task indicators, switches, and sliders. |
-| **KWin 6 Aurorae Decorations** | `GridOS-Material-Dark`, `GridOS-Material-Light` | 12px rounded floating corners, seamless square maximized titlebar, ultrawide active focus rim, and right-aligned circular-wash titlebar buttons (`—`, `□`, `×`). |
-| **GRID OS Material Icon Themes** | `GridOS-Material`, `GridOS-Material-Dark` | 690+ bespoke flat Material SVGs + 2,300+ symlinks covering applications, System Settings KCM badges, places/devices/categories/emblems/mimetypes, and `ColorScheme-Text` dynamic symbolics. |
-| **Multi-DPI Cursor Theme** | `GridOS-Cursors` | Jet-black fill with crisp white halo and drop shadow compiled in **24px, 32px, and 48px** Xcursor binaries, including 12-frame animated Grid Blue spinners. |
-| **SDDM Login Theme (Qt6)** | `sddm/GridOS-Material-SDDM` | Frosted-wallpaper sign-in screen with circular avatar, pill password input + reveal toggle, embedded on-demand Virtual Keyboard (no fullscreen auto-popup), Caps Lock warning, power/session shelf pills, and seamless `#202124` handoff to Splash. |
-| **Plymouth Boot Splash** | `plymouth/gridos-material` | Clean `#202124` boot animation featuring the geometric **GRID OS** emblem, animated Grid Blue progress pill, and LUKS passphrase prompt support. |
-| **Sound Theme, Konsole, GTK & Browser** | `sounds/GridOS-Material`, `konsole/`, `gtk/`, `browser/` | Soft synthesized Material acoustic chimes, dark/light Konsole terminal palettes, dynamic GTK 3/4 CSS, and frame-matched Manifest V3 browser themes. |
+| **Wallpaper & Style Hub** | `org.gridos.personalize` (`apps/gridos-personalize.desktop`) | Native Qt6/Kirigami personalization hub: Light/Dark switching, 5 Material You accents, **Live Wallpaper-to-Accent Sync**, 8 curated 4K wallpapers, **1-click SDDM Login Screen sync**, **Shelf Layout Presets** (*Floating / Full / Dodge / Auto-Hide*), **Alt+Tab Switcher**, **GTK/Flatpak bridge**, Day/Night schedule, Kvantum vs Breeze, and Sound Theme. |
+| **KWin `Alt+Tab` Window Switcher** | `kwin/tabbox/gridos_material` | Custom Material 3 **GRID OS Material Cards** TabBox with rounded frosted previews, live window thumbnails, tonal accent focus rings, and hover close pills. |
+| **Kvantum Material 3 Widget Themes** | `kvantum/GridOS-Material-{Light,Dark}[Accent]` (10 themes) | True 9-slice cubic-Bezier Kvantum SVG themes across Light & Dark × all 5 accents with flat rounded menus (`menu-normal` + `menuitem-*`), tonal hover pills, transient overlay scrollbars, and Material 3 form controls. |
+| **Plasma 6 Desktop & Aurorae Themes** | `GridOS-Material-Dark`, `GridOS-Material-Light` | Custom `KSvg` / `FrameSvg` `.svgz` frosted-glass Shelf, 20px rounded popups with KWin blur masks, 12px floating Aurorae titlebars with square maximized transition, and circular-wash window buttons. |
+| **Icons & Multi-DPI Cursors** | `GridOS-Material`, `GridOS-Material-Dark`, `GridOS-Cursors` | 690+ flat Material SVGs + 2,300+ symlinks with dynamic `ColorScheme-Text` symbolics, plus **24px / 32px / 48px** Xcursor binaries with 12-frame animated Grid Blue spinners. |
+| **Curated 4K Wallpaper Pack** | `wallpapers/GridOS-*` (8 bundles) | 8 bespoke 4K (`3840×2160`) Material You wallpapers spanning all 5 accent families plus Light and Ultrawide compositions. |
+| **GRUB2, Plymouth & SDDM Boot Chain** | `grub/gridos-material`, `plymouth/gridos-material`, `sddm/GridOS-Material-SDDM` | Seamless `#202124` handoff from **GRUB2** bootloader → **Plymouth** splash (with LUKS prompt) → **SDDM** Qt6 login screen (with embedded on-demand Virtual Keyboard) → **KSplash** → **Plasma 6**. |
+| **GTK 3/4, Flatpak, Konsole & Extras** | `gtk/`, `konsole/`, `sounds/`, `browser/`, `extras/` | Accent-synced GTK 3/4 + Libadwaita CSS with **Flatpak theme bridge**, Material acoustic chimes, Konsole profiles, browser themes, plus **Firefox `userChrome.css`**, **Fastfetch preset**, and **VS Code Dark & Light themes**. |
+
+## 4K Material You Wallpaper Pack
+
+<p align="center">
+  <img src="previews/wallpaper_showcase.jpg" alt="GRID OS 4K Material You Wallpaper Pack" width="98%" />
+</p>
+
+## Live UI, Icons & Cursors
+
+<p align="center">
+  <img src="previews/personalize_hub_preview.png" alt="GRID OS Wallpaper & Style Hub" width="49%" />
+  <img src="previews/kvantum_preview.png" alt="GRID OS Kvantum v3.0 Material 3 Controls" width="49%" />
+</p>
 
 <p align="center">
   <img src="previews/icon_showcase.png" alt="GRID OS Material Icon Showcase" width="49%" />
@@ -40,49 +56,69 @@ cd GRID-OS-KDE6-Theme
 # Install all user-level components (no root required)
 ./install.sh
 
-# Full GRID OS Material Dark setup (theme + Shelf + GTK 3/4 + UX shortcuts/animations)
+# Full GRID OS Material Dark setup (theme + Shelf + accent GTK/Flatpak + UX preset + KWin TabBox)
 ./install.sh --apply-dark --gtk --ux
 
-# Or Light Mode:
-./install.sh --apply-light --gtk --ux
+# Or Light Mode (add --live-accent to auto-sync colors whenever your wallpaper changes):
+./install.sh --apply-light --gtk --ux --live-accent
 
 # Optional: Apply minimal GRID OS Files layout to Dolphin
 ./presets/apply-dolphin-gridos.sh
 ```
 
-### System-Wide Finish (Kvantum Qt6, Roboto Fonts, SDDM Login & Plymouth Boot Splash)
+### Multi-Distro System-Wide Finish (Kvantum, Roboto, SDDM, Plymouth & GRUB2)
+
+`presets/install-system-finish.sh` automatically detects **Debian/Ubuntu (`apt`)**, **Arch/CachyOS/EndeavourOS (`pacman`)**, **Fedora/Nobara (`dnf`)**, and **openSUSE (`zypper`)**:
 
 ```bash
-# Installs qt6-style-kvantum, fonts-roboto, GridOS-Material-SDDM, and gridos-material Plymouth splash
+# Install Kvantum Qt6, Roboto fonts, SDDM login screen, Plymouth boot splash, and GRUB2 theme
 sudo ./presets/install-system-finish.sh
 
-# Or SDDM + Plymouth only (if Kvantum & Roboto are already installed):
-sudo ./presets/install-system-finish.sh --sddm-and-plymouth
+# Or target specific system components:
+sudo ./presets/install-system-finish.sh --full-boot          # SDDM + Plymouth + GRUB2 (skip distro packages)
+sudo ./presets/install-system-finish.sh --sddm-and-plymouth  # SDDM + Plymouth only
+sudo ./presets/install-system-finish.sh --grub-only          # GRUB2 Material You bootloader theme only
+sudo ./presets/install-system-finish.sh --sddm-only          # SDDM login theme only
 ```
 
 ## CLI Controls
 
 ```bash
-# Instant Light <-> Dark toggle
+# Instant Light <-> Dark toggle (preserves Shelf & pinned apps)
 gridos-theme-switch --toggle
 
-# Dynamic Material You accent (or auto-extract from active wallpaper)
-gridos-theme-switch --accent auto
-gridos-theme-switch --accent sage    # blue | sage | lavender | coral | amber
+# Dynamic Material You accents (or 'auto' for live wallpaper-to-accent daemon!)
+gridos-theme-switch --accent auto      # Extracts hue & watches future wallpaper changes
+gridos-theme-switch --accent sage      # blue | sage | lavender | coral | amber
+gridos-theme-switch --disable-live-accent
+
+# Accent-synced GTK 3/4 + Libadwaita CSS & Flatpak theme bridge
+gridos-theme-switch --apply-gtk
+gridos-theme-switch --sync-flatpak
 
 # Automatic Day / Night switching via systemd user timers
 gridos-theme-switch --enable-schedule --day 07:30 --night 19:30
 gridos-theme-switch --disable-schedule
 
-# Live Shelf widget toggles
-gridos-shelf-toggle desks off        # Hide GRID OS Desks switcher
-gridos-shelf-toggle desks on         # Show GRID OS Desks switcher
-gridos-shelf-toggle tote-dot off     # Hide Tote indicator dot
+# Live Shelf widget toggles & Shelf layout presets (zero panel reset)
+gridos-shelf-toggle layout floating    # floating | full | dodge | autohide
+gridos-shelf-toggle desks off          # on | off | toggle
+gridos-shelf-toggle tote-dot off       # on | off | toggle
+
+# Sync your active desktop wallpaper, Dark/Light mode & accent to the SDDM login screen
+gridos-sync-sddm
 ```
+
+## Optional App Extras
+
+Matching Material You extras live under [`extras/`](extras/):
+- **Firefox (`extras/firefox/`):** Auto Light/Dark Material 3 pill tabs, rounded URL bar, and menus (`userChrome.css`).
+- **Fastfetch (`extras/fastfetch/`):** Geometric 2×2 **GRID OS** emblem and minimal system summary.
+- **VS Code / VSCodium / Antigravity (`extras/vscode/`):** Installable **GRID OS Material Dark** & **GRID OS Material Light** color theme extension.
 
 ## Rebuilding Assets from Source
 
-Every generated theme asset (icons, Kvantum SVGs, Plasma `.svgz` themes, Aurorae decorations, Xcursor binaries, color schemes, sounds, Plymouth PNGs, and previews) can be regenerated locally from `build/`:
+Every generated theme asset (icons, Kvantum SVGs, Plasma `.svgz` themes, Aurorae decorations, Xcursor binaries, color schemes, sounds, Plymouth PNGs, GRUB2 9-slices/fonts, and previews) can be regenerated locally from `build/`:
 
 ```bash
 python3 build/build_accents.py
@@ -93,15 +129,16 @@ python3 build/build_cursors.py
 python3 build/build_kvantum.py
 python3 build/build_sounds.py
 python3 build/build_plymouth.py
+python3 build/build_grub.py
 python3 build/build_previews.py
 ```
 
 ## Uninstall
 
 ```bash
-./uninstall.sh                   # Remove all user-installed GRID OS files & timers
-./uninstall.sh --restore-breeze  # Restore KDE Breeze and remove all GRID OS files
-./uninstall.sh --sddm            # Also remove /usr/share/sddm/themes/GridOS-Material-SDDM
+./uninstall.sh                   # Remove all user-installed GRID OS files, watchers & timers
+./uninstall.sh --restore-breeze  # Restore KDE Breeze + Thumbnail Grid and remove GRID OS files
+./uninstall.sh --sddm --boot     # Also remove system SDDM, Plymouth & GRUB2 themes (uses sudo)
 ```
 
 ## License

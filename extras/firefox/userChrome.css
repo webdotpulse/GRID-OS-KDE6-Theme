@@ -1,0 +1,99 @@
+/* GRID OS Material You Firefox Chrome Layer (Light & Dark Auto-Adaptive)
+ * Install:
+ *   1. Open about:config -> set toolkit.legacyUserProfileCustomizations.stylesheets = true
+ *   2. Copy this file to ~/.mozilla/firefox/<your-profile>/chrome/userChrome.css
+ *   3. Restart Firefox.
+ */
+
+:root {
+  --gridos-bg: #f1f3f4;
+  --gridos-surface: #ffffff;
+  --gridos-header: #edf2fa;
+  --gridos-fg: #202124;
+  --gridos-muted: #5f6368;
+  --gridos-accent: #1a73e8;
+  --gridos-accent-soft: rgba(26, 115, 232, 0.16);
+  --gridos-border: rgba(60, 64, 67, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gridos-bg: #202124;
+    --gridos-surface: #292a2d;
+    --gridos-header: #282a2e;
+    --gridos-fg: #e8eaed;
+    --gridos-muted: #9aa0a6;
+    --gridos-accent: #8ab4f8;
+    --gridos-accent-soft: rgba(138, 180, 248, 0.20);
+    --gridos-border: rgba(232, 234, 237, 0.12);
+  }
+}
+
+/* Unified Material You Titlebar & Toolbar Surfaces */
+#navigator-toolbox {
+  background-color: var(--gridos-header) !important;
+  border-bottom: 1px solid var(--gridos-border) !important;
+}
+
+#nav-bar {
+  background-color: var(--gridos-bg) !important;
+  box-shadow: none !important;
+  padding-block: 3px !important;
+}
+
+#PersonalToolbar {
+  background-color: var(--gridos-bg) !important;
+}
+
+/* Material 3 Pill Tabs */
+.tab-background {
+  border-radius: 16px !important;
+  margin-block: 4px !important;
+  transition: background-color 140ms ease !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-background {
+  background-color: var(--gridos-surface) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16) !important;
+}
+
+.tabbrowser-tab:hover:not([selected="true"]) .tab-background {
+  background-color: var(--gridos-accent-soft) !important;
+}
+
+/* Material 3 Pill Address Bar */
+#urlbar-background {
+  border-radius: 999px !important;
+  background-color: var(--gridos-surface) !important;
+  border: 1px solid var(--gridos-border) !important;
+  box-shadow: none !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+  border-color: var(--gridos-accent) !important;
+  box-shadow: 0 0 0 2px var(--gridos-accent-soft) !important;
+}
+
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+  border-radius: 18px !important;
+}
+
+/* Circular Toolbar Buttons */
+toolbar .toolbarbutton-1 > .toolbarbutton-icon,
+toolbar .toolbarbutton-1 > .toolbarbutton-badge-stack {
+  border-radius: 999px !important;
+}
+
+/* Rounded Material 3 Menus & Popups */
+menupopup,
+panel[type="arrow"] {
+  --panel-border-radius: 16px !important;
+  --panel-background: var(--gridos-surface) !important;
+  --panel-color: var(--gridos-fg) !important;
+  --panel-border-color: var(--gridos-border) !important;
+}
+
+menuitem {
+  border-radius: 8px !important;
+  margin-inline: 6px !important;
+}

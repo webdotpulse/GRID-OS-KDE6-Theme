@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # GRID OS Material You Full Theme Suite Installer for KDE Plasma 6
 # Installs BOTH Light & Dark variants cleanly into ~/.local/share/ & ~/.config/ (no root needed),
-# with optional one-click --apply-light / --apply-dark, --gtk, --ux, and --sddm login theme install.
+# with optional one-click --apply-light / --apply-dark, --gtk, --live-accent, --ux, and --sddm.
 
 set -euo pipefail
 
@@ -15,6 +15,7 @@ APPLY_LAYOUT=true
 INSTALL_SDDM=false
 APPLY_GTK=false
 APPLY_UX=false
+LIVE_ACCENT=false
 DRY_RUN=false
 
 usage() {
@@ -28,9 +29,10 @@ Options:
   --apply-light     Install all components AND apply GRID OS Material Light now
   --apply-dark      Install all components AND apply GRID OS Material Dark now
   --no-layout       When applying, keep your existing Plasma panels/widgets intact
-  --gtk             Also enable GRID OS Material You CSS for GTK 3 & GTK 4 apps
-  --ux              Also apply GRID OS shortcuts (Meta launcher, Alt+[/], Meta+Tab),
-                    smooth KWin animations, 3-column ultrawide tiling, and Roboto/Noto fonts
+  --gtk             Enable accent-synced GTK 3/4 + Libadwaita CSS (+ Flatpak bridge if installed)
+  --live-accent     Enable systemd user path watcher for live wallpaper-to-accent Material You sync
+  --ux              Apply GRID OS shortcuts (Meta launcher, Alt+[/], Meta+Tab), KWin TabBox,
+                    smooth animations, 3-column ultrawide tiling, and Roboto/Noto fonts
   --sddm            Also install the SDDM login screen to /usr/share/sddm/themes/ (uses sudo)
   --dry-run         Print what would be installed without modifying your system
   -h, --help        Show this help message
@@ -43,6 +45,7 @@ while [[ $# -gt 0 ]]; do
         --apply-dark)  APPLY_MODE="dark"; shift ;;
         --no-layout)   APPLY_LAYOUT=false; shift ;;
         --gtk)         APPLY_GTK=true; shift ;;
+        --live-accent) LIVE_ACCENT=true; shift ;;
         --ux)          APPLY_UX=true; shift ;;
         --sddm)        INSTALL_SDDM=true; shift ;;
         --dry-run)     DRY_RUN=true; shift ;;
@@ -90,10 +93,14 @@ echo "-> Installing Plasma Desktop Themes..."
 copy_dir "$SCRIPT_DIR/plasma/desktoptheme/GridOS-Material-Light" "$LOCAL_SHARE/plasma/desktoptheme/GridOS-Material-Light"
 copy_dir "$SCRIPT_DIR/plasma/desktoptheme/GridOS-Material-Dark"  "$LOCAL_SHARE/plasma/desktoptheme/GridOS-Material-Dark"
 
-# 3. Aurorae KWin 6 Window Decorations
+# 3. Aurorae KWin 6 Window Decorations & Material Cards Alt+Tab Switcher
 echo "-> Installing Aurorae Window Decorations..."
 copy_dir "$SCRIPT_DIR/aurorae/themes/GridOS-Material-Light" "$LOCAL_SHARE/aurorae/themes/GridOS-Material-Light"
 copy_dir "$SCRIPT_DIR/aurorae/themes/GridOS-Material-Dark"  "$LOCAL_SHARE/aurorae/themes/GridOS-Material-Dark"
+if [[ -d "$SCRIPT_DIR/kwin/tabbox/gridos_material" ]]; then
+    echo "-> Installing KWin Material Cards Window Switcher (Alt+Tab TabBox)..."
+    copy_dir "$SCRIPT_DIR/kwin/tabbox/gridos_material" "$LOCAL_SHARE/kwin/tabbox/gridos_material"
+fi
 
 # 4. GRID OS Material Icon Themes (Light & Dark)
 echo "-> Installing GRID OS Material Icon Themes..."
@@ -105,12 +112,13 @@ echo "-> Installing GRID OS Cursor Theme..."
 copy_dir "$SCRIPT_DIR/cursors/GridOS-Cursors" "$LOCAL_SHARE/icons/GridOS-Cursors"
 copy_dir "$SCRIPT_DIR/cursors/GridOS-Cursors" "$HOME/.icons/GridOS-Cursors"
 
-# 6. Wallpapers (Day/Dynamic + Night)
-echo "-> Installing GRID OS Material You Wallpapers..."
-copy_dir "$SCRIPT_DIR/wallpapers/GridOS-Material-Day"   "$LOCAL_SHARE/wallpapers/GridOS-Material-Day"
-copy_dir "$SCRIPT_DIR/wallpapers/GridOS-Material-Night" "$LOCAL_SHARE/wallpapers/GridOS-Material-Night"
+# 6. Curated 4K GRID OS Material You Wallpaper Pack
+echo "-> Installing 4K GRID OS Material You Wallpapers..."
+for wdir in "$SCRIPT_DIR"/wallpapers/GridOS-*; do
+    [[ -d "$wdir" ]] && copy_dir "$wdir" "$LOCAL_SHARE/wallpapers/$(basename "$wdir")"
+done
 
-# 7. Native Plasma 6 Plasmoids (GRID OS Launcher, Quick Settings Pill, Tote, Desks)
+# 7. Native Plasma 6 Plasmoids (Launcher, Quick Settings, Tote, Desks, Wallpaper & Style Hub)
 echo "-> Installing GRID OS Launcher (org.gridos.launcher)..."
 copy_dir "$SCRIPT_DIR/plasma/plasmoids/org.gridos.launcher" "$LOCAL_SHARE/plasma/plasmoids/org.gridos.launcher"
 echo "-> Installing GRID OS Quick Settings Pill (org.gridos.quicksettings)..."
@@ -124,14 +132,18 @@ copy_dir "$SCRIPT_DIR/plasma/plasmoids/org.gridos.personalize" "$LOCAL_SHARE/pla
 run_cmd mkdir -p "$LOCAL_SHARE/applications"
 run_cmd cp -f "$SCRIPT_DIR/apps/gridos-personalize.desktop" "$LOCAL_SHARE/applications/"
 
-# 8. Dynamic Theme Switcher & Shelf Widget CLI (~/.local/bin/gridos-theme-switch, gridos-shelf-toggle)
-echo "-> Installing GRID OS CLI tools (~/.local/bin/gridos-theme-switch, gridos-shelf-toggle)..."
+# 8. CLI Tools (~/.local/bin/gridos-theme-switch, gridos-shelf-toggle, gridos-sync-sddm)
+echo "-> Installing GRID OS CLI tools (~/.local/bin/gridos-*)..."
 run_cmd mkdir -p "$LOCAL_BIN"
 run_cmd cp -f "$SCRIPT_DIR/switch-theme.sh" "$LOCAL_BIN/gridos-theme-switch"
 run_cmd chmod +x "$LOCAL_BIN/gridos-theme-switch"
 if [[ -f "$SCRIPT_DIR/presets/toggle-shelf-widget.sh" ]]; then
     run_cmd cp -f "$SCRIPT_DIR/presets/toggle-shelf-widget.sh" "$LOCAL_BIN/gridos-shelf-toggle"
     run_cmd chmod +x "$LOCAL_BIN/gridos-shelf-toggle"
+fi
+if [[ -f "$SCRIPT_DIR/presets/sync-sddm.sh" ]]; then
+    run_cmd cp -f "$SCRIPT_DIR/presets/sync-sddm.sh" "$LOCAL_BIN/gridos-sync-sddm"
+    run_cmd chmod +x "$LOCAL_BIN/gridos-sync-sddm"
 fi
 
 # 9. Global Themes (Look-and-Feel + Splash + Logout + Lockscreen + GRID OS Shelf Layout)
@@ -158,7 +170,7 @@ if [[ -d "$SCRIPT_DIR/sounds/GridOS-Material" ]]; then
     copy_dir "$SCRIPT_DIR/sounds/GridOS-Material" "$LOCAL_SHARE/sounds/GridOS-Material"
 fi
 
-# 11. Konsole GRID OS Terminal Color Schemes & Profile
+# 12. Konsole GRID OS Terminal Color Schemes & Profile
 echo "-> Installing Konsole GRID OS Terminal Themes..."
 run_cmd mkdir -p "$LOCAL_SHARE/konsole"
 run_cmd cp -f "$SCRIPT_DIR/konsole/GridOS-Terminal-Dark.colorscheme"  "$LOCAL_SHARE/konsole/"
@@ -178,31 +190,7 @@ fi
 # Optional: SDDM Login Screen Theme (system-wide, requires sudo)
 if $INSTALL_SDDM; then
     echo "-> Installing SDDM Login Theme to /usr/share/sddm/themes/GridOS-Material-SDDM (requires sudo)..."
-    run_cmd sudo mkdir -p /usr/share/sddm/themes /etc/sddm.conf.d
-    run_cmd sudo rm -rf /usr/share/sddm/themes/GridOS-Material-SDDM
-    run_cmd sudo cp -a "$SCRIPT_DIR/sddm/GridOS-Material-SDDM" /usr/share/sddm/themes/GridOS-Material-SDDM
-    run_cmd sudo chown -R root:root /usr/share/sddm/themes/GridOS-Material-SDDM
-    run_cmd sudo chmod -R a+rX /usr/share/sddm/themes/GridOS-Material-SDDM
-    if ! $DRY_RUN; then
-        sudo mkdir -p /var/backups
-        for stale in /etc/sddm.conf.d/*.bak*; do
-            [[ -e "$stale" ]] && sudo mv -f "$stale" "/var/backups/sddm-$(basename "$stale")"
-        done
-        if [[ -f /etc/sddm.conf.d/kde_settings.conf ]]; then
-            if grep -q '^Current=' /etc/sddm.conf.d/kde_settings.conf; then
-                sudo sed -i 's/^Current=.*/Current=GridOS-Material-SDDM/' /etc/sddm.conf.d/kde_settings.conf
-            elif grep -q '^\[Theme\]' /etc/sddm.conf.d/kde_settings.conf; then
-                sudo sed -i '/^\[Theme\]/a Current=GridOS-Material-SDDM' /etc/sddm.conf.d/kde_settings.conf
-            else
-                printf '\n[Theme]\nCurrent=GridOS-Material-SDDM\n' | sudo tee -a /etc/sddm.conf.d/kde_settings.conf >/dev/null
-            fi
-        else
-            printf '[Theme]\nCurrent=GridOS-Material-SDDM\n' | sudo tee /etc/sddm.conf.d/kde_settings.conf >/dev/null
-        fi
-    else
-        echo "[dry-run] Set Current=GridOS-Material-SDDM in /etc/sddm.conf.d/kde_settings.conf"
-    fi
-    echo "   SDDM theme installed and activated (Current=GridOS-Material-SDDM)."
+    run_cmd sudo bash "$SCRIPT_DIR/presets/install-system-finish.sh" --sddm-only
 fi
 
 # Optional: Apply Light or Dark Global Theme immediately
@@ -210,12 +198,10 @@ if [[ -n "$APPLY_MODE" ]]; then
     if [[ "$APPLY_MODE" == "light" ]]; then
         LNF_ID="org.gridos.material.light"
         DECO_NAME="__aurorae__svg__GridOS-Material-Light"
-        GTK_CSS="$SCRIPT_DIR/gtk/gridos-material-light.css"
         KV_THEME="GridOS-Material-Light"
     else
         LNF_ID="org.gridos.material.dark"
         DECO_NAME="__aurorae__svg__GridOS-Material-Dark"
-        GTK_CSS="$SCRIPT_DIR/gtk/gridos-material-dark.css"
         KV_THEME="GridOS-Material-Dark"
     fi
 
@@ -231,13 +217,14 @@ if [[ -n "$APPLY_MODE" ]]; then
         run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "$DECO_NAME"
         run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft ""
         run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX"
+        run_cmd kwriteconfig6 --file kwinrc --group TabBox --key LayoutName "gridos_material"
         run_cmd kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled true
     fi
 
     if ! $DRY_RUN; then
         mkdir -p "$LOCAL_CONFIG/Kvantum"
         printf '[General]\ntheme=%s\n' "$KV_THEME" > "$LOCAL_CONFIG/Kvantum/kvantum.kvconfig"
-        printf 'MODE=%s\nACCENT=blue\n' "$APPLY_MODE" > "$LOCAL_CONFIG/gridos-theme-state"
+        printf 'MODE=%s\nACCENT=blue\nAUTO_ACCENT=false\nLAST_WALLPAPER=\n' "$APPLY_MODE" > "$LOCAL_CONFIG/gridos-theme-state"
     fi
 
     if command -v plasma-apply-cursortheme >/dev/null 2>&1; then
@@ -245,20 +232,13 @@ if [[ -n "$APPLY_MODE" ]]; then
     fi
 
     if $APPLY_GTK; then
-        echo "-> Installing optional GTK 3/4 Material polish layer..."
-        for ver in gtk-3.0 gtk-4.0; do
-            run_cmd mkdir -p "$LOCAL_CONFIG/$ver"
-            run_cmd cp -f "$GTK_CSS" "$LOCAL_CONFIG/$ver/gridos-material.css"
-            if ! $DRY_RUN; then
-                touch "$LOCAL_CONFIG/$ver/gtk.css"
-                if ! grep -q "gridos-material.css" "$LOCAL_CONFIG/$ver/gtk.css"; then
-                    if [[ -s "$LOCAL_CONFIG/$ver/gtk.css" ]] && [[ "$(tail -c1 "$LOCAL_CONFIG/$ver/gtk.css" | wc -l)" -eq 0 ]]; then
-                        printf '\n' >> "$LOCAL_CONFIG/$ver/gtk.css"
-                    fi
-                    printf "@import 'gridos-material.css';\n" >> "$LOCAL_CONFIG/$ver/gtk.css"
-                fi
-            fi
-        done
+        echo "-> Enabling accent-synced GTK 3/4 + Libadwaita CSS (and Flatpak bridge if available)..."
+        run_cmd "$LOCAL_BIN/gridos-theme-switch" --apply-gtk
+    fi
+
+    if $LIVE_ACCENT; then
+        echo "-> Enabling live wallpaper-to-accent Material You daemon..."
+        run_cmd "$LOCAL_BIN/gridos-theme-switch" --enable-live-accent
     fi
 
     if ! $DRY_RUN && command -v qdbus6 >/dev/null 2>&1; then
@@ -266,6 +246,15 @@ if [[ -n "$APPLY_MODE" ]]; then
     fi
 
     echo "-> Applied GRID OS Material (${APPLY_MODE^}) successfully!"
+else
+    if $APPLY_GTK; then
+        echo "-> Enabling accent-synced GTK 3/4 + Libadwaita CSS (and Flatpak bridge if available)..."
+        run_cmd "$LOCAL_BIN/gridos-theme-switch" --apply-gtk
+    fi
+    if $LIVE_ACCENT; then
+        echo "-> Enabling live wallpaper-to-accent Material You daemon..."
+        run_cmd "$LOCAL_BIN/gridos-theme-switch" --enable-live-accent
+    fi
 fi
 
 # Optional: Apply GRID OS UX preset (shortcuts, Meta launcher, animations, ultrawide tiling, typography)
@@ -278,8 +267,9 @@ if [[ -z "$APPLY_MODE" ]]; then
     echo ""
     echo "Installation complete! All components are installed in $LOCAL_SHARE & $LOCAL_CONFIG."
     echo "Quick commands:"
-    echo "  ./install.sh --apply-dark --gtk --ux    (Full GRID OS Material Dark + UX preset)"
-    echo "  ./install.sh --apply-light --gtk --ux   (Full GRID OS Material Light + UX preset)"
-    echo "  gridos-theme-switch --toggle          (Instant Light <-> Dark flip)"
-    echo "  gridos-theme-switch --accent sage     (Material You accents: blue|sage|lavender|coral|amber)"
+    echo "  ./install.sh --apply-dark --gtk --ux      (Full GRID OS Material Dark + UX preset)"
+    echo "  ./install.sh --apply-light --gtk --ux     (Full GRID OS Material Light + UX preset)"
+    echo "  gridos-theme-switch --toggle              (Instant Light <-> Dark flip)"
+    echo "  gridos-theme-switch --accent auto         (Live wallpaper-to-accent Material You sync)"
+    echo "  gridos-shelf-toggle layout floating|full|dodge|autohide"
 fi

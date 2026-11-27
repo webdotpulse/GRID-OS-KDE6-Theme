@@ -1,0 +1,95 @@
+name: GRID OS Theme CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    name: Validate Scripts, QML, Metadata & Packaging
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install validation tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends shellcheck qt6-declarative-dev-tools
+
+      - name: Check Bash syntax & ShellCheck
+        run: |
+          set -e
+          for f in $(find . -name "*.sh" -not -path "./.git/*" | sort); do
+            echo "Checking bash syntax: $f"
+            bash -n "$f"
+          done
+          shellcheck -S error $(find . -name "*.sh" -not -path "./.git/*" | sort)
+
+      - name: Check Python build scripts syntax
+        run: |
+          python3 -m py_compile build/*.py
+
+      - name: Validate JSON & KPackage metadata
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+
+          files = [f for f in sorted(glob.glob("**/*.json", recursive=True)) if not f.startswith(".git/")]
+          assert len(files) >= 15, f"Expected >= 15 JSON files, got {len(files)}"
+          for f in files:
+              with open(f, encoding="utf-8") as fh:
+                  json.load(fh)
+          print(f"Validated {len(files)} JSON files cleanly.")
+          PY
+
+      - name: Validate QML files (syntax & brace balance via qmllint)
+        run: |
+          set -e
+          QMLLINT="$(command -v qmllint6 || command -v /usr/lib/qt6/bin/qmllint || command -v qmllint)"
+          echo "Using $QMLLINT"
+          ERRORS=0
+          for f in $(find . -name "*.qml" -not -path "./.git/*" | sort); do
+            OUT="$("$QMLLINT" --bare "$f" 2>&1 || true)"
+            if echo "$OUT" | grep -qiE "Error:|Syntax error|Expected token"; then
+              echo "QML SYNTAX FAILURE in $f:"
+              echo "$OUT" | grep -iE "Error:|Syntax error|Expected token"
+              ERRORS=$((ERRORS + 1))
+            fi
+          done
+          test "$ERRORS" -eq 0
+          echo "All QML files passed syntax validation."
+
+      - name: Brand & personal-path hygiene audit
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+
+          FORBIDDEN = re.compile(r"(chromeos|chromebook|crostini|pixelbook|/home/(?!runner\b)[a-zA-Z0-9._-]+/|/Users/[a-zA-Z0-9._-]+/)", re.IGNORECASE)
+          TEXT_EXT = {".qml", ".py", ".sh", ".json", ".jsonc", ".md", ".css", ".conf", ".txt", ".desktop", ".xml", ".theme", ".plymouth", ".script", ".kvconfig", ".colors", ".colorscheme", ".profile"}
+          hits = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in {".git", ".github"}]
+              for fn in files:
+                  path = os.path.join(root, fn)
+                  if FORBIDDEN.search(path):
+                      hits.append(f"BAD PATH: {path}")
+                  _, ext = os.path.splitext(fn)
+                  if ext.lower() in TEXT_EXT:
+                      txt = open(path, encoding="utf-8", errors="ignore").read()
+                      for m in FORBIDDEN.finditer(txt):
+                          hits.append(f"BAD TEXT in {path}: {m.group(0)}")
+                          break
+          if hits:
+              print("\n".join(hits))
+              sys.exit(1)
+          print("Zero forbidden brand strings or hardcoded personal paths found.")
+          PY
+
+      - name: Verify installer dry-run
+        run: |
+          chmod +x install.sh switch-theme.sh uninstall.sh presets/*.sh
+          ./install.sh --dry-run --apply-dark --gtk --ux --live-accent

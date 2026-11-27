@@ -367,7 +367,7 @@ Item {
                         Layout.preferredWidth: 34
                         Layout.preferredHeight: 34
                         radius: 17
-                        color: submitMouse.pressed ? "#1557b0" : (submitMouse.containsMouse ? "#4285f4" : "#1a73e8")
+                        color: submitMouse.pressed ? Qt.darker(accentColor, 1.18) : (submitMouse.containsMouse ? Qt.lighter(accentColor, 1.08) : accentColor)
 
                         Text {
                             anchors.centerIn: parent
@@ -375,7 +375,7 @@ Item {
                             font.family: fontFamily
                             font.pixelSize: 16
                             font.weight: Font.Bold
-                            color: "#ffffff"
+                            color: "#202124"
                         }
 
                         MouseArea {

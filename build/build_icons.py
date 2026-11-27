@@ -653,11 +653,10 @@ def build_preferences(pref_dir: str) -> int:
   <path d="M 24,13 L 24,16.5 M 24,31.5 L 24,35 M 13,24 L 16.5,24 M 31.5,24 L 35,24 M 16.2,16.2 L 18.7,18.7 M 29.3,29.3 L 31.8,31.8 M 31.8,16.2 L 29.3,18.7 M 18.7,29.3 L 16.2,31.8" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>''', "psys"),
         "preferences-desktop-theme": circle_badge("#4285f4", "#1a73e8", '''  <circle cx="24" cy="24" r="9.5" fill="none" stroke="#ffffff" stroke-width="2.4"/>
   <path d="M 24,14.5 A 9.5,9.5 0 0,1 24,33.5 Z" fill="#ffffff"/>''', "ptheme"),
-        "preferences-desktop-theme-global": circle_badge("#4285f4", "#1967d2", '''  <circle cx="24" cy="24" r="10" fill="none" stroke="#ffffff" stroke-width="2.2"/>
-  <path d="M 24,14 A 10,10 0 0,1 34,24 L 24,24 Z" fill="#ea4335"/>
-  <path d="M 34,24 A 10,10 0 0,1 24,34 L 24,24 Z" fill="#fbbc04"/>
-  <path d="M 24,34 A 10,10 0 0,1 14,24 L 24,24 Z" fill="#34a853"/>
-  <circle cx="24" cy="24" r="4" fill="#ffffff"/>''', "pthemeg"),
+        "preferences-desktop-theme-global": circle_badge("#4285f4", "#1967d2", '''  <rect x="14" y="14" width="8.5" height="8.5" rx="2.5" fill="#ffffff"/>
+  <rect x="25.5" y="14" width="8.5" height="8.5" rx="2.5" fill="#d3e3fd"/>
+  <rect x="14" y="25.5" width="8.5" height="8.5" rx="2.5" fill="#d3e3fd"/>
+  <rect x="25.5" y="25.5" width="8.5" height="8.5" rx="2.5" fill="#ffffff"/>''', "pthemeg"),
         "preferences-desktop-theme-windowdecorations": circle_badge("#00897b", "#00695c", '''  <rect x="13" y="15" width="22" height="18" rx="3" fill="#ffffff"/>
   <rect x="13" y="15" width="22" height="6" rx="2.5" fill="#b2dfdb"/>
   <circle cx="26.5" cy="18" r="1.2" fill="#00695c"/>

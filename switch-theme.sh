@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GRID OS Material You Dynamic Light/Dark, Auto-Accent & Day/Night Switcher for KDE Plasma 6
+# GRID OS Material You Dynamic Light/Dark, Live Auto-Accent, GTK/Flatpak & Day/Night Switcher
 # Flips Light <-> Dark and swaps Material You accents cleanly WITHOUT resetting
 # your Shelf width, pinned apps, or widgets!
 #
@@ -7,6 +7,8 @@
 #   gridos-theme-switch --toggle
 #   gridos-theme-switch --light | --dark
 #   gridos-theme-switch --accent auto|blue|sage|lavender|coral|amber
+#   gridos-theme-switch --enable-live-accent | --disable-live-accent
+#   gridos-theme-switch --apply-gtk | --sync-flatpak | --unset-flatpak
 #   gridos-theme-switch --enable-schedule [--day 07:30] [--night 19:30]
 #   gridos-theme-switch --disable-schedule
 #   gridos-theme-switch --status
@@ -20,6 +22,9 @@ SYSTEMD_USER_DIR="$LOCAL_CONFIG/systemd/user"
 
 MODE="dark"
 ACCENT="blue"
+AUTO_ACCENT="false"
+LAST_WALLPAPER=""
+
 if [[ -f "$STATE_FILE" ]]; then
     # shellcheck source=/dev/null
     source "$STATE_FILE" || true
@@ -32,8 +37,13 @@ fi
 
 NEW_MODE="$MODE"
 NEW_ACCENT="$ACCENT"
+NEW_AUTO_ACCENT="${AUTO_ACCENT:-false}"
 ACTION_STATUS=false
 ACTION_SCHED=""
+ACTION_LIVE_ACCENT=""
+ACTION_SYNC_WALLPAPER=false
+ACTION_APPLY_GTK=false
+ACTION_FLATPAK=""
 DAY_TIME="07:30"
 NIGHT_TIME="19:30"
 MODE_CHANGED=false
@@ -47,17 +57,23 @@ Usage:
   gridos-theme-switch [OPTIONS]
 
 Options:
-  --toggle               Flip between GRID OS Material Light and Dark
-  --light                Switch to GRID OS Material Light
-  --dark                 Switch to GRID OS Material Dark
-  --accent <name>        Material You accent: auto | blue | sage | lavender | coral | amber
-                         ('auto' extracts the dominant hue from your active desktop wallpaper!)
-  --enable-schedule      Enable automatic Day/Night systemd user timers (default 07:30 / 19:30)
-  --day <HH:MM>          Light-mode schedule time (used with --enable-schedule)
-  --night <HH:MM>        Dark-mode schedule time (used with --enable-schedule)
-  --disable-schedule     Disable automatic Day/Night systemd user timers
-  --status               Print current mode, accent, and Day/Night schedule status
-  -h, --help             Show help
+  --toggle                 Flip between GRID OS Material Light and Dark
+  --light                  Switch to GRID OS Material Light
+  --dark                   Switch to GRID OS Material Dark
+  --accent <name>          Material You accent: auto | blue | sage | lavender | coral | amber
+                           ('auto' extracts dominant hue from wallpaper & enables live sync!)
+  --enable-live-accent     Enable systemd user path watcher for live wallpaper-to-accent sync
+  --disable-live-accent    Disable live wallpaper-to-accent watcher
+  --sync-from-wallpaper    Internal/manual trigger: re-sync accent if desktop wallpaper changed
+  --apply-gtk              Enable & regenerate accent-synced GTK 3/4 + Libadwaita CSS (+ Flatpak)
+  --sync-flatpak           Grant Flatpak apps read access to GRID OS GTK 3/4, icons, and cursors
+  --unset-flatpak          Remove user Flatpak theme overrides
+  --enable-schedule        Enable automatic Day/Night systemd user timers (default 07:30 / 19:30)
+  --day <HH:MM>            Light-mode schedule time (used with --enable-schedule)
+  --night <HH:MM>          Dark-mode schedule time (used with --enable-schedule)
+  --disable-schedule       Disable automatic Day/Night systemd user timers
+  --status                 Print current mode, accent, live sync, schedule, and Flatpak status
+  -h, --help               Show help
 EOF
 }
 
@@ -87,29 +103,45 @@ while [[ $# -gt 0 ]]; do
             shift
             [[ $# -gt 0 ]] || { echo "Missing accent name" >&2; exit 1; }
             case "${1,,}" in
-                auto|blue|sage|lavender|coral|amber) NEW_ACCENT="${1,,}"; THEME_CHANGE_REQUESTED=true ;;
+                auto)
+                    NEW_ACCENT="auto"
+                    NEW_AUTO_ACCENT="true"
+                    ACTION_LIVE_ACCENT="enable"
+                    THEME_CHANGE_REQUESTED=true ;;
+                blue|sage|lavender|coral|amber)
+                    NEW_ACCENT="${1,,}"
+                    NEW_AUTO_ACCENT="false"
+                    ACTION_LIVE_ACCENT="disable"
+                    THEME_CHANGE_REQUESTED=true ;;
                 *) echo "Unsupported accent: $1 (choose: auto, blue, sage, lavender, coral, amber)" >&2; exit 1 ;;
             esac
             shift ;;
-        --enable-schedule)  ACTION_SCHED="enable"; shift ;;
-        --disable-schedule) ACTION_SCHED="disable"; shift ;;
-        --day)              shift; DAY_TIME="$1"; shift ;;
-        --night)            shift; NIGHT_TIME="$1"; shift ;;
-        --status)           ACTION_STATUS=true; shift ;;
-        -h|--help)          usage; exit 0 ;;
-        *)                  echo "Unknown option: $1" >&2; usage; exit 1 ;;
+        --enable-live-accent)  ACTION_LIVE_ACCENT="enable"; NEW_AUTO_ACCENT="true"; shift ;;
+        --disable-live-accent) ACTION_LIVE_ACCENT="disable"; NEW_AUTO_ACCENT="false"; shift ;;
+        --sync-from-wallpaper) ACTION_SYNC_WALLPAPER=true; shift ;;
+        --apply-gtk)           ACTION_APPLY_GTK=true; THEME_CHANGE_REQUESTED=true; shift ;;
+        --sync-flatpak)        ACTION_FLATPAK="enable"; shift ;;
+        --unset-flatpak)       ACTION_FLATPAK="disable"; shift ;;
+        --enable-schedule)     ACTION_SCHED="enable"; shift ;;
+        --disable-schedule)    ACTION_SCHED="disable"; shift ;;
+        --day)                 shift; DAY_TIME="$1"; shift ;;
+        --night)               shift; NIGHT_TIME="$1"; shift ;;
+        --status)              ACTION_STATUS=true; shift ;;
+        -h|--help)             usage; exit 0 ;;
+        *)                     echo "Unknown option: $1" >&2; usage; exit 1 ;;
     esac
 done
 
-detect_wallpaper_accent() {
+get_active_wallpaper_path() {
     python3 - "$NEW_MODE" << 'PYEOF'
-import colorsys, glob, os, re, subprocess, sys
+import glob, os, re, sys
 
 mode = sys.argv[1]
 applets = os.path.expanduser("~/.config/plasma-org.kde.plasma.desktop-appletsrc")
 img = ""
 if os.path.exists(applets):
     txt = open(applets, encoding="utf-8", errors="ignore").read()
+    # Prefer the first active Desktop containment Image= key
     m = re.search(r'^\s*Image=(.+)$', txt, flags=re.MULTILINE)
     if m:
         cand = m.group(1).strip()
@@ -132,11 +164,23 @@ if not img or not os.path.isfile(img):
     if os.path.isfile(fallback):
         img = fallback
 
-if not img:
+print(img)
+PYEOF
+}
+
+detect_wallpaper_accent() {
+    local img="${1:-}"
+    if [[ -z "$img" ]]; then
+        img="$(get_active_wallpaper_path)"
+    fi
+    python3 - "$img" << 'PYEOF'
+import colorsys, os, re, subprocess, sys
+
+img = sys.argv[1] if len(sys.argv) > 1 else ""
+if not img or not os.path.isfile(img):
     print("blue")
     raise SystemExit(0)
 
-# Extract average vibrant color via ImageMagick (convert/magick) to 32x32 RGB txt
 cmd = None
 for bin_name in ("magick", "convert"):
     if subprocess.run(["which", bin_name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
@@ -225,22 +269,153 @@ WantedBy=timers.target
 EOF
 }
 
+install_live_accent_units() {
+    mkdir -p "$SYSTEMD_USER_DIR"
+    local bin_path="$HOME/.local/bin/gridos-theme-switch"
+
+    cat > "$SYSTEMD_USER_DIR/gridos-wallpaper-watch.service" << EOF
+[Unit]
+Description=GRID OS Live Wallpaper-to-Accent Material You Sync
+StartLimitIntervalSec=5
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 0.4
+ExecStart=$bin_path --sync-from-wallpaper
+EOF
+
+    cat > "$SYSTEMD_USER_DIR/gridos-wallpaper-watch.path" << EOF
+[Unit]
+Description=Watch KDE Plasma Wallpaper Changes for Live GRID OS Material You Accent Sync
+
+[Path]
+PathChanged=%h/.config/plasma-org.kde.plasma.desktop-appletsrc
+Unit=gridos-wallpaper-watch.service
+
+[Install]
+WantedBy=default.target
+EOF
+}
+
+save_state() {
+    mkdir -p "$LOCAL_CONFIG"
+    cat > "$STATE_FILE" << EOF
+MODE=${NEW_MODE}
+ACCENT=${NEW_ACCENT}
+AUTO_ACCENT=${NEW_AUTO_ACCENT}
+LAST_WALLPAPER=$(printf '%q' "$LAST_WALLPAPER")
+EOF
+}
+
+sync_flatpak_bridge() {
+    local mode_op="$1"
+    if ! command -v flatpak >/dev/null 2>&1; then
+        echo "Flatpak not installed; skipping Flatpak bridge."
+        return 0
+    fi
+    if [[ "$mode_op" == "enable" ]]; then
+        flatpak override --user \
+            --filesystem=xdg-config/gtk-3.0:ro \
+            --filesystem=xdg-config/gtk-4.0:ro \
+            --filesystem="$LOCAL_SHARE/icons:ro" \
+            --filesystem="$HOME/.icons:ro" \
+            --env=XCURSOR_THEME=GridOS-Cursors \
+            --env=GTK_THEME=Breeze >/dev/null 2>&1 || true
+        echo "Enabled Flatpak GRID OS GTK/Icon/Cursor bridge."
+    else
+        flatpak override --user \
+            --nofilesystem=xdg-config/gtk-3.0 \
+            --nofilesystem=xdg-config/gtk-4.0 \
+            --nofilesystem="$LOCAL_SHARE/icons" \
+            --nofilesystem="$HOME/.icons" \
+            --unset-env=XCURSOR_THEME \
+            --unset-env=GTK_THEME >/dev/null 2>&1 || true
+        echo "Disabled Flatpak GRID OS theme overrides."
+    fi
+}
+
+flatpak_bridge_status() {
+    if ! command -v flatpak >/dev/null 2>&1; then
+        echo "unavailable"
+        return 0
+    fi
+    if flatpak override --user --show 2>/dev/null | grep -q "xdg-config/gtk-4.0"; then
+        echo "enabled"
+    else
+        echo "disabled"
+    fi
+}
+
+# Handle systemd Day/Night schedule actions
 if [[ "$ACTION_SCHED" == "enable" ]]; then
     install_schedule_units
-    systemctl --user daemon-reload
-    systemctl --user enable --now gridos-theme-day.timer gridos-theme-night.timer
+    systemctl --user daemon-reload >/dev/null 2>&1 || true
+    systemctl --user enable --now gridos-theme-day.timer gridos-theme-night.timer >/dev/null 2>&1 || true
     echo "Enabled GRID OS Day/Night schedule: Light at ${DAY_TIME}, Dark at ${NIGHT_TIME}."
 elif [[ "$ACTION_SCHED" == "disable" ]]; then
-    systemctl --user disable --now gridos-theme-day.timer gridos-theme-night.timer 2>/dev/null || true
+    systemctl --user disable --now gridos-theme-day.timer gridos-theme-night.timer >/dev/null 2>&1 || true
     echo "Disabled GRID OS Day/Night schedule."
 fi
 
+# Handle systemd Live Wallpaper-to-Accent watcher actions
+if [[ "$ACTION_LIVE_ACCENT" == "enable" ]]; then
+    install_live_accent_units
+    systemctl --user daemon-reload >/dev/null 2>&1 || true
+    systemctl --user enable --now gridos-wallpaper-watch.path >/dev/null 2>&1 || true
+    if ! $THEME_CHANGE_REQUESTED; then
+        LAST_WALLPAPER="$(get_active_wallpaper_path)"
+        NEW_ACCENT="$(detect_wallpaper_accent "$LAST_WALLPAPER")"
+        THEME_CHANGE_REQUESTED=true
+    fi
+elif [[ "$ACTION_LIVE_ACCENT" == "disable" ]]; then
+    systemctl --user disable --now gridos-wallpaper-watch.path >/dev/null 2>&1 || true
+    if ! $THEME_CHANGE_REQUESTED; then
+        save_state
+        echo "Disabled live wallpaper-to-accent watcher."
+    fi
+fi
+
+# Handle Flatpak bridge actions
+if [[ -n "$ACTION_FLATPAK" ]]; then
+    sync_flatpak_bridge "$ACTION_FLATPAK"
+fi
+
+# Handle live wallpaper watcher trigger (zero-loop debounced check)
+if $ACTION_SYNC_WALLPAPER; then
+    if [[ "${AUTO_ACCENT:-false}" != "true" ]]; then
+        exit 0
+    fi
+    cur_wall="$(get_active_wallpaper_path)"
+    if [[ -z "$cur_wall" || "$cur_wall" == "$LAST_WALLPAPER" ]]; then
+        exit 0
+    fi
+    LAST_WALLPAPER="$cur_wall"
+    detected="$(detect_wallpaper_accent "$cur_wall")"
+    NEW_AUTO_ACCENT="true"
+    if [[ "$detected" == "$ACCENT" ]]; then
+        NEW_ACCENT="$ACCENT"
+        save_state
+        exit 0
+    fi
+    NEW_ACCENT="$detected"
+    MODE_CHANGED=false
+    THEME_CHANGE_REQUESTED=true
+    echo "Wallpaper changed -> auto-synced Material You accent: $NEW_ACCENT"
+fi
+
+# Handle --status
 if $ACTION_STATUS; then
     sched_state="disabled"
     if systemctl --user is-enabled gridos-theme-day.timer >/dev/null 2>&1; then
         sched_state="enabled"
     fi
-    echo "mode=$MODE accent=$ACCENT schedule=$sched_state"
+    live_state="disabled"
+    if systemctl --user is-enabled gridos-wallpaper-watch.path >/dev/null 2>&1 && [[ "${AUTO_ACCENT:-false}" == "true" ]]; then
+        live_state="enabled"
+    fi
+    fp_state="$(flatpak_bridge_status)"
+    echo "mode=$MODE accent=$ACCENT auto_accent=${AUTO_ACCENT:-false} schedule=$sched_state live_accent=$live_state flatpak=$fp_state"
     exit 0
 fi
 
@@ -249,8 +424,11 @@ if ! $THEME_CHANGE_REQUESTED; then
 fi
 
 if [[ "$NEW_ACCENT" == "auto" ]]; then
-    NEW_ACCENT="$(detect_wallpaper_accent)"
+    LAST_WALLPAPER="$(get_active_wallpaper_path)"
+    NEW_ACCENT="$(detect_wallpaper_accent "$LAST_WALLPAPER")"
     echo "Auto-detected Material You accent from wallpaper: $NEW_ACCENT"
+elif [[ -z "$LAST_WALLPAPER" ]]; then
+    LAST_WALLPAPER="$(get_active_wallpaper_path)"
 fi
 
 case "$NEW_ACCENT" in
@@ -290,8 +468,9 @@ if [[ "$NEW_MODE" == "light" ]]; then
     KONSOLE_SCHEME="GridOS-Terminal-Light"
     KVANTUM_THEME="GridOS-Material-Light${ACCENT_SUFFIX}"
     WALLPAPER_IMG="$LOCAL_SHARE/wallpapers/GridOS-Material-Day/contents/images/3840x2160.png"
-    G_BG="#F1F3F4"; G_SURFACE="#FFFFFF"; G_FG="#202124"; G_MUTED="#5F6368"; G_BORDER="rgba(60, 64, 67, 0.14)"
-    G_ACCENT="$L_ACCENT"; G_HOVER="$L_HOVER"; G_CONT="$L_CONT"; G_ON_CONT="$L_ON_CONT"; G_HDR="$L_HDR"
+    G_BG="#F1F3F4"; G_SURFACE="#FFFFFF"; G_CARD="#FFFFFF"; G_SIDEBAR="#F8F9FA"
+    G_FG="#202124"; G_MUTED="#5F6368"; G_BORDER="rgba(60, 64, 67, 0.14)"; G_SHADE="rgba(32, 33, 36, 0.12)"
+    G_ACCENT="$L_ACCENT"; G_ACCENT_FG="#FFFFFF"; G_HOVER="$L_HOVER"; G_CONT="$L_CONT"; G_ON_CONT="$L_ON_CONT"; G_HDR="$L_HDR"
 else
     COLOR_SCHEME="GridOSMaterialDark${ACCENT_SUFFIX}"
     PLASMA_THEME="GridOS-Material-Dark"
@@ -301,8 +480,9 @@ else
     KONSOLE_SCHEME="GridOS-Terminal-Dark"
     KVANTUM_THEME="GridOS-Material-Dark${ACCENT_SUFFIX}"
     WALLPAPER_IMG="$LOCAL_SHARE/wallpapers/GridOS-Material-Night/contents/images/3840x2160.png"
-    G_BG="#202124"; G_SURFACE="#292A2D"; G_FG="#E8EAED"; G_MUTED="#9AA0A6"; G_BORDER="rgba(232, 234, 237, 0.14)"
-    G_ACCENT="$D_ACCENT"; G_HOVER="$D_HOVER"; G_CONT="$D_CONT"; G_ON_CONT="$D_ON_CONT"; G_HDR="$D_HDR"
+    G_BG="#202124"; G_SURFACE="#292A2D"; G_CARD="#282A2E"; G_SIDEBAR="#1D1E21"
+    G_FG="#E8EAED"; G_MUTED="#9AA0A6"; G_BORDER="rgba(232, 234, 237, 0.14)"; G_SHADE="rgba(0, 0, 0, 0.36)"
+    G_ACCENT="$D_ACCENT"; G_ACCENT_FG="#202124"; G_HOVER="$D_HOVER"; G_CONT="$D_CONT"; G_ON_CONT="$D_ON_CONT"; G_HDR="$D_HDR"
 fi
 
 AURORAE_LIB="org.kde.kwin.aurorae.v2"
@@ -327,6 +507,10 @@ if command -v kwriteconfig6 >/dev/null 2>&1; then
     kwriteconfig6 --file kdeglobals --group Icons --key Theme "$ICON_THEME"
     kwriteconfig6 --file ksplashrc --group KSplash --key Engine "KSplashQML"
     kwriteconfig6 --file ksplashrc --group KSplash --key Theme "$LNF_ID"
+    if [[ -f "$LOCAL_CONFIG/kdedefaults/ksplashrc" ]]; then
+        kwriteconfig6 --file "$LOCAL_CONFIG/kdedefaults/ksplashrc" --group KSplash --key Engine "KSplashQML"
+        kwriteconfig6 --file "$LOCAL_CONFIG/kdedefaults/ksplashrc" --group KSplash --key Theme "$LNF_ID"
+    fi
 fi
 
 CHANGEICONS="$(find /usr/lib* -name 'plasma-changeicons' 2>/dev/null | head -n 1 || true)"
@@ -346,37 +530,66 @@ theme=$KVANTUM_THEME
 EOF
 fi
 
+# Accent-synced GTK 3 / GTK 4 / Libadwaita CSS generation
 for ver in gtk-3.0 gtk-4.0; do
-    if [[ -f "$LOCAL_CONFIG/$ver/gridos-material.css" ]] || grep -q "gridos-material.css" "$LOCAL_CONFIG/$ver/gtk.css" 2>/dev/null; then
+    if $ACTION_APPLY_GTK || [[ -f "$LOCAL_CONFIG/$ver/gridos-material.css" ]] || grep -q "gridos-material.css" "$LOCAL_CONFIG/$ver/gtk.css" 2>/dev/null; then
         mkdir -p "$LOCAL_CONFIG/$ver"
         cat > "$LOCAL_CONFIG/$ver/gridos-material.css" << EOF
 /* GRID OS Material You (${NEW_MODE^} / ${NEW_ACCENT^}) — Generated by gridos-theme-switch */
 @define-color accent_bg_color ${G_ACCENT};
+@define-color accent_fg_color ${G_ACCENT_FG};
 @define-color accent_color ${G_ACCENT};
 @define-color window_bg_color ${G_BG};
 @define-color window_fg_color ${G_FG};
 @define-color view_bg_color ${G_SURFACE};
 @define-color view_fg_color ${G_FG};
+@define-color card_bg_color ${G_CARD};
+@define-color card_fg_color ${G_FG};
+@define-color dialog_bg_color ${G_SURFACE};
+@define-color dialog_fg_color ${G_FG};
+@define-color popover_bg_color ${G_SURFACE};
+@define-color popover_fg_color ${G_FG};
 @define-color headerbar_bg_color ${G_HDR};
 @define-color headerbar_fg_color ${G_FG};
+@define-color headerbar_backdrop_color ${G_BG};
+@define-color sidebar_bg_color ${G_SIDEBAR};
+@define-color sidebar_fg_color ${G_FG};
+@define-color shade_color ${G_SHADE};
 
-headerbar { background-color: ${G_HDR}; color: ${G_FG}; border-bottom: 1px solid ${G_BORDER}; box-shadow: none; }
+window, dialog, .background { background-color: ${G_BG}; color: ${G_FG}; }
+headerbar, .titlebar { background-color: ${G_HDR}; color: ${G_FG}; border-bottom: 1px solid ${G_BORDER}; box-shadow: none; }
+headerbar:backdrop, .titlebar:backdrop { background-color: ${G_BG}; }
 button { border-radius: 999px; padding: 5px 14px; transition: background-color 140ms ease, border-color 140ms ease; }
-button.suggested-action { background-color: ${G_ACCENT}; color: $( [[ "$NEW_MODE" == "dark" ]] && echo "#202124" || echo "#FFFFFF" ); border-color: ${G_ACCENT}; }
+button.suggested-action { background-color: ${G_ACCENT}; color: ${G_ACCENT_FG}; border-color: ${G_ACCENT}; }
 button.suggested-action:hover { background-color: ${G_HOVER}; }
 entry, spinbutton, combobox button { border-radius: 12px; border-color: ${G_BORDER}; }
-entry:focus, entry:focus-within { border-color: ${G_ACCENT}; box-shadow: 0 0 0 2px alpha(${G_ACCENT}, 0.28); }
+entry:focus, entry:focus-within, spinbutton:focus-within { border-color: ${G_ACCENT}; box-shadow: 0 0 0 2px alpha(${G_ACCENT}, 0.28); }
 switch { border-radius: 999px; min-width: 42px; min-height: 22px; }
 switch:checked { background-color: ${G_ACCENT}; }
 switch slider { border-radius: 999px; }
+checkbutton check:checked, radiobutton radio:checked { background-color: ${G_ACCENT}; border-color: ${G_ACCENT}; color: ${G_ACCENT_FG}; }
+scale highlight, progressbar progress { background-color: ${G_ACCENT}; border-radius: 999px; }
 popover.background, popover > contents, menu, .csd .menu { border-radius: 16px; background-color: ${G_SURFACE}; border: 1px solid ${G_BORDER}; }
-row:selected, modelbutton:hover, menuitem:hover { background-color: ${G_CONT}; color: ${G_ON_CONT}; border-radius: 10px; }
+row:selected, modelbutton:hover, menuitem:hover, treeview.view:selected { background-color: ${G_CONT}; color: ${G_ON_CONT}; border-radius: 10px; }
+notebook > header tab:checked { border-bottom: 2px solid ${G_ACCENT}; color: ${G_ACCENT}; }
 scrollbar slider { border-radius: 999px; min-width: 6px; min-height: 6px; }
 EOF
+        touch "$LOCAL_CONFIG/$ver/gtk.css"
+        if ! grep -q "gridos-material.css" "$LOCAL_CONFIG/$ver/gtk.css"; then
+            if [[ -s "$LOCAL_CONFIG/$ver/gtk.css" ]] && [[ "$(tail -c1 "$LOCAL_CONFIG/$ver/gtk.css" | wc -l)" -eq 0 ]]; then
+                printf '\n' >> "$LOCAL_CONFIG/$ver/gtk.css"
+            fi
+            printf "@import 'gridos-material.css';\n" >> "$LOCAL_CONFIG/$ver/gtk.css"
+        fi
     fi
 done
 
+if $ACTION_APPLY_GTK && command -v flatpak >/dev/null 2>&1; then
+    sync_flatpak_bridge "enable"
+fi
+
 if $MODE_CHANGED && [[ -f "$WALLPAPER_IMG" ]]; then
+    LAST_WALLPAPER="$WALLPAPER_IMG"
     if command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
         plasma-apply-wallpaperimage "$WALLPAPER_IMG" >/dev/null 2>&1 || true
     fi
@@ -390,10 +603,6 @@ if command -v qdbus6 >/dev/null 2>&1; then
     qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
 fi
 
-mkdir -p "$LOCAL_CONFIG"
-cat > "$STATE_FILE" << EOF
-MODE=${NEW_MODE}
-ACCENT=${NEW_ACCENT}
-EOF
+save_state
 
-echo "Switched GRID OS theme -> mode=${NEW_MODE}, accent=${NEW_ACCENT} (${COLOR_SCHEME})"
+echo "Switched GRID OS theme -> mode=${NEW_MODE}, accent=${NEW_ACCENT}, auto=${NEW_AUTO_ACCENT} (${COLOR_SCHEME})"
