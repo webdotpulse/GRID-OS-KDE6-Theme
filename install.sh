@@ -158,8 +158,8 @@ if [[ -d "$SCRIPT_DIR/sounds/GridOS-Material" ]]; then
     copy_dir "$SCRIPT_DIR/sounds/GridOS-Material" "$LOCAL_SHARE/sounds/GridOS-Material"
 fi
 
-# 11. Konsole Terminal Terminal Color Schemes & Profile
-echo "-> Installing Konsole Terminal Terminal Themes..."
+# 11. Konsole GRID OS Terminal Color Schemes & Profile
+echo "-> Installing Konsole GRID OS Terminal Themes..."
 run_cmd mkdir -p "$LOCAL_SHARE/konsole"
 run_cmd cp -f "$SCRIPT_DIR/konsole/GridOS-Terminal-Dark.colorscheme"  "$LOCAL_SHARE/konsole/"
 run_cmd cp -f "$SCRIPT_DIR/konsole/GridOS-Terminal-Light.colorscheme" "$LOCAL_SHARE/konsole/"
