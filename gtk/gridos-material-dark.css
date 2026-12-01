@@ -35,7 +35,17 @@ headerbar:backdrop, .titlebar:backdrop {
     background: #202124;
 }
 
-button {
+headerbar button.titlebutton, .titlebar button.titlebutton {
+    padding: 0;
+    min-width: 28px;
+    min-height: 28px;
+    border-radius: 999px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 28px 28px;
+}
+
+button:not(.titlebutton) {
     border-radius: 999px;
     transition: background-color 140ms ease, border-color 140ms ease;
 }
@@ -62,17 +72,47 @@ entry:focus, entry:focus-within, spinbutton:focus-within {
     box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.25);
 }
 
-popover, popover.background, popover > contents, menu, .context-menu {
-    border-radius: 16px;
+popover, popover.background, popover > contents {
+    border-radius: 12px;
     background-color: #292a2d;
     border: 1px solid #3c4043;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
-row:selected, modelbutton:hover, menuitem:hover, treeview.view:selected {
+menu, .context-menu, .csd .menu, popover.menu > contents {
+    border-radius: 8px;
+    background-color: #292a2d;
+    border: 1px solid #3c4043;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    padding: 3px;
+}
+
+menu menuitem, .context-menu menuitem, popover.menu modelbutton {
+    min-height: 20px;
+    padding: 2px 8px;
+    border-radius: 5px;
+}
+
+menu separator, .context-menu separator, popover.menu separator {
+    margin: 2px 4px;
+}
+
+menubar > menuitem {
+    min-height: 20px;
+    padding: 2px 7px;
+    border-radius: 5px;
+}
+
+row:selected, treeview.view:selected {
     background-color: #004a77;
     color: #c2e7ff;
     border-radius: 10px;
+}
+
+modelbutton:hover, menuitem:hover {
+    background-color: #004a77;
+    color: #c2e7ff;
+    border-radius: 5px;
 }
 
 checkbutton check:checked, radiobutton radio:checked {

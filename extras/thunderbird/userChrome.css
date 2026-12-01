@@ -103,8 +103,22 @@ button.primary,
 }
 
 menupopup {
-  --panel-border-radius: 16px !important;
+  --panel-border-radius: 8px !important;
+  --panel-padding: 3px 0 !important;
   --panel-background: var(--gridos-surface) !important;
   --panel-color: var(--gridos-fg) !important;
   --panel-border-color: var(--gridos-border) !important;
+}
+
+menupopup menuitem,
+menupopup menu {
+  border-radius: 5px !important;
+  margin-inline: 3px !important;
+  padding-block: 2px !important;
+  min-height: 20px !important;
+}
+
+menupopup menuseparator {
+  margin-block: 2px !important;
+  padding-block: 0 !important;
 }

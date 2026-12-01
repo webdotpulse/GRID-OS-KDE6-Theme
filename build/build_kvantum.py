@@ -182,11 +182,165 @@ def nine_slice_transparent(prefix: str, ox: int, oy: int, cw: int, ch: int, r: i
     return nine_slice(prefix, ox, oy, cw, ch, r, "#000000", None, 0, 0.0)
 
 
+def menu_shadow_slices(ox: int, oy: int, cw: int, ch: int, f: int, s: int,
+                       fill: str, border: str, bw: int, is_dark: bool) -> tuple[str, str]:
+    """Emit exact 1:1 Kvantum menu-shadow-* + menu-shadow-hint-* slices (ZERO Default.svg fallback!).
+
+    Each corner tile is (f + s) x (f + s) where:
+      - s = menu_shadow_depth (pure outer drop shadow, matching menu-shadow-hint-*)
+      - f = [Menu] frame.* (rounded menu corner radius r=f + 1px hairline border + inner fill)
+    """
+    t = f + s
+    r = f
+    ri = max(0, r - bw)
+    kr = r * KAPPA
+    ki = ri * KAPPA
+    kt = t * KAPPA
+
+    s0 = 0.44 if is_dark else 0.20
+    s1 = round(s0 * 0.44, 3)
+    s2 = round(s0 * 0.13, 3)
+
+    p0 = round(r / t, 4)
+    p1 = round((r + s * 0.35) / t, 4)
+    p2 = round((r + s * 0.72) / t, 4)
+
+    defs = f'''  <defs>
+    <linearGradient id="msh_t" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="{s0}"/>
+      <stop offset="35%" stop-color="#000000" stop-opacity="{s1}"/>
+      <stop offset="72%" stop-color="#000000" stop-opacity="{s2}"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="msh_b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="{s0}"/>
+      <stop offset="35%" stop-color="#000000" stop-opacity="{s1}"/>
+      <stop offset="72%" stop-color="#000000" stop-opacity="{s2}"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="msh_l" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="{s0}"/>
+      <stop offset="35%" stop-color="#000000" stop-opacity="{s1}"/>
+      <stop offset="72%" stop-color="#000000" stop-opacity="{s2}"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="msh_r" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="{s0}"/>
+      <stop offset="35%" stop-color="#000000" stop-opacity="{s1}"/>
+      <stop offset="72%" stop-color="#000000" stop-opacity="{s2}"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="msh_tl" cx="1" cy="1" r="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="{p0}" stop-color="#000000" stop-opacity="{s0}"/>
+      <stop offset="{p1}" stop-color="#000000" stop-opacity="{s1}"/>
+      <stop offset="{p2}" stop-color="#000000" stop-opacity="{s2}"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="msh_tr" cx="0" cy="1" r="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="{p0}" stop-color="#000000" stop-opacity="{s0}"/>
+      <stop offset="{p1}" stop-color="#000000" stop-opacity="{s1}"/>
+      <stop offset="{p2}" stop-color="#000000" stop-opacity="{s2}"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="msh_bl" cx="1" cy="0" r="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="{p0}" stop-color="#000000" stop-opacity="{s0}"/>
+      <stop offset="{p1}" stop-color="#000000" stop-opacity="{s1}"/>
+      <stop offset="{p2}" stop-color="#000000" stop-opacity="{s2}"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="msh_br" cx="0" cy="0" r="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="{p0}" stop-color="#000000" stop-opacity="{s0}"/>
+      <stop offset="{p1}" stop-color="#000000" stop-opacity="{s1}"/>
+      <stop offset="{p2}" stop-color="#000000" stop-opacity="{s2}"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>'''
+
+    tl_ring = f"M {t},0 C {t-kt:.3f},0 0,{t-kt:.3f} 0,{t} L {s},{t} C {s},{t-kr:.3f} {t-kr:.3f},{s} {t},{s} Z"
+    tl_bdr  = f"M {t},{s} L {t},{t} L {s},{t} C {s},{t-kr:.3f} {t-kr:.3f},{s} {t},{s} Z"
+    tl_fill = f"M {t},{s+bw} L {t},{t} L {s+bw},{t} C {s+bw},{t-ki:.3f} {t-ki:.3f},{s+bw} {t},{s+bw} Z"
+
+    tr_ring = f"M 0,0 C {kt:.3f},0 {t},{t-kt:.3f} {t},{t} L {r},{t} C {r},{t-kr:.3f} {kr:.3f},{s} 0,{s} Z"
+    tr_bdr  = f"M 0,{s} C {kr:.3f},{s} {r},{t-kr:.3f} {r},{t} L 0,{t} Z"
+    tr_fill = f"M 0,{s+bw} C {ki:.3f},{s+bw} {ri},{t-ki:.3f} {ri},{t} L 0,{t} Z"
+
+    bl_ring = f"M 0,0 C 0,{kt:.3f} {t-kt:.3f},{t} {t},{t} L {t},{r} C {t-kr:.3f},{r} {s},{kr:.3f} {s},0 Z"
+    bl_bdr  = f"M {s},0 L {t},0 L {t},{r} C {t-kr:.3f},{r} {s},{kr:.3f} {s},0 Z"
+    bl_fill = f"M {s+bw},0 L {t},0 L {t},{ri} C {t-ki:.3f},{ri} {s+bw},{ki:.3f} {s+bw},0 Z"
+
+    br_ring = f"M {t},0 C {t},{kt:.3f} {kt:.3f},{t} 0,{t} L 0,{r} C {kr:.3f},{r} {r},{kr:.3f} {r},0 Z"
+    br_bdr  = f"M 0,0 L {r},0 C {r},{kr:.3f} {kr:.3f},{r} 0,{r} Z"
+    br_fill = f"M 0,0 L {ri},0 C {ri},{ki:.3f} {ki:.3f},{ri} 0,{ri} Z"
+
+    hx = ox + 2 * t + cw + 14
+    body = "\n".join([
+        f'  <g id="menu-shadow-topleft" transform="translate({ox},{oy})">',
+        f'    <rect x="0" y="0" width="{t}" height="{t}" fill="#000000" fill-opacity="0"/>',
+        f'    <path d="{tl_ring}" fill="url(#msh_tl)"/>',
+        f'    <path d="{tl_bdr}" fill="{border}"/>',
+        f'    <path d="{tl_fill}" fill="{fill}"/>',
+        '  </g>',
+        f'  <g id="menu-shadow-top" transform="translate({ox+t},{oy})">',
+        f'    <rect x="0" y="0" width="{cw}" height="{s}" fill="url(#msh_t)"/>',
+        f'    <rect x="0" y="{s}" width="{cw}" height="{bw}" fill="{border}"/>',
+        f'    <rect x="0" y="{s+bw}" width="{cw}" height="{f-bw}" fill="{fill}"/>',
+        '  </g>',
+        f'  <g id="menu-shadow-topright" transform="translate({ox+t+cw},{oy})">',
+        f'    <rect x="0" y="0" width="{t}" height="{t}" fill="#000000" fill-opacity="0"/>',
+        f'    <path d="{tr_ring}" fill="url(#msh_tr)"/>',
+        f'    <path d="{tr_bdr}" fill="{border}"/>',
+        f'    <path d="{tr_fill}" fill="{fill}"/>',
+        '  </g>',
+        f'  <g id="menu-shadow-left" transform="translate({ox},{oy+t})">',
+        f'    <rect x="0" y="0" width="{s}" height="{ch}" fill="url(#msh_l)"/>',
+        f'    <rect x="{s}" y="0" width="{bw}" height="{ch}" fill="{border}"/>',
+        f'    <rect x="{s+bw}" y="0" width="{f-bw}" height="{ch}" fill="{fill}"/>',
+        '  </g>',
+        f'  <g id="menu-shadow-right" transform="translate({ox+t+cw},{oy+t})">',
+        f'    <rect x="0" y="0" width="{f-bw}" height="{ch}" fill="{fill}"/>',
+        f'    <rect x="{f-bw}" y="0" width="{bw}" height="{ch}" fill="{border}"/>',
+        f'    <rect x="{f}" y="0" width="{s}" height="{ch}" fill="url(#msh_r)"/>',
+        '  </g>',
+        f'  <g id="menu-shadow-bottomleft" transform="translate({ox},{oy+t+ch})">',
+        f'    <rect x="0" y="0" width="{t}" height="{t}" fill="#000000" fill-opacity="0"/>',
+        f'    <path d="{bl_ring}" fill="url(#msh_bl)"/>',
+        f'    <path d="{bl_bdr}" fill="{border}"/>',
+        f'    <path d="{bl_fill}" fill="{fill}"/>',
+        '  </g>',
+        f'  <g id="menu-shadow-bottom" transform="translate({ox+t},{oy+t+ch})">',
+        f'    <rect x="0" y="0" width="{cw}" height="{f-bw}" fill="{fill}"/>',
+        f'    <rect x="0" y="{f-bw}" width="{cw}" height="{bw}" fill="{border}"/>',
+        f'    <rect x="0" y="{f}" width="{cw}" height="{s}" fill="url(#msh_b)"/>',
+        '  </g>',
+        f'  <g id="menu-shadow-bottomright" transform="translate({ox+t+cw},{oy+t+ch})">',
+        f'    <rect x="0" y="0" width="{t}" height="{t}" fill="#000000" fill-opacity="0"/>',
+        f'    <path d="{br_ring}" fill="url(#msh_br)"/>',
+        f'    <path d="{br_bdr}" fill="{border}"/>',
+        f'    <path d="{br_fill}" fill="{fill}"/>',
+        '  </g>',
+        f'  <rect id="menu-shadow-hint-top"    x="{hx}" y="{oy}"      width="2" height="{s}" fill="#b74aff"/>',
+        f'  <rect id="menu-shadow-hint-bottom" x="{hx+6}" y="{oy}"    width="2" height="{s}" fill="#b74aff"/>',
+        f'  <rect id="menu-shadow-hint-left"   x="{hx}" y="{oy+s+6}"  width="{s}" height="2" fill="#b74aff"/>',
+        f'  <rect id="menu-shadow-hint-right"  x="{hx}" y="{oy+s+12}" width="{s}" height="2" fill="#b74aff"/>',
+    ])
+    return defs, body
+
+
 def build_svg(p: dict) -> str:
     # Organized neatly on a 1400x1200 canvas with zero overlap
+    msh_defs, msh_body = menu_shadow_slices(
+        840, 10, 28, 28, f=4, s=6,
+        fill=p["menu_bg"], border=p["menu_border"], bw=1,
+        is_dark=(p["mode"] == "dark"),
+    )
     chunks = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1200" viewBox="0 0 1400 1200">',
+        msh_defs,
 
         # --- Row 1 (y=10): Window, Menubar, Toolbar, Panel, Common Frame, Focus, Menu, Tooltip ---
         f'  <rect id="window-normal" x="10" y="10" width="32" height="32" fill="{p["bg"]}"/>',
@@ -198,13 +352,15 @@ def build_svg(p: dict) -> str:
         nine_slice("common-normal",  310, 10, 24, 24, 8,  p["base"],       p["btn_border"], 1, 0.0),
         nine_slice("common-focused", 380, 10, 24, 24, 8,  p["base"],       p["accent"], 1, 0.0),
         nine_slice("focus",          450, 10, 20, 20, 6,  p["accent"],     p["accent"], 1, 0.0, 0.75),
-        # Elevated Material 3 Popup Menu (r=10 smooth corners matching frame.*=10, 1px hairline border)
-        nine_slice("menu-normal",    520, 10, 28, 28, 10, p["menu_bg"],    p["menu_border"], 1),
+        # Ultra-compact Material 3 Popup Menu (r=4 corners matching frame.*=4, 1px hairline border + custom menu-shadow-*)
+        nine_slice("menu-normal",    520, 10, 28, 28, 4,  p["menu_bg"],    p["menu_border"], 1),
         # Elevated Material 3 Tooltip (r=10)
         nine_slice("tooltip-normal", 600, 10, 28, 28, 10, p["tooltip_bg"], p["tooltip_border"], 1),
         # Dock frame
         nine_slice("dock-normal",    680, 10, 20, 20, 6,  p["bg"],         p["btn_border"], 1),
         nine_slice("dock-focused",   740, 10, 20, 20, 6,  p["bg"],         p["accent"], 1),
+        # Composited Popup Menu Shadow + Frame (exact 1:1 f=4 + s=6, eliminates Default.svg translucent border)
+        msh_body,
 
         # --- Row 2 (y=90): Push Buttons (r=10 crisp Material 3 rounded buttons) ---
         nine_slice("button-normal",   10,  90, 24, 16, 10, p["btn"],       p["btn_border"], 1),
@@ -229,18 +385,18 @@ def build_svg(p: dict) -> str:
         nine_slice("combo-pressed",     370, 235, 28, 14, 10, p["container"], p["accent"], 1),
         nine_slice("combo-toggled",     440, 235, 28, 14, 10, p["container"], p["accent"], 1),
 
-        # --- Row 5 (y=310): MenuItem & MenuBarItem (ALL states! Zero Default.svg fallback!) ---
+        # --- Row 5 (y=310): Ultra-Compact Density MenuItem & MenuBarItem (ALL states! Zero Default.svg fallback!) ---
         # CRITICAL: menuitem-normal MUST be transparent so QMenu has ZERO double border!
-        nine_slice_transparent("menuitem-normal", 10, 310, 24, 14, 8),
-        nine_slice("menuitem-focused",  70,  310, 24, 14, 8, p["menu_hover"], None, 0),
-        nine_slice("menuitem-toggled",  130, 310, 24, 14, 8, p["menu_hover"], None, 0),
-        nine_slice("menuitem-pressed",  190, 310, 24, 14, 8, p["menu_press"], None, 0),
-        nine_slice_transparent("menubaritem-normal", 260, 310, 20, 14, 8),
-        nine_slice("menubaritem-focused", 316, 310, 20, 14, 8, p["btn_hover"], None, 0),
-        nine_slice("menubaritem-toggled", 372, 310, 20, 14, 8, p["menu_hover"], None, 0),
-        nine_slice("menubaritem-pressed", 428, 310, 20, 14, 8, p["menu_press"], None, 0),
-        # Menu separator & submenu indicator arrows
-        f'  <rect id="menuitem-separator" x="500" y="320" width="40" height="1" fill="{p["menu_sep"]}"/>',
+        nine_slice_transparent("menuitem-normal", 10, 310, 24, 14, 3),
+        nine_slice("menuitem-focused",  70,  310, 24, 14, 3, p["menu_hover"], None, 0),
+        nine_slice("menuitem-toggled",  130, 310, 24, 14, 3, p["menu_hover"], None, 0),
+        nine_slice("menuitem-pressed",  190, 310, 24, 14, 3, p["menu_press"], None, 0),
+        nine_slice_transparent("menubaritem-normal", 260, 310, 20, 14, 3),
+        nine_slice("menubaritem-focused", 316, 310, 20, 14, 3, p["btn_hover"], None, 0),
+        nine_slice("menubaritem-toggled", 372, 310, 20, 14, 3, p["menu_hover"], None, 0),
+        nine_slice("menubaritem-pressed", 428, 310, 20, 14, 3, p["menu_press"], None, 0),
+        # Menu separator (crisp 1px hairline inside 3px transparent spacer matching menu_separator_height=3)
+        f'  <g id="menuitem-separator" transform="translate(500,319)"><rect x="0" y="0" width="40" height="3" fill="#000000" fill-opacity="0"/><rect x="0" y="1" width="40" height="1" fill="{p["menu_sep"]}"/></g>',
         f'  <g id="menuitem-right-normal" transform="translate(560,316)"><path d="M3.5,2 L7.5,5.5 L3.5,9" fill="none" stroke="{p["text_muted"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>',
         f'  <g id="menuitem-right-focused" transform="translate(580,316)"><path d="M3.5,2 L7.5,5.5 L3.5,9" fill="none" stroke="{p["on_container"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>',
         f'  <g id="menuitem-left-normal" transform="translate(600,316)"><path d="M7.5,2 L3.5,5.5 L7.5,9" fill="none" stroke="{p["text_muted"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>',
@@ -362,7 +518,7 @@ author=GRID OS KDE 6 Theme
 comment=GRID OS Material You {p['mode'].title()} ({p['label']}) — Expressive Material 3 Kvantum Style
 translucent_windows=false
 blurring=true
-popup_blurring=true
+popup_blurring=false
 animate_states=true
 animation_duration=160
 click_behavior=0
@@ -395,7 +551,8 @@ x11drag=menubar_and_primary_toolbar
 check_size=18
 textless_progressbar=false
 progressbar_thickness=6
-menu_shadow_depth=10
+menu_separator_height=3
+menu_shadow_depth=6
 tooltip_shadow_depth=6
 combo_as_lineedit=true
 combo_menu=true
@@ -588,41 +745,47 @@ text.toggle.color={p['text']}
 inherits=PanelButtonCommand
 frame=true
 frame.element=menu
-frame.top=10
-frame.bottom=10
-frame.left=10
-frame.right=10
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
 interior=true
 interior.element=menu
 frame.expansion=0
 text.normal.color={p['text']}
 text.shadow=false
+text.margin=0
+text.margin.top=0
+text.margin.bottom=0
+text.margin.left=0
+text.margin.right=0
 
 [MenuItem]
 inherits=PanelButtonCommand
 frame=true
 frame.element=menuitem
-frame.top=8
-frame.bottom=8
-frame.left=8
-frame.right=8
+frame.top=2
+frame.bottom=2
+frame.left=3
+frame.right=3
 interior=true
 interior.element=menuitem
 indicator.element=menuitem
-indicator.size=11
+indicator.size=9
 text.normal.color={p['text']}
 text.focus.color={p['on_container']}
 text.press.color={p['on_container']}
 text.toggle.color={p['on_container']}
 text.shadow=false
 text.bold=false
-text.margin.top=4
-text.margin.bottom=4
-text.margin.left=10
-text.margin.right=12
-text.iconspacing=8
-min_width=+0.4font
-min_height=+0.5font
+text.margin=true
+text.margin.top=0
+text.margin.bottom=0
+text.margin.left=3
+text.margin.right=4
+text.iconspacing=4
+min_width=0
+min_height=0
 frame.expansion=0
 
 [MenuBar]
@@ -638,20 +801,24 @@ frame.expansion=0
 inherits=PanelButtonCommand
 frame=true
 frame.element=menubaritem
-frame.top=8
-frame.bottom=8
-frame.left=8
-frame.right=8
+frame.top=2
+frame.bottom=2
+frame.left=4
+frame.right=4
 interior=true
 interior.element=menubaritem
 text.normal.color={p['text']}
 text.focus.color={p['on_container']}
 text.press.color={p['on_container']}
 text.toggle.color={p['on_container']}
-text.margin.left=6
-text.margin.right=6
-text.margin.top=2
-text.margin.bottom=2
+text.margin=true
+text.margin.left=3
+text.margin.right=3
+text.margin.top=0
+text.margin.bottom=0
+min_width=0
+min_height=0
+frame.expansion=0
 
 [Toolbar]
 frame=false

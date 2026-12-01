@@ -28,7 +28,7 @@ if [[ -f "$STATE_FILE" ]]; then
 fi
 
 mkdir -p "$BACKUP_DIR" "$LOCAL_CONFIG/gridos" "$LOCAL_BIN"
-for cfg in "$HOME/.bashrc" "$HOME/.vimrc" "$HOME/.nanorc" "$LOCAL_CONFIG/katerc" "$LOCAL_CONFIG/okularpartrc" "$LOCAL_CONFIG/qBittorrent/qBittorrent.conf" "$LOCAL_CONFIG/Code/User/settings.json" "$LOCAL_CONFIG/Antigravity IDE/User/settings.json"; do
+for cfg in "$HOME/.bashrc" "$HOME/.vimrc" "$HOME/.nanorc" "$LOCAL_CONFIG/katerc" "$LOCAL_CONFIG/okularpartrc" "$LOCAL_CONFIG/qBittorrent/qBittorrent.conf" "$LOCAL_CONFIG/Code/User/settings.json" "$LOCAL_CONFIG/Antigravity IDE/User/settings.json" "$LOCAL_CONFIG/VSCodium/User/settings.json"; do
     [[ -f "$cfg" ]] && cp -a "$cfg" "$BACKUP_DIR/$(basename "$(dirname "$cfg")")-$(basename "$cfg")"
 done
 
@@ -58,7 +58,7 @@ if [[ -d "$SCRIPT_DIR/extras/kate" ]]; then
     fi
 fi
 
-# 2. VS Code & Antigravity IDE (10 Material You themes + active colorTheme)
+# 2. VS Code, Antigravity IDE & VSCodium (10 Material You themes + active colorTheme + native KWin titlebar)
 if [[ -d "$SCRIPT_DIR/extras/vscode" ]]; then
     case "$ACCENT" in
         sage)     IDE_SFX=" (Sage)" ;;
@@ -68,28 +68,36 @@ if [[ -d "$SCRIPT_DIR/extras/vscode" ]]; then
         *)        IDE_SFX="" ;;
     esac
     IDE_THEME="GRID OS Material ${MODE^}${IDE_SFX}"
-    for ide_ext in "$HOME/.vscode/extensions" "$HOME/.antigravity-ide/extensions"; do
+    for ide_ext in "$HOME/.vscode/extensions" "$HOME/.antigravity-ide/extensions" "$HOME/.vscode-oss/extensions"; do
         if [[ -d "$(dirname "$ide_ext")" ]]; then
             echo "-> [2/8] Installing IDE theme extension into $ide_ext/gridos-material-theme..."
             mkdir -p "$ide_ext/gridos-material-theme"
             cp -a "$SCRIPT_DIR/extras/vscode/." "$ide_ext/gridos-material-theme/"
         fi
     done
-    for ide_cfg in "$LOCAL_CONFIG/Code/User/settings.json" "$LOCAL_CONFIG/Antigravity IDE/User/settings.json"; do
+    for ide_cfg in "$LOCAL_CONFIG/Code/User/settings.json" "$LOCAL_CONFIG/Antigravity IDE/User/settings.json" "$LOCAL_CONFIG/VSCodium/User/settings.json"; do
         if [[ -f "$ide_cfg" ]]; then
             python3 - "$ide_cfg" "$IDE_THEME" << 'PYEOF'
 import re, sys
+
 path, theme = sys.argv[1], sys.argv[2]
 txt = open(path, encoding="utf-8").read()
-pat = re.compile(r'("workbench\.colorTheme"\s*:\s*")[^"]*(")')
-if pat.search(txt):
-    new_txt = pat.sub(rf'\g<1>{theme}\g<2>', txt, count=1)
-else:
-    new_txt = re.sub(r'^\s*\{', '{\n    "workbench.colorTheme": "' + theme + '",', txt, count=1)
+
+def upsert_json_str(content: str, key: str, value: str) -> str:
+    pat = re.compile(rf'("{re.escape(key)}"\s*:\s*")[^"]*(")')
+    if pat.search(content):
+        return pat.sub(rf'\g<1>{value}\g<2>', content, count=1)
+    # Handle empty {} cleanly vs populated object
+    if re.fullmatch(r'\s*\{\s*\}\s*', content):
+        return f'{{\n    "{key}": "{value}"\n}}\n'
+    return re.sub(r'^\s*\{', f'{{\n    "{key}": "{value}",', content, count=1)
+
+new_txt = upsert_json_str(txt, "workbench.colorTheme", theme)
+new_txt = upsert_json_str(new_txt, "window.titleBarStyle", "native")
 with open(path, "w", encoding="utf-8") as f:
     f.write(new_txt)
 PYEOF
-            echo "   Activated '$IDE_THEME' in $ide_cfg"
+            echo "   Activated '$IDE_THEME' + native KWin titlebar in $ide_cfg"
         fi
     done
 fi

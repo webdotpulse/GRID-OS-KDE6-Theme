@@ -217,10 +217,10 @@ if [[ -n "$APPLY_MODE" ]]; then
     fi
 
     if command -v kwriteconfig6 >/dev/null 2>&1; then
-        run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "$AURORAE_LIB"
-        run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "$DECO_NAME"
-        run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft ""
-        run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX"
+        run_cmd kwriteconfig6 --notify --file kwinrc --group org.kde.kdecoration2 --key library "$AURORAE_LIB"
+        run_cmd kwriteconfig6 --notify --file kwinrc --group org.kde.kdecoration2 --key theme "$DECO_NAME"
+        run_cmd kwriteconfig6 --notify --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft ""
+        run_cmd kwriteconfig6 --notify --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX"
         run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize "Tiny"
         run_cmd kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto "false"
         run_cmd kwriteconfig6 --file kwinrc --group TabBox --key LayoutName "gridos_material"
@@ -249,6 +249,13 @@ if [[ -n "$APPLY_MODE" ]]; then
 
     if ! $DRY_RUN && command -v qdbus6 >/dev/null 2>&1; then
         qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+        qdbus6 org.kde.kded6 /kded unloadModule gtkconfig >/dev/null 2>&1 || true
+        qdbus6 org.kde.kded6 /kded loadModule gtkconfig >/dev/null 2>&1 || true
+        if [[ -d "$LOCAL_CONFIG/gtk-3.0/assets" && -d "$LOCAL_CONFIG/gtk-4.0" ]]; then
+            sleep 0.3
+            mkdir -p "$LOCAL_CONFIG/gtk-4.0/assets"
+            cp -f "$LOCAL_CONFIG/gtk-3.0/assets/"*.svg "$LOCAL_CONFIG/gtk-4.0/assets/" 2>/dev/null || true
+        fi
         # Tuck System Tray duplicates into the ^ drawer on panels that already use GRID OS Quick Settings
         qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
 var ps = panels();

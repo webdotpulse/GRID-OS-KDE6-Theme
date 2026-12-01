@@ -84,16 +84,28 @@ toolbar .toolbarbutton-1 > .toolbarbutton-badge-stack {
   border-radius: 999px !important;
 }
 
-/* Rounded Material 3 Menus & Popups */
+/* Compact Rounded Material 3 Menus & Popups */
 menupopup,
 panel[type="arrow"] {
-  --panel-border-radius: 16px !important;
+  --panel-border-radius: 8px !important;
   --panel-background: var(--gridos-surface) !important;
   --panel-color: var(--gridos-fg) !important;
   --panel-border-color: var(--gridos-border) !important;
 }
 
-menuitem {
-  border-radius: 8px !important;
-  margin-inline: 6px !important;
+menupopup {
+  --panel-padding: 3px 0 !important;
+}
+
+menupopup menuitem,
+menupopup menu {
+  border-radius: 5px !important;
+  margin-inline: 3px !important;
+  padding-block: 2px !important;
+  min-height: 20px !important;
+}
+
+menupopup menuseparator {
+  margin-block: 2px !important;
+  padding-block: 0 !important;
 }

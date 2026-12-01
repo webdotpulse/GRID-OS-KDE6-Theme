@@ -67,6 +67,9 @@ cd GRID-OS-KDE6-Theme
 
 # Optional: Apply minimal GRID OS Files layout to Dolphin
 ./presets/apply-dolphin-gridos.sh
+
+# Optional: Enable KWin Aurorae titlebars + live KDE Qt/GTK theming in Chrome/Chromium (close browser first)
+./presets/apply-chromium-gridos.sh --frame native --theme qt
 ```
 
 ### Multi-Distro System-Wide Finish (Kvantum, Roboto, SDDM, Plymouth & GRUB2)
@@ -116,8 +119,8 @@ gridos-sync-sddm
 
 Run `./presets/install-app-themes.sh` (or `./install.sh --apps`) to install matching Material You themes across your installed apps — with automatic Light/Dark/Accent sync via `gridos-theme-switch` for Kate, LibreOffice, Okular, qBittorrent, Vim, and Nano:
 - **Kate & KWrite (`extras/kate/`):** All 10 Light/Dark × 5-accent `KSyntaxHighlighting` themes.
-- **VS Code / Antigravity IDE / VSCodium (`extras/vscode/`):** All 10 Material You Light/Dark × 5-accent color themes.
-- **Chromium-Based Browsers (`browser/`):** 10 frame-matched Manifest V3 themes across Light/Dark × all 5 accents.
+- **VS Code / Antigravity IDE / VSCodium (`extras/vscode/`):** All 10 Material You Light/Dark × 5-accent color themes, plus `"window.titleBarStyle": "native"` for KWin Aurorae titlebars.
+- **Chromium-Based Browsers (`browser/`, `presets/apply-chromium-gridos.sh`):** 10 frame-matched Manifest V3 themes across Light/Dark × all 5 accents, plus native KWin titlebar & live Qt/GTK theme helper (see [`browser/README.md`](browser/README.md)).
 - **Telegram Desktop (`extras/telegram/`):** 10 drag-and-drop `.tdesktop-theme` bundles (Light/Dark × all 5 accents).
 - **Thunderbird (`extras/thunderbird/`):** Auto Light/Dark `userChrome.css` & `userContent.css`.
 - **qBittorrent v5+ (`extras/qbittorrent/`):** Light & Dark folder themes (`config.json` + `stylesheet.qss`) with semantic transfer colors.
